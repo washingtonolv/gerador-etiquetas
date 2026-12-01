@@ -8,7 +8,9 @@ const whatsappModel = readFileSync(new URL("cartao-agradecimento.js", root), "ut
 assert.match(bootstrap, /<iframe[^>]+id="app-frame"/);
 
 const legacyPanel = readFileSync(new URL("legacy.html", root), "utf8");
-const natalEditor = legacyPanel.match(/<!-- Modelos natalinos:[\\s\\S]*?(?=<!-- =+ MODELO: PRECIFICADOR -->)/)?.[0];
+const natalStart = legacyPanel.indexOf("<!-- Modelos natalinos:");
+const natalEnd = legacyPanel.indexOf("<!-- ==================== MODELO: PRECIFICADOR", natalStart);
+const natalEditor = natalStart >= 0 && natalEnd > natalStart ? legacyPanel.slice(natalStart, natalEnd) : "";
 assert.ok(natalEditor, "O painel dos modelos natalinos deve existir");
 for (const control of [
   /continuous-hint/,
