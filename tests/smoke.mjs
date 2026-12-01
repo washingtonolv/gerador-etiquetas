@@ -5,7 +5,8 @@ const root = new URL("../", import.meta.url);
 const bootstrap = readFileSync(new URL("index.html", root), "utf8");
 const whatsappModel = readFileSync(new URL("cartao-agradecimento.js", root), "utf8");
 
-assert.match(bootstrap, /<iframe[^>]+src="\.\/legacy\.html"/);
+assert.match(bootstrap, /<iframe[^>]+id="app-frame"/);
+assert.match(bootstrap, /const source = model\.src \|\| '\.\/legacy\.html'/);
 assert.match(bootstrap, /cartao-agradecimento\.js/);
 assert.match(whatsappModel, /Cartão Agradecimento WhatsApp/);
 assert.match(whatsappModel, /class="model-n">8/);

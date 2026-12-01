@@ -48,7 +48,10 @@ const context = {
   },
 };
 context.globalThis = context;
+context.URLSearchParams = URLSearchParams;
+context.location = { search: "" };
 vm.createContext(context);
+vm.runInContext(readFileSync(new URL("../variants.js", import.meta.url), "utf8"), context);
 vm.runInContext(`
   class DCLogic {
     setState(update) {
@@ -70,6 +73,20 @@ assert.equal(component.normalizePriceField("R$ 56,9"), "56,90");
 assert.equal(component.clampQty(0), 1);
 assert.equal(component.clampQty(5000), 999);
 assert.equal(component.clampQty("invalido"), 1);
+for (const [key, label, asset] of [
+  ["natalMadeira", "Preçario Madeira", "madeira-joao-e-maria.svg"],
+  ["natalPrecario", "Precário acrílico 4,8 × 3 cm — Natal", "precario-acrilico-48x30.svg"],
+]) {
+  component.selectModel(key);
+  const initial = component.renderVals();
+  assert.equal(initial.isNatal, true);
+  assert.equal(initial.printModel, label);
+  assert.ok(existsSync(`${repoRoot}assets/natal/${asset}`));
+  initial.natalLabels[0].setQty({ target: { value: "2" } });
+  const updated = component.renderVals();
+  assert.equal(updated.natalGrid.length, 2);
+  assert.equal(updated.printPages, 2);
+}
 component.selectModel("blackfriday");
 assert.equal(component.state.model, "blackfriday", "O novo modelo Black Friday deve poder ser selecionado");
 for (const disabledModel of ["blitzpreco", "aniversarioA6", "aniversarioA5"]) {
@@ -192,7 +209,7 @@ component.state = { ...component.state, pss6: [...component.state.pss6] };
 component.componentDidUpdate(null, previousDataState);
 assert.equal(storageWrites, 1, "Mudanças de dados devem ser persistidas");
 
-assert.equal((html.match(/type="number" min="1" max="999"/g) || []).length, 14);
+assert.equal((html.match(/type="number" min="1" max="999"/g) || []).length, 15);
 assert.match(html, /Cartões vendedoras/);
 assert.doesNotMatch(html, /class="model-n">#(?:14|15|16)<\/span>/);
 assert.match(html, /Preçario Black Friday/);
@@ -212,8 +229,8 @@ assert.match(html, /<body class="blitz-page pp">/);
 assert.match(html, /if \(model === "blitz" \|\| model === "aniversarioA5"\) \{\s+await this\.printBlitzDocument\(\);/);
 assert.match(html, /if \(this\.isolatedPrintModels\[model\]\) \{\s+await this\.printIsolatedSheets\(model\);/);
 assert.match(html, /grid-template-columns:148mm 148mm !important/);
-assert.match(html, /grid-template-columns:repeat\(5, 50mm\) !important/);
-assert.match(html, /grid-template-rows:repeat\(3, 60mm\) !important/);
+assert.match(html, /grid-template-columns:\s*repeat\(5, 50mm\) !important/);
+assert.match(html, /grid-template-rows:\s*repeat\(3, 60mm\) !important/);
 assert.match(html, /width: 148mm/);
 assert.match(html, /aria-label="Mais opções"/);
 assert.doesNotMatch(html, /renderVals\(\)\.addCurrent/);
