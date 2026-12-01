@@ -1747,32 +1747,79 @@
   </div>
   </sc-if>
 
-  <!-- Modelos natalinos: artwork from the supplied SVGs with editable overlay fields. -->
+  <!-- Modelos natalinos: editor completo com controles, prévia e impressão. -->
   <sc-if value="{{ isNatal }}" hint-placeholder-val="{{ true }}">
   <div class="workspace-layout natal-page" style="display:flex; flex:1; align-items:flex-start; flex-wrap:wrap;">
-    <div class="no-print editor-col" style="flex:1 1 340px; min-width:280px; padding:20px 18px; display:flex; flex-direction:column; gap:14px; border-right:1px solid #e7e2e4;">
-      <h2 style="font-size:14px;font-weight:700">{{ printModel }} ({{ natalCount }})</h2>
-      <sc-for list="{{ natalLabels }}" as="g" hint-placeholder-count="1">
-        <div class="card-box" data-active="{{ g.activeOn }}" data-card-index="{{ g.cardIndex }}" style="background:#fff;border:1px solid #edf0f2;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">
-          <button type="button" class="card-summary" onClick="{{ g.activate }}" aria-expanded="{{ g.activeExpanded }}"><span>#{{ g.n }}</span><span>{{ g.summaryName }}</span><span>R$ {{ g.porShow }}</span></button>
-          <div class="card-content"><div class="card-content-inner">
-          <input value="{{ g.name }}" onChange="{{ g.setName }}" aria-label="Nome do produto" placeholder="Nome do produto">
-          <div style="display:flex;gap:8px"><input value="{{ g.dePrice }}" onChange="{{ g.setDe }}" onBlur="{{ g.formatDe }}" aria-label="Preço anterior" placeholder="De (opcional)"><input value="{{ g.porPrice }}" onChange="{{ g.setPor }}" onBlur="{{ g.formatPor }}" aria-label="Preço atual" placeholder="Por R$"></div>
-          <label>Quantidade de cópias <input type="number" min="1" max="999" value="{{ g.qty }}" onChange="{{ g.setQty }}" aria-label="Quantidade de cópias"></label>
-          <div><button onClick="{{ g.moveUp }}" aria-label="Mover para cima">↑</button><button onClick="{{ g.moveDown }}" aria-label="Mover para baixo">↓</button><button onClick="{{ g.dup }}" aria-label="Duplicar">Duplicar</button><button onClick="{{ g.remove }}" aria-label="Remover">Remover</button></div>
-          </div></div>
-        </div>
-      </sc-for>
-      <button onClick="{{ addCurrent }}">Adicionar etiqueta</button>
+    <div class="no-print editor-col natal-editor-col" style="flex:1 1 340px; min-width:280px; padding:12px 18px; display:flex; flex-direction:column; gap:14px; border-right:1px solid #e7e2e4;">
+      <button class="panel-toggle" onClick="{{ togglePanel }}" title="{{ panelToggleTitle }}" aria-label="{{ panelToggleTitle }}" aria-expanded="{{ panelExpanded }}"><span class="panel-toggle-icon">{{ panelToggleIcon }}</span></button>
+      <div class="editor-panel-content">
+        <h2 style="font-size:20px;font-weight:700;margin:0;color:#463273">{{ printModel }} ({{ natalCount }})</h2>
+        <div class="continuous-hint"><span class="enter-key">Enter</span><span>Após preencher o preço, pressione <strong>Enter</strong> para abrir a próxima etiqueta.</span></div>
+        <sc-for list="{{ natalLabels }}" as="g" hint-placeholder-count="1">
+          <div class="card-box" data-active="{{ g.activeOn }}" data-card-index="{{ g.cardIndex }}" style="background:#fff;border:1px solid #edf0f2;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 3px rgba(30,40,50,.05)">
+            <button type="button" class="card-summary" onClick="{{ g.activate }}" aria-expanded="{{ g.activeExpanded }}"><span class="card-summary-index">#{{ g.n }}</span><span class="card-summary-name">{{ g.summaryName }}</span><span class="card-summary-price">R$ {{ g.porShow }}</span><span class="card-summary-arrow">›</span></button>
+            <div class="card-content"><div class="card-content-inner">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="font-size:11px;font-weight:800;color:#9aa6b1">#{{ g.n }}</span>
+                <select value="{{ g.brand }}" onChange="{{ g.setBrand }}" aria-label="Marca da etiqueta" style="flex:1;border:1px solid #d8dee4;border-radius:8px;padding:8px;font-size:12px;font-weight:600">
+                  <sc-for list="{{ placaBrandOptions }}" as="b" hint-placeholder-count="17"><option value="{{ b.key }}">{{ b.label }}</option></sc-for>
+                </select>
+                <button onClick="{{ g.moveUp }}" title="Mover para cima" aria-label="Mover para cima">↑</button>
+                <button onClick="{{ g.moveDown }}" title="Mover para baixo" aria-label="Mover para baixo">↓</button>
+                <button onClick="{{ g.dup }}" title="Duplicar" aria-label="Duplicar">▢</button>
+                <button onClick="{{ g.remove }}" title="Remover" aria-label="Remover">×</button>
+              </div>
+              <textarea value="{{ g.name }}" onChange="{{ g.setName }}" rows="2" placeholder="Descrição do produto" aria-label="Descrição do produto" style="width:100%;resize:vertical;border:1px solid #d8dee4;border-radius:8px;padding:9px;font-size:14px;font-weight:600"></textarea>
+              <details class="ux-advanced no-print" open="true"><summary>Formatação do nome</summary>
+                <div class="name-format-toolbar" style="display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap">
+                  <div role="group" aria-label="Alinhamento da descrição" style="display:flex;gap:3px">
+                    <button type="button" onClick="{{ g.alignLeft }}" aria-label="Alinhar à esquerda" aria-pressed="{{ g.isLeft }}" style="{{ g.alignLeftStyle }}">≡</button>
+                    <button type="button" onClick="{{ g.alignCenter }}" aria-label="Centralizar" aria-pressed="{{ g.isCenter }}" style="{{ g.alignCenterStyle }}">≡</button>
+                    <button type="button" onClick="{{ g.alignRight }}" aria-label="Alinhar à direita" aria-pressed="{{ g.isRight }}" style="{{ g.alignRightStyle }}">≡</button>
+                    <button type="button" onClick="{{ g.alignJustify }}" aria-label="Justificar" aria-pressed="{{ g.isJustify }}" style="{{ g.alignJustifyStyle }}">☰</button>
+                  </div>
+                  <button type="button" onClick="{{ g.toggleBold }}" aria-label="Negrito" aria-pressed="{{ g.boldPressed }}" style="{{ g.boldStyle }}">B</button>
+                  <label style="display:flex;align-items:center;gap:5px;font-size:12px"><button type="button" onClick="{{ g.openFontSizePicker }}" aria-label="Tamanho da fonte em pontos" aria-haspopup="listbox" aria-expanded="false" style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:70px;padding:7px;border:1px solid #d8dee4;border-radius:8px;background:#fff;color:#334155;cursor:pointer"><span>{{ g.fontSizePt }}</span><span aria-hidden="true">⌄</span></button> pt</label>
+                </div>
+              </details>
+              <div style="display:flex;gap:8px">
+                <label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:700;color:#475569;letter-spacing:.4px">DE (ANTES)<input value="{{ g.dePrice }}" onChange="{{ g.setDe }}" onFocus="{{ g.selectPrice }}" onBlur="{{ g.formatDe }}" inputMode="decimal" placeholder="opcional" aria-label="Preço anterior" style="width:100%;border:1px solid #d8dee4;border-radius:8px;padding:8px;font-size:14px"></label>
+                <label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:700;color:#A72F50;letter-spacing:.4px">POR R$<input value="{{ g.porPrice }}" onChange="{{ g.setPor }}" onFocus="{{ g.selectPrice }}" onBlur="{{ g.formatPor }}" onKeyDown="{{ addOnEnter }}" inputMode="decimal" aria-label="Preço atual" style="width:100%;border:1px solid #B9DEDC;border-radius:8px;padding:8px;font-size:14px"></label>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#5a6873"><input type="checkbox" checked="{{ g.cada }}" onChange="{{ g.setCada }}"> Mostrar "cada"</label>
+                <div style="flex:1"></div>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <div style="display:flex;align-items:center;border:1px solid #d8dee4;border-radius:8px;overflow:hidden">
+                    <button onClick="{{ g.qtyMinus }}" title="Menos" aria-label="Menos">−</button>
+                    <input type="number" min="1" max="999" value="{{ g.qty }}" onChange="{{ g.setQty }}" aria-label="Quantidade de cópias" style="width:38px;border:none;border-radius:0;text-align:center;padding:6px">
+                    <button onClick="{{ g.qtyPlus }}" title="Mais" aria-label="Mais">+</button>
+                  </div><span style="font-size:12px;font-weight:600;color:#475569">cópias</span>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </sc-for>
+        <button onClick="{{ addCurrent }}" style="background:#fff;color:#006B67;border:1.5px dashed #A9DAD7;border-radius:14px;padding:14px;font-size:13px;font-weight:800;cursor:pointer">＋ Adicionar etiqueta</button>
+      </div>
     </div>
-    <div class="preview-wrap" style="flex:9999 1 460px;padding:24px;display:flex;flex-direction:column;align-items:center">
-      <div class="sheet" style="width:100%;max-width:850px;padding:18px;background:#fff;box-shadow:0 8px 34px #1e324122">
+    <div class="preview-wrap" style="flex:9999 1 460px;padding:clamp(12px,3vw,26px);display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0">
+      <div class="no-print" style="display:flex;align-items:center;gap:10px;width:100%;max-width:980px">
+        <span style="font-size:12px;font-weight:700;color:#475569">{{ pageInfo }}</span><div style="flex:1"></div>
+        <div class="zoombar" style="display:flex;align-items:center;gap:2px;background:#fff;border:1px solid #e4d4d9;border-radius:8px;padding:2px">
+          <button onClick="{{ zoomOut }}" title="Diminuir" aria-label="Diminuir">−</button><span style="font-size:12px;font-weight:700;color:#5a6873;min-width:38px;text-align:center">{{ zoomPct }}</span><button onClick="{{ zoomIn }}" title="Aumentar" aria-label="Aumentar">＋</button>
+        </div>
+      </div>
+      <div class="sheet" style="background:#fff;box-shadow:0 8px 34px rgba(30,50,70,.10);border-radius:18px;padding:clamp(12px,2.5vw,22px);width:100%;max-width:980px;zoom:{{ zoomVal }}">
         <div class="g-natal">
+          <sc-if value="{{ natalCount }}" hint-placeholder-val="{{ false }}"><div class="no-print" style="padding:38px 18px;text-align:center;color:#657575">Nenhuma etiqueta. Use “Adicionar etiqueta” para começar.</div></sc-if>
           <sc-for list="{{ natalGrid }}" as="g" hint-placeholder-count="1">
             <div class="natal-card {{ natalFormat }}" data-active="{{ g.activeOn }}">
               <button type="button" class="no-print preview-activate" onClick="{{ g.activatePreview }}" aria-label="Editar esta etiqueta"></button><button type="button" class="no-print preview-delete" onClick="{{ g.removePreview }}" aria-label="Excluir etiqueta">×</button>
               <div class="natal-art" aria-hidden="true"></div>
-              <div class="natal-name">{{ g.name }}</div><div class="natal-old"><sc-if value="{{ g.hasDe }}" hint-placeholder-val="{{ true }}">DE R$ {{ g.deShow }}</sc-if></div><div class="natal-price">R$ {{ g.porShow }}</div>
+              <div class="natal-name" style="font-size:{{ g.formattedNameSize }};font-weight:{{ g.nameWeight }};text-align:{{ g.textAlign }};overflow-wrap:anywhere">{{ g.name }}</div>
+              <div class="natal-old"><sc-if value="{{ g.hasDe }}" hint-placeholder-val="{{ true }}">DE R$ {{ g.deShow }}</sc-if></div>
+              <div class="natal-price">R$ {{ g.porShow }}<sc-if value="{{ g.showCada }}" hint-placeholder-val="{{ true }}"><small style="display:block;font-size:42%;font-weight:600">cada</small></sc-if></div>
             </div>
           </sc-for>
         </div>
@@ -3283,8 +3330,8 @@ class Component extends DCLogic {
     activePr: 0,
     activeNatalMadeira: 0,
     activeNatalPrecario: 0,
-    natalMadeiraLabels: [{ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", qty: 1 }],
-    natalPrecarioLabels: [{ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", qty: 1 }],
+    natalMadeiraLabels: [{ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }],
+    natalPrecarioLabels: [{ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }],
     activeMk: 0,
     activeMk2: 0,
     activeMk3: 0,
@@ -3458,8 +3505,8 @@ class Component extends DCLogic {
     a6blackfriday: { key:"blackFridayA6s", activeKey:"activeBlackFridayA6",label:"A5 Black Friday (A6)",perPage:4,create:()=>({brand:"avon",name:"PRODUTO",desc:"Descrição",dePrice:"",porPrice:"0,00",cada:true,qty:1,fontSizePt:22,textAlign:"center",bold:false}) },
     a5blackfriday: { key: "aniversarioA5s", activeKey: "activeAniversarioA5", label: "A5 Black Friday", perPage: 2, create: () => ({brand:"avon",name:"PRODUTO",desc:"Descrição",dePrice:"",porPrice:"0,00",cada:true,qty:1,fontSizePt:28,textAlign:"center",bold:false}) },
     placa: { key: "placas", activeKey: "activePlaca", label: "Etiqueta Vitrine", perPage: 12, create: () => ({ brand: "semmarca", name: "Novo produto", desc: "", dePrice: "", porPrice: "0,00" }) },
-    natalMadeira: { key: "natalMadeiraLabels", activeKey: "activeNatalMadeira", label: "Preçario Madeira", perPage: 1, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", qty: 1 }) },
-    natalPrecario: { key: "natalPrecarioLabels", activeKey: "activeNatalPrecario", label: "Precário acrílico 4,8 × 3 cm — Natal", perPage: 1, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", qty: 1 }) },
+    natalMadeira: { key: "natalMadeiraLabels", activeKey: "activeNatalMadeira", label: "Preçario Madeira", perPage: 1, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }) },
+    natalPrecario: { key: "natalPrecarioLabels", activeKey: "activeNatalPrecario", label: "Precário acrílico 4,8 × 3 cm — Natal", perPage: 1, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }) },
     pcr: { key: "pcrs", activeKey: "activePcr", label: "Expositor Madeira", perPage: 9, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00" }) },
     prec: { key: "prs", activeKey: "activePr", label: "Placa de Acrílico Promoção", perPage: 12, create: () => ({ brand: "semmarca", fundo: "rosa", name: "Novo produto", dePrice: "", porPrice: "0,00" }) },
     make: { key: "mks", activeKey: "activeMk", label: this.variant.makeLabel, perPage: 12, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: false }) },

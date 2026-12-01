@@ -6,6 +6,24 @@ const bootstrap = readFileSync(new URL("index.html", root), "utf8");
 const whatsappModel = readFileSync(new URL("cartao-agradecimento.js", root), "utf8");
 
 assert.match(bootstrap, /<iframe[^>]+id="app-frame"/);
+
+const legacyPanel = readFileSync(new URL("legacy.html", root), "utf8");
+const natalStart = legacyPanel.indexOf("<!-- Modelos natalinos:");
+const natalEnd = legacyPanel.indexOf("<!-- ==================== MODELO: PRECIFICADOR", natalStart);
+const natalEditor = natalStart >= 0 && natalEnd > natalStart ? legacyPanel.slice(natalStart, natalEnd) : "";
+assert.ok(natalEditor, "O painel dos modelos natalinos deve existir");
+for (const control of [
+  /continuous-hint/,
+  /Formatação do nome/,
+  /aria-label="Negrito"/,
+  /aria-label="Tamanho da fonte em pontos"/,
+  /aria-label="Quantidade de cópias"/,
+  /onKeyDown="{{ addOnEnter }}"/,
+  /{{ pageInfo }}/,
+  /{{ zoomPct }}/,
+]) {
+  assert.match(natalEditor, control);
+}
 assert.match(bootstrap, /const source = model\.src \|\| '\.\/legacy\.html'/);
 assert.match(bootstrap, /cartao-agradecimento\.js/);
 assert.match(whatsappModel, /Cartão Agradecimento WhatsApp/);
