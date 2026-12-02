@@ -8,6 +8,19 @@ const whatsappModel = readFileSync(new URL("cartao-agradecimento.js", root), "ut
 assert.match(bootstrap, /<iframe[^>]+id="app-frame"/);
 
 const legacyPanel = readFileSync(new URL("legacy.html", root), "utf8");
+
+for (const name of [
+  "A5 Black Friday",
+  "A5 Black Friday (A6)",
+  "Preçario Madeira",
+  "Precário acrílico 4,8 × 3 cm — Natal",
+]) {
+  assert.ok(!bootstrap.includes(`name:'${name}'`), `${name} deve sair da galeria`);
+  assert.ok(!legacyPanel.includes(`aria-label="${name}"`), `${name} deve sair do seletor do editor`);
+}
+for (const name of ["Preçario Black Friday", "Expositor Madeira", "Placa acrilico 4,8 x 3 cm"]) {
+  assert.ok(bootstrap.includes(`name:'${name}'`), `${name} deve permanecer na galeria`);
+}
 const natalStart = legacyPanel.indexOf("<!-- Modelos natalinos:");
 const natalEnd = legacyPanel.indexOf("<!-- ==================== MODELO: PRECIFICADOR", natalStart);
 const natalEditor = natalStart >= 0 && natalEnd > natalStart ? legacyPanel.slice(natalStart, natalEnd) : "";
