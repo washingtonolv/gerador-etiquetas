@@ -77,16 +77,37 @@ for (const [key, label, asset] of [
   ["natalMadeira", "Preçario Madeira", "madeira-joao-e-maria.svg"],
   ["natalPrecario", "Precário acrílico 4,8 × 3 cm — Natal", "precario-acrilico-48x30.svg"],
 ]) {
-  component.selectModel(key);
+  component.state.model = key;
   const initial = component.renderVals();
   assert.equal(initial.isNatal, true);
   assert.equal(initial.printModel, label);
   assert.ok(existsSync(`${repoRoot}assets/natal/${asset}`));
   initial.natalLabels[0].setQty({ target: { value: "2" } });
   const updated = component.renderVals();
-  assert.equal(updated.natalGrid.length, 2);
+  assert.equal(updated.natalPages.length, 2);
   assert.equal(updated.printPages, 2);
 }
+
+const natalAcrylic = new Component();
+natalAcrylic.selectModel("placaAcrilicoNatal");
+const acrylicInitial = natalAcrylic.renderVals();
+assert.equal(acrylicInitial.printModel, "Placa acrilico Natal");
+assert.equal(acrylicInitial.isPlacaAcrilicoNatal, true);
+assert.equal(acrylicInitial.natalShowDescription, false);
+assert.equal(acrylicInitial.natalLabels[0].porShow, "99,99");
+acrylicInitial.natalLabels[0].setBrand({ target: { value: "boticario" } });
+acrylicInitial.natalLabels[0].setPor({ target: { value: "129,90" } });
+acrylicInitial.natalLabels[0].setDe({ target: { value: "" } });
+acrylicInitial.natalLabels[0].setQty({ target: { value: "25" } });
+const acrylicUpdated = natalAcrylic.renderVals();
+assert.equal(acrylicUpdated.natalLabels[0].natalBrand, "O Boticário");
+assert.equal(acrylicUpdated.natalLabels[0].porShow, "129,90");
+assert.equal(acrylicUpdated.natalLabels[0].hasDe, false);
+assert.deepEqual(Array.from(acrylicUpdated.natalPages, page => page.items.length), [24, 1]);
+assert.equal(acrylicUpdated.printPages, 2);
+assert.equal(acrylicUpdated.printOrientation, "Retrato");
+assert.equal(natalAcrylic.state.natalPrecarioLabels[0].qty, 1);
+
 component.selectModel("blackfriday");
 assert.equal(component.state.model, "blackfriday", "O novo modelo Black Friday deve poder ser selecionado");
 for (const disabledModel of ["blitzpreco", "aniversarioA6", "aniversarioA5"]) {
@@ -236,7 +257,7 @@ assert.match(html, /aria-label="Mais opções"/);
 assert.doesNotMatch(html, /renderVals\(\)\.addCurrent/);
 
 const template = html.slice(html.indexOf("<x-dc>"), html.indexOf('<script type="text/x-dc" data-dc-script>'));
-const localAliases = new Set(["g", "pl", "b", "bp", "vp", "true", "false"]);
+const localAliases = new Set(["g", "pl", "b", "bp", "vp", "page", "true", "false"]);
 const placeholderRoots = new Set([...template.matchAll(/\{\{\s*([A-Za-z_$][\w$]*)/g)].map(match => match[1]));
 const renderedValues = component.renderVals();
 assert.equal(typeof renderedValues.downloadBlitzPptx, "function", "O download recomposto do PowerPoint deve estar disponível");
@@ -323,15 +344,41 @@ assert.equal(restoredAnniversaryA5.state.aniversarioA5s[0].fontSizePt, 32);
 assert.equal(restoredAnniversaryA5.state.aniversarioA5s[0].name, "Perfume aniversário");
 restoredAnniversaryA5.componentWillUnmount();
 console.log("A5 anniversaryA5 editing, assets, pagination and persistence passed.");
+const getStoredItem = localStorage.getItem;
+const setStoredItem = localStorage.setItem;
+for (const [model, key] of [
+  ["a5blackfriday", "aniversarioA5s"],
+  ["a6blackfriday", "blackFridayA6s"],
+  ["natalMadeira", "natalMadeiraLabels"],
+  ["natalPrecario", "natalPrecarioLabels"],
+]) {
+  const saved = JSON.stringify({ model, a5NativeMigrated: true, [key]: [{ name: "Etiqueta salva" }] });
+  localStorage.getItem = storageKey => storageKey === "dd-etiquetas-v2" ? saved : null;
+  const restored = new Component();
+  restored.componentDidMount();
+  assert.equal(restored.state.model, "placa", `${model} deve abrir na Etiqueta Vitrine`);
+  restored.selectModel(model);
+  assert.equal(restored.state.model, "placa", `${model} não deve poder ser selecionado`);
+  const previousState = restored.state;
+  restored.selectModel("blackfriday");
+  assert.equal(restored.state.model, "blackfriday");
+  let written;
+  localStorage.setItem = (storageKey, value) => { if (storageKey === "dd-etiquetas-v2") written = JSON.parse(value); };
+  restored.componentDidUpdate({}, previousState);
+  assert.equal(written[key][0].name, "Etiqueta salva", `Os dados de ${model} devem ser preservados`);
+  restored.componentWillUnmount();
+}
+localStorage.getItem = getStoredItem;
+localStorage.setItem = setStoredItem;
+
 const nativeA5 = new Component();
-nativeA5.selectModel("a5blackfriday");
-assert.equal(nativeA5.state.model, "a5blackfriday");
+nativeA5.state.model = "a5blackfriday";
 assert.equal(nativeA5.getModelMeta().perPage, 2);
 nativeA5.state.aniversarioA5s = [{brand:"avon",name:"A5",porPrice:"99,90",qty:2}];
 assert.equal(nativeA5.renderVals().aniversarioA5Pages.length, 1);
 assert.equal(nativeA5.renderVals().printPaper, "A4");
 assert.equal(nativeA5.renderVals().printOrientation, "Paisagem");
-nativeA5.selectModel("a6blackfriday");
+nativeA5.state.model = "a6blackfriday";
 assert.equal(nativeA5.listKey(), "blackFridayA6s");
 nativeA5.state.blackFridayA6s = [{brand:"avon",name:"A6",porPrice:"59,90",qty:3}];
 assert.equal(nativeA5.renderVals().aniversarioA5Pages.length, 1);
@@ -341,7 +388,7 @@ nativeA5.state.blackFridayA6s = [];
 assert.equal(nativeA5.renderVals().printPages, 0, "Lista vazia não deve contar folha de impressão");
 nativeA5.state.blackFridayA6s = [{brand:"avon",name:"A6",porPrice:"59,90",qty:5}];
 assert.deepEqual(Array.from(nativeA5.renderVals().aniversarioA5Pages, p => p.items.length), [4,1]);
-nativeA5.selectModel("a5blackfriday");
+nativeA5.state.model = "a5blackfriday";
 nativeA5.state.aniversarioA5s = [{brand:"avon",name:"A5",porPrice:"99,90",qty:3}];
 assert.deepEqual(Array.from(nativeA5.renderVals().aniversarioA5Pages, p => p.items.length), [2,1]);
 
