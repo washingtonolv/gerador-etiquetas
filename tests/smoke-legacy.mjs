@@ -84,9 +84,30 @@ for (const [key, label, asset] of [
   assert.ok(existsSync(`${repoRoot}assets/natal/${asset}`));
   initial.natalLabels[0].setQty({ target: { value: "2" } });
   const updated = component.renderVals();
-  assert.equal(updated.natalGrid.length, 2);
+  assert.equal(updated.natalPages.length, 2);
   assert.equal(updated.printPages, 2);
 }
+
+const natalAcrylic = new Component();
+natalAcrylic.selectModel("placaAcrilicoNatal");
+const acrylicInitial = natalAcrylic.renderVals();
+assert.equal(acrylicInitial.printModel, "Placa acrilico Natal");
+assert.equal(acrylicInitial.isPlacaAcrilicoNatal, true);
+assert.equal(acrylicInitial.natalShowDescription, false);
+assert.equal(acrylicInitial.natalLabels[0].porShow, "99,99");
+acrylicInitial.natalLabels[0].setBrand({ target: { value: "boticario" } });
+acrylicInitial.natalLabels[0].setPor({ target: { value: "129,90" } });
+acrylicInitial.natalLabels[0].setDe({ target: { value: "" } });
+acrylicInitial.natalLabels[0].setQty({ target: { value: "25" } });
+const acrylicUpdated = natalAcrylic.renderVals();
+assert.equal(acrylicUpdated.natalLabels[0].natalBrand, "O Boticário");
+assert.equal(acrylicUpdated.natalLabels[0].porShow, "129,90");
+assert.equal(acrylicUpdated.natalLabels[0].hasDe, false);
+assert.deepEqual(Array.from(acrylicUpdated.natalPages, page => page.items.length), [24, 1]);
+assert.equal(acrylicUpdated.printPages, 2);
+assert.equal(acrylicUpdated.printOrientation, "Retrato");
+assert.equal(natalAcrylic.state.natalPrecarioLabels[0].qty, 1);
+
 component.selectModel("blackfriday");
 assert.equal(component.state.model, "blackfriday", "O novo modelo Black Friday deve poder ser selecionado");
 for (const disabledModel of ["blitzpreco", "aniversarioA6", "aniversarioA5"]) {
@@ -236,7 +257,7 @@ assert.match(html, /aria-label="Mais opções"/);
 assert.doesNotMatch(html, /renderVals\(\)\.addCurrent/);
 
 const template = html.slice(html.indexOf("<x-dc>"), html.indexOf('<script type="text/x-dc" data-dc-script>'));
-const localAliases = new Set(["g", "pl", "b", "bp", "vp", "true", "false"]);
+const localAliases = new Set(["g", "pl", "b", "bp", "vp", "page", "true", "false"]);
 const placeholderRoots = new Set([...template.matchAll(/\{\{\s*([A-Za-z_$][\w$]*)/g)].map(match => match[1]));
 const renderedValues = component.renderVals();
 assert.equal(typeof renderedValues.downloadBlitzPptx, "function", "O download recomposto do PowerPoint deve estar disponível");
