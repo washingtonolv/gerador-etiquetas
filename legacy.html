@@ -51,6 +51,7 @@
   .natal-acrylic-name {
     top: 17.4%; left: 8.4%; right: 23%; color: #fff; line-height: 1.14; overflow: hidden; text-overflow: ellipsis;
   }
+  .natal-acrylic-name[data-align="justify"] { text-align-last: justify; }
   .natal-acrylic-before { top: 40.2%; left: 10.4%; font-size: 5.4cqw; }
   .natal-acrylic-por { top: 61.5%; left: 10.4%; font-size: 5.4cqw; color: #f0c550; }
   .natal-acrylic-price { top: 68%; right: 10%; }
@@ -1792,19 +1793,19 @@
               </sc-if>
               <sc-if value="{{ natalShowDescription }}">
               <textarea value="{{ g.name }}" onChange="{{ g.setName }}" rows="2" placeholder="Descrição do produto" aria-label="Descrição do produto" style="width:100%;resize:vertical;border:1px solid #d8dee4;border-radius:8px;padding:9px;font-size:14px;font-weight:600"></textarea>
+              </sc-if>
               <details class="ux-advanced no-print" open="true"><summary>Formatação do nome</summary>
                 <div class="name-format-toolbar" style="display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap">
-                  <div role="group" aria-label="Alinhamento da descrição" style="display:flex;gap:3px">
-                    <button type="button" onClick="{{ g.alignLeft }}" aria-label="Alinhar à esquerda" aria-pressed="{{ g.isLeft }}" style="{{ g.alignLeftStyle }}">≡</button>
-                    <button type="button" onClick="{{ g.alignCenter }}" aria-label="Centralizar" aria-pressed="{{ g.isCenter }}" style="{{ g.alignCenterStyle }}">≡</button>
-                    <button type="button" onClick="{{ g.alignRight }}" aria-label="Alinhar à direita" aria-pressed="{{ g.isRight }}" style="{{ g.alignRightStyle }}">≡</button>
-                    <button type="button" onClick="{{ g.alignJustify }}" aria-label="Justificar" aria-pressed="{{ g.isJustify }}" style="{{ g.alignJustifyStyle }}">☰</button>
+                  <div role="group" aria-label="Alinhamento do nome" style="display:flex;gap:3px">
+                    <button type="button" onClick="{{ g.alignLeft }}" aria-label="Alinhar à esquerda" title="Alinhar à esquerda" aria-pressed="{{ g.isLeft }}" style="{{ g.alignLeftStyle }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5.0h18"/><path d="M3 9.5h12"/><path d="M3 14.0h16"/><path d="M3 18.5h10"/></svg></button>
+                    <button type="button" onClick="{{ g.alignCenter }}" aria-label="Centralizar" title="Centralizar" aria-pressed="{{ g.isCenter }}" style="{{ g.alignCenterStyle }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.0 5.0h18"/><path d="M6.0 9.5h12"/><path d="M4.0 14.0h16"/><path d="M7.0 18.5h10"/></svg></button>
+                    <button type="button" onClick="{{ g.alignRight }}" aria-label="Alinhar à direita" title="Alinhar à direita" aria-pressed="{{ g.isRight }}" style="{{ g.alignRightStyle }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5.0h18"/><path d="M9 9.5h12"/><path d="M5 14.0h16"/><path d="M11 18.5h10"/></svg></button>
+                    <button type="button" onClick="{{ g.alignJustify }}" aria-label="Justificar" title="Justificar" aria-pressed="{{ g.isJustify }}" style="{{ g.alignJustifyStyle }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5.0h18"/><path d="M3 9.5h18"/><path d="M3 14.0h18"/><path d="M3 18.5h18"/></svg></button>
                   </div>
                   <button type="button" onClick="{{ g.toggleBold }}" aria-label="Negrito" aria-pressed="{{ g.boldPressed }}" style="{{ g.boldStyle }}">B</button>
                   <label style="display:flex;align-items:center;gap:5px;font-size:12px"><button type="button" onClick="{{ g.openFontSizePicker }}" aria-label="Tamanho da fonte em pontos" aria-haspopup="listbox" aria-expanded="false" style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:70px;padding:7px;border:1px solid #d8dee4;border-radius:8px;background:#fff;color:#334155;cursor:pointer"><span>{{ g.fontSizePt }}</span><span aria-hidden="true">⌄</span></button> pt</label>
                 </div>
               </details>
-              </sc-if>
               <div style="display:flex;gap:8px">
                 <label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:700;color:#475569;letter-spacing:.4px">DE (ANTES)<input value="{{ g.dePrice }}" onChange="{{ g.setDe }}" onFocus="{{ g.selectPrice }}" onBlur="{{ g.formatDe }}" inputMode="decimal" placeholder="opcional" aria-label="Preço anterior" style="width:100%;border:1px solid #d8dee4;border-radius:8px;padding:8px;font-size:14px"></label>
                 <label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:700;color:#A72F50;letter-spacing:.4px">POR R$<input value="{{ g.porPrice }}" onChange="{{ g.setPor }}" onFocus="{{ g.selectPrice }}" onBlur="{{ g.formatPor }}" onKeyDown="{{ addOnEnter }}" inputMode="decimal" aria-label="Preço atual" style="width:100%;border:1px solid #B9DEDC;border-radius:8px;padding:8px;font-size:14px"></label>
@@ -1847,7 +1848,7 @@
                   <div class="natal-art" aria-hidden="true"></div>
                   <sc-if value="{{ isPlacaAcrilicoNatal }}">
                     <div class="natal-acrylic-brand" style="font-size:{{ g.natalBrandSize }}">{{ g.natalBrand }}<sc-if value="{{ g.natalBrandPlaceholder }}"><span class="no-print" aria-hidden="true">MARCA</span></sc-if></div>
-                    <div class="natal-acrylic-name" style="font-size:{{ g.natalNameSize }}">{{ g.natalName }}</div>
+                    <div class="natal-acrylic-name" data-align="{{ g.textAlign }}" style="font-size:{{ g.natalNameSize }};font-weight:{{ g.nameWeight }};text-align:{{ g.textAlign }}">{{ g.natalName }}</div>
                     <sc-if value="{{ g.hasDe }}"><div class="natal-acrylic-before">DE: R$ {{ g.deShow }}</div></sc-if>
                     <div class="natal-acrylic-por">POR:</div>
                     <div class="natal-acrylic-price" style="font-size:{{ g.natalPriceSize }}">R$ {{ g.porShow }}</div>
@@ -3673,7 +3674,7 @@ class Component extends DCLogic {
       };
     });
   }
-  openFontSizePicker(event, selected, onSelect) {
+  openFontSizePicker(event, selected, onSelect, maxSizePt = 32) {
     const trigger = event.currentTarget;
     const wasOpen = trigger.getAttribute("aria-expanded") === "true";
     this.closeFontSizePicker?.();
@@ -3694,7 +3695,7 @@ class Component extends DCLogic {
     menu.style.maxHeight = Math.max(32, Math.min(192, window.innerHeight - rect.bottom - 12)) + "px";
     const options = [];
     const choose = value => { this.closeFontSizePicker?.(true); onSelect(value); };
-    for (let value = 6; value <= 32; value++) {
+    for (let value = 6; value <= maxSizePt; value++) {
       const option = document.createElement("button");
       option.type = "button";
       option.textContent = String(value);
@@ -3733,7 +3734,7 @@ class Component extends DCLogic {
     };
     document.body.appendChild(menu);
     trigger.setAttribute("aria-expanded", "true");
-    options[Math.max(0, Math.min(26, selected - 6))].focus({ preventScroll: true });
+    options[Math.max(0, Math.min(options.length - 1, selected - 6))].focus({ preventScroll: true });
     menu.scrollTop = Math.max(0, (selected - 8) * 29);
     document.addEventListener("pointerdown", outside, true);
     document.addEventListener("scroll", scroll, true);
@@ -3741,20 +3742,21 @@ class Component extends DCLogic {
   }
   buildTextFormatting(key, item, i) {
     // Physical widths match each model's print grid in millimetres.
-    const specs = { natalMadeiraLabels: [55, 3.2, 800], natalPrecarioLabels: [48, 3.2, 800], pcrs: [48, 5.3, 700], prs: [65, 3.3, 800], mks: [64, 3.25, 800], mks2: [55, 3.25, 800], mks3: [55, 3.25, 800], placas: [50, 3.56, 700], aniversarioA6s: [105, 7.4, 700], blackFridayA6s: [105, 6.67, 700], aniversarioA5s: [148, 6.67, 700] };
+    const specs = { natalMadeiraLabels: [55, 3.2, 800], natalPrecarioLabels: [48, 3.2, 800], placasAcrilicoNatal: [48, 5.3, 900, 10], pcrs: [48, 5.3, 700], prs: [65, 3.3, 800], mks: [64, 3.25, 800], mks2: [55, 3.25, 800], mks3: [55, 3.25, 800], placas: [50, 3.56, 700], aniversarioA6s: [105, 7.4, 700], blackFridayA6s: [105, 6.67, 700], aniversarioA5s: [148, 6.67, 700] };
     const spec = specs[key];
     if (!spec) return {};
-    const [widthMm, defaultCqw, defaultWeight] = spec;
+    const [widthMm, defaultCqw, defaultWeight, maxSizePt = 32] = spec;
     const savedSize = Number(item.fontSizePt);
     const hasSize = Number.isFinite(savedSize) && savedSize >= 6;
-    const fontSizePt = hasSize ? Math.min(32, Math.round(savedSize)) : Math.max(6, Math.round(defaultCqw * widthMm * 72 / 2540));
+    const fontSizePt = hasSize ? Math.min(maxSizePt, Math.round(savedSize)) : Math.max(6, Math.round(defaultCqw * widthMm * 72 / 2540));
     const textAlign = ["left", "center", "right", "justify"].includes(item.textAlign) ? item.textAlign : ["aniversarioA6s", "aniversarioA5s", "blackFridayA6s"].includes(key) ? "center" : "left";
     const bold = typeof item.bold === "boolean" ? item.bold : !["aniversarioA6s", "aniversarioA5s", "blackFridayA6s"].includes(key);
     const update = patch => this.updateItem(key, i, patch);
     const buttonStyle = active => "flex:none; display:flex; align-items:center; justify-content:center; width:28px; height:34px; border-radius:6px; font-size:16px; font-weight:800; cursor:pointer; border:1px solid " + (active ? "#006B67; background:#E7F6F5; color:#006B67;" : "#d8dee4; background:#fff; color:#475569;");
     const formatting = {
       fontSizePt,
-      openFontSizePicker: e => this.openFontSizePicker(e, fontSizePt, value => update({ fontSizePt: value })),
+      hasCustomFontSize: hasSize,
+      openFontSizePicker: e => this.openFontSizePicker(e, fontSizePt, value => update({ fontSizePt: value }), maxSizePt),
       formattedNameSize: (fontSizePt * 2540 / (widthMm * 72)).toFixed(4) + "cqw",
       nameWeight: bold ? defaultWeight : 400,
       detailsWeight: item.bold === true ? 700 : 400,
@@ -3763,7 +3765,7 @@ class Component extends DCLogic {
       boldPressed: bold ? "true" : "false",
       boldStyle: buttonStyle(bold),
       toggleBold: () => update({ bold: !bold }),
-      setFontSizePt: e => update({ fontSizePt: Math.min(32, Math.max(6, parseInt(e.target.value, 10) || 6)) }),
+      setFontSizePt: e => update({ fontSizePt: Math.min(maxSizePt, Math.max(6, parseInt(e.target.value, 10) || 6)) }),
     };
     for (const value of ["left", "center", "right", "justify"]) {
       const suffix = value[0].toUpperCase() + value.slice(1);
@@ -4360,7 +4362,7 @@ ${this.variant.printStyleTag}</head>
         natalName,
         summaryName: natalName || natalBrand || "Sem marca",
         natalBrandSize: Math.min(4.8, 65 / (.95 * Math.max(1, natalBrand.length))) + "cqw",
-        natalNameSize: Math.max(3.4, Math.min(5.3, 125 / Math.max(1, natalName.length))) + "cqw",
+        natalNameSize: item.hasCustomFontSize ? item.formattedNameSize : Math.max(3.4, Math.min(5.3, 125 / Math.max(1, natalName.length))) + "cqw",
         natalPriceSize: Math.min(14.8, 65 / priceWidth) + "cqw",
       };
     }) : [];
