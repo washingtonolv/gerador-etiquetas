@@ -1764,7 +1764,7 @@
   <sc-if value="{{ isNatal }}" hint-placeholder-val="{{ true }}">
   <div class="workspace-layout natal-page" style="display:flex; flex:1; align-items:flex-start; flex-wrap:wrap;">
     <div class="no-print editor-col natal-editor-col {{ natalEditorClass }}" style="flex:1 1 340px; min-width:280px; padding:12px 18px; display:flex; flex-direction:column; gap:14px; border-right:1px solid #e7e2e4;">
-      <button class="panel-toggle" onClick="{{ togglePanel }}" title="{{ panelToggleTitle }}" aria-label="{{ panelToggleTitle }}" aria-expanded="{{ panelExpanded }}"><span class="panel-toggle-icon">{{ panelToggleIcon }}</span></button>
+      <button class="panel-toggle" onClick="{{ togglePanel }}" title="{{ panelToggleTitle }}" aria-label="{{ panelToggleTitle }}" aria-expanded="{{ panelExpanded }}"><span class="panel-toggle-icon" aria-hidden="true"><svg class="dd-icon" fill="currentColor" focusable="false" viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></span></button>
       <div class="editor-panel-content">
         <h2 style="font-size:20px;font-weight:700;margin:0;color:#463273">{{ printModel }} ({{ natalCount }})</h2>
         <div class="continuous-hint"><span class="enter-key">Enter</span><span>Após preencher o preço, pressione <strong>Enter</strong> para abrir a próxima etiqueta.</span></div>
@@ -1774,13 +1774,13 @@
             <div class="card-content"><div class="card-content-inner">
               <div style="display:flex;align-items:center;gap:8px">
                 <span style="font-size:11px;font-weight:800;color:#9aa6b1">#{{ g.n }}</span>
-                <select value="{{ g.brand }}" onChange="{{ g.setBrand }}" aria-label="Marca da etiqueta" style="flex:1;border:1px solid #d8dee4;border-radius:8px;padding:8px;font-size:12px;font-weight:600">
+                <select value="{{ g.brand }}" onChange="{{ g.setBrand }}" aria-label="Marca da etiqueta" style="flex:1;min-width:0;border:1px solid #d8dee4;border-radius:8px;padding:8px;font-size:12px;font-weight:600">
                   <sc-for list="{{ placaBrandOptions }}" as="b" hint-placeholder-count="17"><option value="{{ b.key }}">{{ b.label }}</option></sc-for>
                 </select>
-                <button onClick="{{ g.moveUp }}" title="Mover para cima" aria-label="Mover para cima">↑</button>
-                <button onClick="{{ g.moveDown }}" title="Mover para baixo" aria-label="Mover para baixo">↓</button>
-                <button onClick="{{ g.dup }}" title="Duplicar" aria-label="Duplicar">▢</button>
-                <button onClick="{{ g.remove }}" title="Remover" aria-label="Remover">×</button>
+                <button onClick="{{ g.moveUp }}" title="Mover para cima" style="background:none; border:none; color:#5a6873; font-size:14px; cursor:pointer; line-height:1; padding:2px;" aria-label="Mover para cima"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></svg></button>
+                <button onClick="{{ g.moveDown }}" title="Mover para baixo" style="background:none; border:none; color:#5a6873; font-size:14px; cursor:pointer; line-height:1; padding:2px;" aria-label="Mover para baixo"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
+                <button onClick="{{ g.dup }}" title="Duplicar" style="background:none; border:none; color:#5a6873; font-size:15px; cursor:pointer; line-height:1;" aria-label="Duplicar"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>
+                <button onClick="{{ g.remove }}" title="Remover" style="background:none; border:none; color:#b0392b; font-size:16px; cursor:pointer; line-height:1;" aria-label="Remover"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
               </div>
               <sc-if value="{{ natalShowDescription }}">
               <textarea value="{{ g.name }}" onChange="{{ g.setName }}" rows="2" placeholder="Descrição do produto" aria-label="Descrição do produto" style="width:100%;resize:vertical;border:1px solid #d8dee4;border-radius:8px;padding:9px;font-size:14px;font-weight:600"></textarea>
@@ -1805,24 +1805,26 @@
                 <sc-if value="{{ natalShowDescription }}"><label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#5a6873"><input type="checkbox" checked="{{ g.cada }}" onChange="{{ g.setCada }}"> Mostrar "cada"</label></sc-if>
                 <div style="flex:1"></div>
                 <div style="display:flex;align-items:center;gap:6px">
-                  <div style="display:flex;align-items:center;border:1px solid #d8dee4;border-radius:8px;overflow:hidden">
-                    <button onClick="{{ g.qtyMinus }}" title="Menos" aria-label="Menos">−</button>
+                  <div style="display:flex;align-items:center;border:1px solid #d8dee4;border-radius:6px;overflow:hidden">
+                    <button onClick="{{ g.qtyMinus }}" title="Menos" style="background:#fff; border:none; color:#006B67; font-size:16px; font-weight:800; cursor:pointer; padding:6px 9px; line-height:1;" aria-label="Menos"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 13H5v-2h14v2z"/></svg></button>
                     <input type="number" min="1" max="999" value="{{ g.qty }}" onChange="{{ g.setQty }}" aria-label="Quantidade de cópias" style="width:38px;border:none;border-radius:0;text-align:center;padding:6px">
-                    <button onClick="{{ g.qtyPlus }}" title="Mais" aria-label="Mais">+</button>
+                    <button onClick="{{ g.qtyPlus }}" title="Mais" style="background:#fff; border:none; color:#006B67; font-size:16px; font-weight:800; cursor:pointer; padding:6px 9px; line-height:1;" aria-label="Mais"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
                   </div><span style="font-size:12px;font-weight:600;color:#475569">cópias</span>
                 </div>
               </div>
             </div></div>
           </div>
         </sc-for>
-        <button onClick="{{ addCurrent }}" style="background:#fff;color:#006B67;border:1.5px dashed #A9DAD7;border-radius:14px;padding:14px;font-size:13px;font-weight:800;cursor:pointer">＋ Adicionar etiqueta</button>
+        <button onClick="{{ addCurrent }}" style="background:#fff; color:#006B67; border:1.5px dashed #A9DAD7; border-radius:14px; padding:14px; font-size:13px; font-weight:800; cursor:pointer;" style-hover="background:#E7F6F5; border-color:#006B67;"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>Adicionar etiqueta</button>
       </div>
     </div>
     <div class="preview-wrap" style="flex:9999 1 460px;padding:clamp(12px,3vw,26px);display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0">
       <div class="no-print" style="display:flex;align-items:center;gap:10px;width:100%;max-width:980px">
         <span style="font-size:12px;font-weight:700;color:#475569">{{ pageInfo }}</span><div style="flex:1"></div>
         <div class="zoombar" style="display:flex;align-items:center;gap:2px;background:#fff;border:1px solid #e4d4d9;border-radius:8px;padding:2px">
-          <button onClick="{{ zoomOut }}" title="Diminuir" aria-label="Diminuir">−</button><span style="font-size:12px;font-weight:700;color:#5a6873;min-width:38px;text-align:center">{{ zoomPct }}</span><button onClick="{{ zoomIn }}" title="Aumentar" aria-label="Aumentar">＋</button>
+          <button onClick="{{ zoomOut }}" title="Diminuir" style="background:none; border:none; font-size:16px; font-weight:800; color:#006B67; cursor:pointer; padding:4px 10px;" aria-label="Diminuir"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 13H5v-2h14v2z"/></svg></button>
+          <span style="font-size:12px;font-weight:700;color:#5a6873;min-width:38px;text-align:center">{{ zoomPct }}</span>
+          <button onClick="{{ zoomIn }}" title="Aumentar" style="background:none; border:none; font-size:16px; font-weight:800; color:#006B67; cursor:pointer; padding:4px 10px;" aria-label="Aumentar"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
         </div>
       </div>
       <div class="sheet" style="background:#fff;box-shadow:0 8px 34px rgba(30,50,70,.10);border-radius:18px;padding:clamp(12px,2.5vw,22px);width:100%;max-width:980px;zoom:{{ zoomVal }}">
@@ -1832,7 +1834,8 @@
             <div class="g-natal">
               <sc-for list="{{ page.items }}" as="g" hint-placeholder-count="1">
                 <div class="natal-card {{ natalFormat }}" data-active="{{ g.activeOn }}">
-                  <button type="button" class="no-print preview-activate" onClick="{{ g.activatePreview }}" aria-label="Editar esta etiqueta"></button><button type="button" class="no-print preview-delete" onClick="{{ g.removePreview }}" aria-label="Excluir etiqueta">×</button>
+                  <button type="button" class="no-print preview-activate" onClick="{{ g.activatePreview }}" aria-label="Editar esta etiqueta"></button>
+                  <button type="button" class="no-print preview-delete" onClick="{{ g.removePreview }}" title="Excluir etiqueta" aria-label="Excluir etiqueta"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
                   <div class="natal-art" aria-hidden="true"></div>
                   <sc-if value="{{ isPlacaAcrilicoNatal }}">
                     <div class="natal-acrylic-brand" style="font-size:{{ g.natalBrandSize }}">{{ g.natalBrand }}<sc-if value="{{ g.natalBrandPlaceholder }}"><span class="no-print" aria-hidden="true">MARCA</span></sc-if></div>
