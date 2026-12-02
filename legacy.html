@@ -44,13 +44,16 @@
   .natal-acrylic-sheets .g-natal { grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); }
   .natal-acrylic-sheets .g-natal + .g-natal { margin-top: 16px; }
   .natal-card.natal-acrylic { max-width: 320px; aspect-ratio: 48 / 30; font-family: Axiforma, Archivo, sans-serif; }
-  .natal-acrylic-brand, .natal-acrylic-before, .natal-acrylic-por, .natal-acrylic-price {
+  .natal-acrylic-brand, .natal-acrylic-name, .natal-acrylic-before, .natal-acrylic-por, .natal-acrylic-price {
     position: absolute; color: #fbf1da; font-weight: 900; line-height: 1; white-space: nowrap;
   }
-  .natal-acrylic-brand { top: 9%; left: 5%; right: 28%; letter-spacing: .18em; text-transform: uppercase; }
-  .natal-acrylic-before { top: 39%; left: 10.4%; right: 9.8%; display: flex; justify-content: space-between; font-size: 5.4cqw; }
+  .natal-acrylic-brand { top: 3%; left: 10%; right: 24%; letter-spacing: .18em; text-transform: uppercase; }
+  .natal-acrylic-name {
+    top: 17.4%; left: 8.4%; right: 23%; color: #fff; line-height: 1.14; overflow: hidden; text-overflow: ellipsis;
+  }
+  .natal-acrylic-before { top: 40.2%; left: 10.4%; font-size: 5.4cqw; }
   .natal-acrylic-por { top: 61.5%; left: 10.4%; font-size: 5.4cqw; color: #f0c550; }
-  .natal-acrylic-price { top: 62%; right: 5.8%; }
+  .natal-acrylic-price { top: 68%; right: 10%; }
   @media (hover: hover) {
     .natal-acrylic .preview-delete { opacity: 0; }
     .natal-acrylic:hover .preview-delete, .natal-acrylic .preview-delete:focus-visible { opacity: 1; }
@@ -1763,7 +1766,7 @@
   <!-- Modelos natalinos: editor completo com controles, prévia e impressão. -->
   <sc-if value="{{ isNatal }}" hint-placeholder-val="{{ true }}">
   <div class="workspace-layout natal-page" style="display:flex; flex:1; align-items:flex-start; flex-wrap:wrap;">
-    <div class="no-print editor-col natal-editor-col {{ natalEditorClass }}" style="flex:1 1 340px; min-width:280px; padding:12px 18px; display:flex; flex-direction:column; gap:14px; border-right:1px solid #e7e2e4;">
+    <div class="no-print editor-col natal-editor-col" style="flex:1 1 340px; min-width:280px; padding:12px 18px; display:flex; flex-direction:column; gap:14px; border-right:1px solid #e7e2e4;">
       <button class="panel-toggle" onClick="{{ togglePanel }}" title="{{ panelToggleTitle }}" aria-label="{{ panelToggleTitle }}" aria-expanded="{{ panelExpanded }}"><span class="panel-toggle-icon" aria-hidden="true"><svg class="dd-icon" fill="currentColor" focusable="false" viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></span></button>
       <div class="editor-panel-content">
         <h2 style="font-size:20px;font-weight:700;margin:0;color:#463273">{{ printModel }} ({{ natalCount }})</h2>
@@ -1782,6 +1785,11 @@
                 <button onClick="{{ g.dup }}" title="Duplicar" style="background:none; border:none; color:#5a6873; font-size:15px; cursor:pointer; line-height:1;" aria-label="Duplicar"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>
                 <button onClick="{{ g.remove }}" title="Remover" style="background:none; border:none; color:#b0392b; font-size:16px; cursor:pointer; line-height:1;" aria-label="Remover"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
               </div>
+              <sc-if value="{{ isPlacaAcrilicoNatal }}">
+                <label style="display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:700;color:#475569;letter-spacing:.4px">NOME DO PRODUTO
+                  <input type="text" value="{{ g.name }}" onChange="{{ g.setName }}" aria-label="Nome do produto" style="width:100%">
+                </label>
+              </sc-if>
               <sc-if value="{{ natalShowDescription }}">
               <textarea value="{{ g.name }}" onChange="{{ g.setName }}" rows="2" placeholder="Descrição do produto" aria-label="Descrição do produto" style="width:100%;resize:vertical;border:1px solid #d8dee4;border-radius:8px;padding:9px;font-size:14px;font-weight:600"></textarea>
               <details class="ux-advanced no-print" open="true"><summary>Formatação do nome</summary>
@@ -1839,7 +1847,8 @@
                   <div class="natal-art" aria-hidden="true"></div>
                   <sc-if value="{{ isPlacaAcrilicoNatal }}">
                     <div class="natal-acrylic-brand" style="font-size:{{ g.natalBrandSize }}">{{ g.natalBrand }}<sc-if value="{{ g.natalBrandPlaceholder }}"><span class="no-print" aria-hidden="true">MARCA</span></sc-if></div>
-                    <sc-if value="{{ g.hasDe }}"><div class="natal-acrylic-before"><span>DE:</span><span>R$ {{ g.deShow }}</span></div></sc-if>
+                    <div class="natal-acrylic-name" style="font-size:{{ g.natalNameSize }}">{{ g.natalName }}</div>
+                    <sc-if value="{{ g.hasDe }}"><div class="natal-acrylic-before">DE: R$ {{ g.deShow }}</div></sc-if>
                     <div class="natal-acrylic-por">POR:</div>
                     <div class="natal-acrylic-price" style="font-size:{{ g.natalPriceSize }}">R$ {{ g.porShow }}</div>
                   </sc-if>
@@ -3363,7 +3372,7 @@ class Component extends DCLogic {
     activePlacaAcrilicoNatal: 0,
     natalMadeiraLabels: [{ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }],
     natalPrecarioLabels: [{ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }],
-    placasAcrilicoNatal: [{ brand: "semmarca", dePrice: "99,99", porPrice: "99,99", qty: 1 }],
+    placasAcrilicoNatal: [{ brand: "semmarca", name: "Kit Presente Cuidados", dePrice: "99,99", porPrice: "99,99", qty: 1 }],
     activeMk: 0,
     activeMk2: 0,
     activeMk3: 0,
@@ -3554,7 +3563,7 @@ class Component extends DCLogic {
     placa: { key: "placas", activeKey: "activePlaca", label: "Etiqueta Vitrine", perPage: 12, create: () => ({ brand: "semmarca", name: "Novo produto", desc: "", dePrice: "", porPrice: "0,00" }) },
     natalMadeira: { key: "natalMadeiraLabels", activeKey: "activeNatalMadeira", label: "Preçario Madeira", perPage: 1, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }) },
     natalPrecario: { key: "natalPrecarioLabels", activeKey: "activeNatalPrecario", label: "Precário acrílico 4,8 × 3 cm — Natal", perPage: 1, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }) },
-    placaAcrilicoNatal: { key: "placasAcrilicoNatal", activeKey: "activePlacaAcrilicoNatal", label: "Placa acrilico Natal", perPage: 24, create: () => ({ brand: "semmarca", dePrice: "", porPrice: "0,00", qty: 1 }) },
+    placaAcrilicoNatal: { key: "placasAcrilicoNatal", activeKey: "activePlacaAcrilicoNatal", label: "Placa acrilico Natal", perPage: 24, create: () => ({ brand: "semmarca", name: "", dePrice: "", porPrice: "0,00", qty: 1 }) },
     pcr: { key: "pcrs", activeKey: "activePcr", label: "Expositor Madeira", perPage: 9, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00" }) },
     prec: { key: "prs", activeKey: "activePr", label: "Placa de Acrílico Promoção", perPage: 12, create: () => ({ brand: "semmarca", fundo: "rosa", name: "Novo produto", dePrice: "", porPrice: "0,00" }) },
     make: { key: "mks", activeKey: "activeMk", label: this.variant.makeLabel, perPage: 12, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: false }) },
@@ -3645,7 +3654,7 @@ class Component extends DCLogic {
     setTimeout(() => {
       const cards = document.querySelectorAll(".workspace-layout .card-box");
       const card = cards[cards.length - 1];
-      const field = card?.querySelector('[aria-label="Nome do produto"], [aria-label="Nome da vendedora"], .natal-acrylic-editor select');
+      const field = card?.querySelector('[aria-label="Nome do produto"], [aria-label="Nome da vendedora"]');
       if (field) {
         field.scrollIntoView({ behavior: "smooth", block: "center" });
         field.focus();
@@ -4342,13 +4351,16 @@ ${this.variant.printStyleTag}</head>
     const placasAcrilicoNatal = isPlacaAcrilicoNatal ? this.state.placasAcrilicoNatal.map((g, i) => {
       const item = this.buildItem("placasAcrilicoNatal", g, i);
       const natalBrand = item.hasBrand ? this.brandLabels[g.brand] || "" : "";
+      const natalName = String(item.name ?? "").trim();
       const priceWidth = 1.65 + (item.porShow.length - 1) * .67;
       return {
         ...item,
         natalBrand,
         natalBrandPlaceholder: !natalBrand,
-        summaryName: natalBrand || "Sem marca",
+        natalName,
+        summaryName: natalName || natalBrand || "Sem marca",
         natalBrandSize: Math.min(4.8, 65 / (.95 * Math.max(1, natalBrand.length))) + "cqw",
+        natalNameSize: Math.max(3.4, Math.min(5.3, 125 / Math.max(1, natalName.length))) + "cqw",
         natalPriceSize: Math.min(14.8, 65 / priceWidth) + "cqw",
       };
     }) : [];
@@ -4611,7 +4623,6 @@ ${this.variant.printStyleTag}</head>
       natalEmpty: isNatal && activeList.length === 0,
       natalPages,
       natalFormat: isPlacaAcrilicoNatal ? "natal-acrylic" : isNatalMadeira ? "madeira" : "precario",
-      natalEditorClass: isPlacaAcrilicoNatal ? "natal-acrylic-editor" : "",
       natalSheetsClass: isPlacaAcrilicoNatal ? "natal-acrylic-sheets" : "",
       tabPlacaAcrilicoNatalOn: isPlacaAcrilicoNatal ? "1" : "0",
       tabPlacaAcrilicoNatalPressed: isPlacaAcrilicoNatal ? "true" : "false",
@@ -4750,7 +4761,7 @@ ${this.variant.printStyleTag}</head>
           const cards = editor.querySelectorAll(".card-box");
           const nextCard = cards[cards.length - 1];
           if (!nextCard) return;
-          const field = nextCard.querySelector('[aria-label="Nome do produto"], [aria-label="Nome da vendedora"], .natal-acrylic-editor select');
+          const field = nextCard.querySelector('[aria-label="Nome do produto"], [aria-label="Nome da vendedora"]');
           if (field) {
             field.scrollIntoView({ behavior: "smooth", block: "center" });
             field.focus();
