@@ -121,6 +121,24 @@ assert.equal(acrylicUpdated.printPages, 2);
 assert.equal(acrylicUpdated.printOrientation, "Retrato");
 assert.equal(natalAcrylic.state.natalPrecarioLabels[0].qty, 1);
 
+const madeira = new Component();
+madeira.selectModel("madeiraJoaoMaria");
+const madeiraItem = madeira.renderVals().natalLabels[0];
+assert.equal(madeira.renderVals().printModel, "Madeira João e Maria");
+madeiraItem.setBrand({ target: { value: "avon" } });
+madeiraItem.setName({ target: { value: "Kit de Natal" } });
+madeiraItem.setPor({ target: { value: "89,90" } });
+madeiraItem.setQty({ target: { value: "10" } });
+madeiraItem.alignCenter();
+const madeiraUpdated = madeira.renderVals();
+assert.deepEqual(Array.from(madeiraUpdated.natalPages, page => page.items.length), [9, 1]);
+assert.equal(madeiraUpdated.natalPages[1].items[0].name, "Kit de Natal");
+assert.equal(madeiraUpdated.natalPages[1].items[0].madeiraBrand, "Avon");
+assert.equal(madeiraUpdated.natalPages[1].items[0].porShow, "89,90");
+assert.equal(madeiraUpdated.natalPages[1].items[0].textAlign, "center");
+assert.equal(madeiraUpdated.printOrientation, "Retrato");
+assert.equal(madeira.state.natalMadeiraLabels[0].name, "Novo produto");
+
 component.selectModel("blackfriday");
 assert.equal(component.state.model, "blackfriday", "O novo modelo Black Friday deve poder ser selecionado");
 for (const disabledModel of ["blitzpreco", "aniversarioA6", "aniversarioA5"]) {
