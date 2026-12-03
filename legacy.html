@@ -58,10 +58,14 @@
   .natal-acrylic-before { top: 40.2%; left: 10.4%; font-size: 5.4cqw; }
   .natal-acrylic-por { top: 61.5%; left: 10.4%; font-size: 5.4cqw; color: #f0c550; }
   .natal-acrylic-price { top: 68%; right: 10%; }
-  .natal-madeira-brand, .natal-madeira-name, .natal-madeira-before, .natal-madeira-por, .natal-madeira-price, .natal-madeira-each {
+  .natal-madeira-name, .natal-madeira-before, .natal-madeira-por, .natal-madeira-price, .natal-madeira-each {
     position: absolute; color: #faf0dc; font-weight: 900; line-height: 1.06;
   }
-  .natal-madeira-brand { top: 6%; left: 26%; right: 26%; color: #6b1028; text-align: center; text-transform: uppercase; }
+  /* A arte original inclui a marca João e Maria no canto superior esquerdo. */
+  .natal-madeira-brand-logo {
+    position: absolute; top: 4.9%; left: 7.2%; width: 19%; height: 7.7%;
+    background: #fff9ef center / contain no-repeat; pointer-events: none;
+  }
   .natal-madeira-name {
     top: 13.2%; left: 9%; right: 9%; max-height: 8.8%; color: #6b1028;
     overflow: hidden; overflow-wrap: anywhere; white-space: pre-line;
@@ -1798,7 +1802,7 @@
               <div style="display:flex;align-items:center;gap:8px">
                 <span style="font-size:11px;font-weight:800;color:#9aa6b1">#{{ g.n }}</span>
                 <select value="{{ g.brand }}" onChange="{{ g.setBrand }}" aria-label="Marca da etiqueta" style="flex:1;min-width:0;border:1px solid #d8dee4;border-radius:8px;padding:8px;font-size:12px;font-weight:600">
-                  <sc-for list="{{ placaBrandOptions }}" as="b" hint-placeholder-count="17"><option value="{{ b.key }}">{{ b.label }}</option></sc-for>
+                  <sc-for list="{{ natalBrandOptions }}" as="b" hint-placeholder-count="17"><option value="{{ b.key }}">{{ b.label }}</option></sc-for>
                 </select>
                 <button onClick="{{ g.moveUp }}" title="Mover para cima" style="background:none; border:none; color:#5a6873; font-size:14px; cursor:pointer; line-height:1; padding:2px;" aria-label="Mover para cima"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></svg></button>
                 <button onClick="{{ g.moveDown }}" title="Mover para baixo" style="background:none; border:none; color:#5a6873; font-size:14px; cursor:pointer; line-height:1; padding:2px;" aria-label="Mover para baixo"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
@@ -1873,7 +1877,9 @@
                     <div class="natal-acrylic-price" style="font-size:{{ g.natalPriceSize }}">R$ {{ g.porShow }}</div>
                   </sc-if>
                   <sc-if value="{{ isMadeiraJoaoMaria }}">
-                    <div class="natal-madeira-brand" style="font-size:{{ g.madeiraBrandSize }}">{{ g.madeiraBrand }}</div>
+                    <sc-if value="{{ g.madeiraReplaceLogo }}">
+                      <div class="natal-madeira-brand-logo" style="background-image:{{ g.madeiraLogoBg }}" aria-hidden="true"></div>
+                    </sc-if>
                     <div class="natal-madeira-name" style="font-size:{{ g.formattedNameSize }};font-weight:{{ g.nameWeight }};text-align:{{ g.textAlign }}">{{ g.name }}</div>
                     <sc-if value="{{ g.hasDe }}"><div class="natal-madeira-before">DE: R$ {{ g.deShow }}</div></sc-if>
                     <div class="natal-madeira-por">POR:</div>
@@ -3402,7 +3408,7 @@ class Component extends DCLogic {
     natalMadeiraLabels: [{ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }],
     natalPrecarioLabels: [{ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }],
     placasAcrilicoNatal: [{ brand: "semmarca", name: "Kit Presente Cuidados", dePrice: "99,99", porPrice: "99,99", qty: 1 }],
-    madeiraJoaoMariaLabels: [{ brand: "semmarca", name: "Novo produto", dePrice: "129,90", porPrice: "99,90", cada: false, qty: 1 }],
+    madeiraJoaoMariaLabels: [{ brand: "joaoemaria", name: "Novo produto", dePrice: "129,90", porPrice: "99,90", cada: false, qty: 1 }],
     activeMk: 0,
     activeMk2: 0,
     activeMk3: 0,
@@ -3505,7 +3511,7 @@ class Component extends DCLogic {
     },
     madeiraJoaoMaria: {
       sheets: ".natal-madeira-sheets",
-      labels: ".natal-madeira .natal-art",
+      labels: ".natal-madeira .natal-art, .natal-madeira-brand-logo",
       bodyClass: "natal-print",
       css: this.natalPrintCss,
     },
@@ -3573,7 +3579,7 @@ class Component extends DCLogic {
     kiss: "Kiss NY", larive: "La Rive", mahogany: "Mahogany",
     marimaria: "Mari Maria", marykay: "Mary Kay", mascavo: "Mascavo",
     pariselysees: "Paris Elysees", rubykisses: "Ruby Kisses", styleandscents: "Style & Scents",
-    truss: "Truss", vizzela: "Vizzela", semmarca: "Sem marca",
+    truss: "Truss", vizzela: "Vizzela", joaoemaria: "João e Maria", semmarca: "Sem marca",
   };
   // Monta as opções de marca a partir das chaves; "semmarca" sempre fica por último.
   brandOptionsFor(keys, labelOverrides = {}) {
@@ -3595,6 +3601,7 @@ class Component extends DCLogic {
     "kiss", "larive", "mahogany", "marimaria", "marykay", "mascavo",
     "pariselysees", "rubykisses", "truss", "vizzela",
   ]);
+  madeiraBrandOptions = [{ key: "joaoemaria", label: this.brandLabels.joaoemaria }, ...this.placaBrands];
   modelMeta = {
     a6blackfriday: { key:"blackFridayA6s", activeKey:"activeBlackFridayA6",label:"A5 Black Friday (A6)",perPage:4,create:()=>({brand:"avon",name:"PRODUTO",desc:"Descrição",dePrice:"",porPrice:"0,00",cada:true,qty:1,fontSizePt:22,textAlign:"center",bold:false}) },
     a5blackfriday: { key: "aniversarioA5s", activeKey: "activeAniversarioA5", label: "A5 Black Friday", perPage: 2, create: () => ({brand:"avon",name:"PRODUTO",desc:"Descrição",dePrice:"",porPrice:"0,00",cada:true,qty:1,fontSizePt:28,textAlign:"center",bold:false}) },
@@ -3602,7 +3609,7 @@ class Component extends DCLogic {
     natalMadeira: { key: "natalMadeiraLabels", activeKey: "activeNatalMadeira", label: "Preçario Madeira", perPage: 1, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }) },
     natalPrecario: { key: "natalPrecarioLabels", activeKey: "activeNatalPrecario", label: "Precário acrílico 4,8 × 3 cm — Natal", perPage: 1, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }) },
     placaAcrilicoNatal: { key: "placasAcrilicoNatal", activeKey: "activePlacaAcrilicoNatal", label: "Placa acrilico Natal", perPage: 24, create: () => ({ brand: "semmarca", name: "", dePrice: "", porPrice: "0,00", qty: 1 }) },
-    madeiraJoaoMaria: { key: "madeiraJoaoMariaLabels", activeKey: "activeMadeiraJoaoMaria", label: "Madeira João e Maria", perPage: 9, create: () => ({ brand: "semmarca", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
+    madeiraJoaoMaria: { key: "madeiraJoaoMariaLabels", activeKey: "activeMadeiraJoaoMaria", label: "Madeira João e Maria", perPage: 9, create: () => ({ brand: "joaoemaria", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     pcr: { key: "pcrs", activeKey: "activePcr", label: "Expositor Madeira", perPage: 9, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00" }) },
     prec: { key: "prs", activeKey: "activePr", label: "Placa de Acrílico Promoção", perPage: 12, create: () => ({ brand: "semmarca", fundo: "rosa", name: "Novo produto", dePrice: "", porPrice: "0,00" }) },
     make: { key: "mks", activeKey: "activeMk", label: this.variant.makeLabel, perPage: 12, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: false }) },
@@ -4349,7 +4356,8 @@ ${this.variant.printStyleTag}</head>
   importText(txt) {
     const norm = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
     const brandByName = {};
-    for (const b of [...this.placaBrands, ...this.pais6Brands, ...this.blackFridayBrands]) brandByName[norm(b.label)] = b.key;
+    const placaOptions = this.state.model === "madeiraJoaoMaria" ? this.madeiraBrandOptions : this.placaBrands;
+    for (const b of [...placaOptions, ...this.pais6Brands, ...this.blackFridayBrands]) brandByName[norm(b.label)] = b.key;
     const isPrice = t => /^r?\$?\s*(?:\d{1,3}(?:\.\d{3})+|\d{1,6})(?:[,.]\d{1,2})?$/.test(String(t).trim());
     const clean = t => String(t).trim().replace(/^r\$\s*/i, "").replace(/^"|"$/g, "");
     const rows = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
@@ -4415,12 +4423,12 @@ ${this.variant.printStyleTag}</head>
     }) : [];
     const madeiraJoaoMariaLabels = isMadeiraJoaoMaria ? this.state.madeiraJoaoMariaLabels.map((g, i) => {
       const item = this.buildItem("madeiraJoaoMariaLabels", g, i);
-      const madeiraBrand = item.hasBrand ? this.brandLabels[g.brand] || "" : "";
+      const hasReplacementLogo = item.hasBrand && this.placaBrands.some(brand => brand.key === item.brand);
       const priceWidth = 1.65 + (item.porShow.length - 1) * .67;
       return {
         ...item,
-        madeiraBrand,
-        madeiraBrandSize: Math.min(3.9, 48 / (.75 * Math.max(1, madeiraBrand.length))) + "cqw",
+        madeiraReplaceLogo: item.brand !== "joaoemaria",
+        madeiraLogoBg: hasReplacementLogo ? item.brandBg : "none",
         madeiraPriceSize: Math.min(19.6, 78 / priceWidth) + "cqw",
       };
     }) : [];
@@ -4685,6 +4693,7 @@ ${this.variant.printStyleTag}</head>
       natalLegacyLayout,
       natalShowDescription: !isPlacaAcrilicoNatal,
       natalNameLabel: isMadeiraJoaoMaria ? "Nome do produto" : "Descrição do produto",
+      natalBrandOptions: isMadeiraJoaoMaria ? this.madeiraBrandOptions : this.placaBrands,
       natalLabels: isNatal ? activeList : [],
       natalCount: isNatal ? activeList.length : 0,
       natalEmpty: isNatal && activeList.length === 0,
