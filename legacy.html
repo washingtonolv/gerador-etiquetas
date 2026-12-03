@@ -47,7 +47,7 @@
   :is(.natal-acrylic-sheets, .natal-madeira-sheets) .g-natal + .g-natal { margin-top: 16px; }
   .natal-card.natal-acrylic { max-width: 320px; aspect-ratio: 48 / 30; font-family: Axiforma, Archivo, sans-serif; }
   .natal-card.natal-madeira { max-width: 240px; font-family: Axiforma, Archivo, sans-serif; }
-  .natal-acrylic-brand, .natal-acrylic-name, .natal-acrylic-before, .natal-acrylic-por, .natal-acrylic-price, .natal-acrylic-each {
+  .natal-acrylic-brand, .natal-acrylic-name, .natal-acrylic-before, .natal-acrylic-por, .natal-acrylic-offer {
     position: absolute; color: #fbf1da; font-weight: 900; line-height: 1; white-space: nowrap;
   }
   .natal-acrylic-brand { top: 3%; left: 10%; right: 24%; letter-spacing: .18em; text-transform: uppercase; }
@@ -57,8 +57,9 @@
   .natal-acrylic-name[data-align="justify"] { text-align-last: justify; }
   .natal-acrylic-before { top: 40.2%; left: 10.4%; font-size: 5.4cqw; }
   .natal-acrylic-por { top: 61.5%; left: 10.4%; font-size: 5.4cqw; color: #f0c550; }
-  .natal-acrylic-price { top: 68%; right: 10%; }
-  .natal-acrylic-each { top: 73%; left: 10.4%; font-size: 4.2cqw; color: #f0c550; }
+  .natal-acrylic-offer { top: 68%; right: 10%; text-align: right; }
+  .natal-acrylic-offer:has(.natal-acrylic-each) { top: auto; bottom: 8.5%; }
+  .natal-acrylic-each { margin-top: .6cqw; font-size: 4.2cqw; color: #f0c550; }
   .natal-madeira-name, .natal-madeira-before, .natal-madeira-por, .natal-madeira-price, .natal-madeira-each {
     position: absolute; color: #faf0dc; font-weight: 900; line-height: 1.06;
   }
@@ -1877,8 +1878,10 @@
                     <div class="natal-acrylic-name" data-align="{{ g.textAlign }}" style="font-size:{{ g.natalNameSize }};font-weight:{{ g.nameWeight }};text-align:{{ g.textAlign }}">{{ g.natalName }}</div>
                     <sc-if value="{{ g.hasDe }}"><div class="natal-acrylic-before">DE: R$ {{ g.deShow }}</div></sc-if>
                     <div class="natal-acrylic-por">POR:</div>
-                    <div class="natal-acrylic-price" style="font-size:{{ g.natalPriceSize }}">R$ {{ g.porShow }}</div>
-                    <sc-if value="{{ g.showCada }}"><div class="natal-acrylic-each">cada</div></sc-if>
+                    <div class="natal-acrylic-offer">
+                      <div class="natal-acrylic-price" style="font-size:{{ g.natalPriceSize }}">R$ {{ g.porShow }}</div>
+                      <sc-if value="{{ g.showCada }}"><div class="natal-acrylic-each">cada</div></sc-if>
+                    </div>
                   </sc-if>
                   <sc-if value="{{ isMadeiraJoaoMaria }}">
                     <sc-if value="{{ g.madeiraReplaceLogo }}">
