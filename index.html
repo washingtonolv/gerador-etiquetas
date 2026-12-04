@@ -75,6 +75,10 @@
     .meta>div{display:contents}.model-name{grid-column:1/-1;min-height:44px;font-size:16px;line-height:22px;font-weight:700;color:#203d36}
     .model-sub{margin-top:10px;display:flex;align-items:center;min-height:44px;font-size:13px;line-height:18px;color:#536d68}
     .arrow{margin-top:10px;width:44px;height:44px}.arrow img{display:block}
+    #gallery{width:100%;max-width:1328px;flex-shrink:0;margin:0 auto}
+    #recent-models{margin-bottom:24px}
+    #recent-title{font-size:18px;line-height:24px;margin:0 0 12px}
+    @media(min-width:1101px){#recent-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
     .new-badge{top:21px;right:21px;width:56px;height:26px;padding:6px 8px;transform:none;border-radius:7px;background:#f6e8be;font-weight:700;box-shadow:0 3px 5px #80601e30}
     @media(min-width:1101px){.intro{margin:0 auto; padding-top:0; order:4}#home{display:flex;flex-direction:column}.topbar,.toolbar,.gallery,.intro{width:100%;flex-shrink:0}.intro h1{margin-top:11px}.intro .subtitle{margin-top:12px}}
     @media(max-width:1100px){#home{padding:0 32px 48px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:36px;line-height:42px}}
@@ -86,7 +90,13 @@
     <header class="topbar"><div class="brand"><span class="brand-icon">D&amp;D</span>Gerador de Etiquetas</div><span class="topnote">Central de modelos de impressão</span></header>
     <section class="intro"><div class="eyebrow">Biblioteca de modelos</div><h1>Qual etiqueta vamos criar?</h1><p class="subtitle">Escolha um modelo para abrir seu espaço de edição, configurar os produtos e preparar a impressão.</p></section>
     <div class="toolbar"><strong id="count" role="status" aria-live="polite">Modelos disponíveis</strong><input id="search" type="search" placeholder="Buscar modelo de etiqueta..." aria-label="Buscar modelo"></div>
-    <section class="gallery" id="gallery" aria-label="Modelos de etiquetas"></section>
+    <div id="gallery">
+      <section id="recent-models" aria-labelledby="recent-title" hidden>
+        <h2 id="recent-title">Recentes</h2>
+        <div class="gallery" id="recent-cards"></div>
+      </section>
+      <section class="gallery" id="other-models" aria-label="Outros modelos de etiquetas"></section>
+    </div>
     <p id="empty">Nenhum modelo encontrado. Tente um nome mais curto ou limpe a busca para ver todos.</p>
   </main>
   <section id="workspace" aria-label="Editor de etiquetas">
@@ -105,12 +115,14 @@
         {name:'Expositor Madeira',image:'assets/precario/template.png',tint:'#f7f1e8'},
         {name:'Cartões vendedoras',image:'assets/vendedoras/verde.svg',tint:'#e7f6f1'},
         {name:'Preçario Black Friday',tint:'#ffe9ee',accent:'#bc2d56'},
-        {name:'Placa acrilico Natal',image:'assets/natal/precario-acrilico-48x30.svg',tint:'#f8e9ed',isNew:true},
-        {name:'Madeira João e Maria',image:'assets/natal/madeira-joao-e-maria.svg',tint:'#f8e9ed',isNew:true},
-        {name:'Régua de Preços Natal',image:'assets/natal/precario-acrilico-48x30.svg',tint:'#f8e9ed',isNew:true}
+        {name:'Placa acrilico Natal',image:'assets/natal/precario-acrilico-48x30.svg',tint:'#f8e9ed',isNew:true,recent:true},
+        {name:'Madeira João e Maria',image:'assets/natal/madeira-joao-e-maria.svg',tint:'#f8e9ed',isNew:true,recent:true},
+        {name:'Régua de Preços Natal',image:'assets/natal/precario-acrilico-48x30.svg',tint:'#f8e9ed',recent:true,isNew:true}
       ];
       const frame = document.getElementById('app-frame');
-      const gallery = document.getElementById('gallery');
+      const recentModels = document.getElementById('recent-models');
+      const recentCards = document.getElementById('recent-cards');
+      const otherModels = document.getElementById('other-models');
       const input = document.getElementById('search');
       let active = null;
       let lastModelButton = null;
@@ -180,7 +192,9 @@
         const visible=models.filter(m=>m.name.toLocaleLowerCase('pt-BR').includes(q));
         document.getElementById('count').textContent=visible.length+' modelos disponíveis';
         document.getElementById('empty').style.display=visible.length?'none':'block';
-        gallery.replaceChildren();
+        recentModels.hidden = !visible.some(model => model.recent);
+        recentCards.replaceChildren();
+        otherModels.replaceChildren();
         visible.forEach(model=>{
           const button=document.createElement('button');button.className='model';button.dataset.model=model.name;button.type='button';
           if(model.isNew){button.classList.add('model-new');const badge=document.createElement('span');badge.className='new-badge';badge.textContent='NOVO';button.appendChild(badge);}
@@ -194,7 +208,10 @@
           const labels=document.createElement('div');const name=document.createElement('div');name.className='model-name';name.textContent=model.name;
           const sub=document.createElement('div');sub.className='model-sub';sub.textContent='Abrir editor de etiqueta';labels.append(name,sub);
           const arrow=document.createElement('span');arrow.className='arrow';arrow.innerHTML='<span aria-hidden="true">→</span>';meta.append(labels,arrow);
-          button.append(art,meta);button.addEventListener('click',()=>{lastModelButton=button;activate(model)});gallery.appendChild(button);
+          button.append(art,meta);
+          button.addEventListener('click',()=>{lastModelButton=button;activate(model)});
+          const cards = model.recent ? recentCards : otherModels;
+          cards.appendChild(button);
         });
       }
       document.getElementById('back').addEventListener('click',()=>{++requestId;document.body.classList.remove('editing');active=null;status.hidden=true;lastModelButton?.focus();});
