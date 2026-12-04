@@ -121,6 +121,25 @@ assert.equal(acrylicUpdated.printPages, 2);
 assert.equal(acrylicUpdated.printOrientation, "Retrato");
 assert.equal(natalAcrylic.state.natalPrecarioLabels[0].qty, 1);
 
+const natalRuler = new Component();
+natalRuler.selectModel("reguaPrecosNatal");
+const rulerInitial = natalRuler.renderVals();
+assert.equal(rulerInitial.printModel, "Régua de Preços Natal");
+assert.equal(rulerInitial.natalSheetsClass, "natal-ruler-sheets");
+assert.equal(rulerInitial.natalLabels[0].natalBrand, "Avon");
+assert.equal(rulerInitial.natalLabels[0].showCada, true);
+assert.equal(rulerInitial.natalLabels[0].porShow, "29,99");
+rulerInitial.natalLabels[0].setName({ target: { value: "Kit Natal" } });
+rulerInitial.natalLabels[0].setCada({ target: { checked: false } });
+rulerInitial.natalLabels[0].setQty({ target: { value: "28" } });
+const rulerUpdated = natalRuler.renderVals();
+assert.deepEqual(Array.from(rulerUpdated.natalPages, page => page.items.length), [27, 1]);
+assert.equal(rulerUpdated.natalPages[1].items[0].natalName, "Kit Natal");
+assert.equal(rulerUpdated.natalPages[1].items[0].showCada, false);
+assert.equal(rulerUpdated.printPages, 2);
+assert.equal(natalRuler.state.placasAcrilicoNatal[0].name, "Kit Presente Cuidados");
+assert.equal(natalRuler.state.mks2[0].name, "Blush Retinol");
+
 const madeira = new Component();
 madeira.selectModel("madeiraJoaoMaria");
 const madeiraItem = madeira.renderVals().natalLabels[0];
