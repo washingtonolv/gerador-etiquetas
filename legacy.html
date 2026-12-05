@@ -72,6 +72,20 @@
   .natal-acrylic-plate .natal-acrylic-brand {
     top: 5.7%; left: 10.4%; color: #fff; letter-spacing: normal; text-transform: none;
   }
+  .natal-acrylic-brand-logo {
+    position: absolute; top: 3.6%; left: 10.4%; width: 25%; height: 11%; border-radius: 1cqw;
+    padding: .5cqw 1cqw; background: #fff9ef center / contain no-repeat;
+    background-origin: content-box; background-clip: padding-box;
+  }
+  .natal-acrylic-brand-logo[data-brand="ammobeauty"] { background-color: transparent; }
+  /* Compensa as margens transparentes das logos com arquivos quadrados. */
+  .natal-acrylic-brand-logo[data-brand="ciclo"] { background-size: auto 320%; }
+  .natal-acrylic-brand-logo[data-brand="kiss"] { background-size: auto 265%; }
+  .natal-acrylic-brand-logo[data-brand="rubykisses"] { background-size: auto 180%; }
+  .natal-acrylic-brand-logo:is([data-brand="marykay"], [data-brand="mascavo"], [data-brand="pariselysees"]) {
+    background-size: 90% auto;
+  }
+  .natal-acrylic-brand-logo[data-brand="marykay"] { background-position: center 83%; }
   .natal-acrylic-plate .natal-acrylic-name {
     top: 16.4%; left: 10.4%; right: 6.8%; line-height: min(1.16em, 6.25cqw);
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
@@ -1906,7 +1920,12 @@
                   <button type="button" class="no-print preview-delete" onClick="{{ g.removePreview }}" title="Excluir etiqueta" aria-label="Excluir etiqueta"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
                   <div class="natal-art" aria-hidden="true"></div>
                   <sc-if value="{{ isNatalHorizontal }}">
-                    <div class="natal-acrylic-brand" style="font-size:{{ g.natalBrandSize }}">{{ g.natalBrand }}<sc-if value="{{ g.natalBrandPlaceholder }}"><span class="no-print" aria-hidden="true">{{ natalBrandHint }}</span></sc-if></div>
+                    <sc-if value="{{ g.natalBrandLogo }}">
+                      <div class="natal-acrylic-brand-logo" style="background-image:{{ g.natalBrandLogo }}" data-brand="{{ g.brand }}" role="img" aria-label="{{ g.natalBrand }}"></div>
+                    </sc-if>
+                    <sc-if value="{{ g.natalShowBrandText }}">
+                      <div class="natal-acrylic-brand" style="font-size:{{ g.natalBrandSize }}">{{ g.natalBrand }}<sc-if value="{{ g.natalBrandPlaceholder }}"><span class="no-print" aria-hidden="true">{{ natalBrandHint }}</span></sc-if></div>
+                    </sc-if>
                     <div class="natal-acrylic-name" data-align="{{ g.textAlign }}" style="font-size:{{ g.natalNameSize }};font-weight:{{ g.nameWeight }};text-align:{{ g.textAlign }}">{{ g.natalName }}</div>
                     <sc-if value="{{ g.hasDe }}"><div class="natal-acrylic-before">DE: <span class="natal-acrylic-before-value">{{ g.natalBeforePrice }}</span></div></sc-if>
                     <div class="natal-acrylic-por">POR:</div>
@@ -3546,7 +3565,7 @@ class Component extends DCLogic {
   isolatedPrintModels = {
     placaAcrilicoNatal: {
       sheets: ".natal-acrylic-sheets",
-      labels: ".natal-acrylic .natal-art",
+      labels: ".natal-acrylic .natal-art, .natal-acrylic-brand-logo",
       bodyClass: "natal-print",
       css: this.natalPrintCss,
     },
@@ -3640,7 +3659,7 @@ class Component extends DCLogic {
   paisArt = ["semmarca", "avon", "boticario", "ciclo", "eudora", "fhader", "hinode", "jequiti", "kiss", "larive", "mahogany", "marykay", "pariselysees", "rubykisses", "vizzela"];
   blackFridayArt = [...this.paisArt];
   blackFridayBrands = this.brandOptionsFor(this.blackFridayArt, { kiss: "Kiss New York" });
-  newBrandLogos = {"ammobeauty":"assets/placa/marcas/ammobeauty-transparente.png","cimed":"assets/placa/marcas/cimed-transparente.png","loudepre":"assets/placa/marcas/loudepre-transparente.png","carmed":"assets/placa/marcas/carmed-transparente.png","payot":"assets/placa/marcas/payot-transparente.png","barbours":"assets/placa/marcas/barbours-transparente.png","fran":"assets/placa/marcas/fran-transparente.png","lattafa":"assets/placa/marcas/lattafa-transparente.png","nuance":"assets/placa/marcas/nuance-transparente.png","phallebeauty":"assets/placa/marcas/phallebeauty-transparente.png","zimaya":"assets/placa/marcas/zimaya-transparente.png"};
+  newBrandLogos = {"ammobeauty":"assets/placa/marcas/ammobeauty-transparente.png","cimed":"assets/placa/marcas/cimed-transparente.png","loudepre":"assets/placa/marcas/loudepre-transparente.png","carmed":"assets/placa/marcas/carmed-transparente.png","payot":"assets/placa/marcas/payot-transparente.png","barbours":"assets/placa/marcas/barbours-transparente.png","fran":"assets/placa/marcas/fran-transparente.png","lattafa":"assets/placa/marcas/lattafa-transparente.png","nuance":"assets/placa/marcas/nuance-transparente.png","phallebeauty":"assets/placa/marcas/phallebeauty.webp","zimaya":"assets/placa/marcas/zimaya-transparente.png"};
   placaBrands = this.brandOptionsFor([
     "ammobeauty", "cimed", "loudepre", "carmed", "payot", "barbours",
     "fran", "lattafa", "nuance", "phallebeauty", "zimaya", "avon",
@@ -4462,6 +4481,7 @@ ${this.variant.printStyleTag}</head>
     const natalHorizontalLabels = isNatalHorizontal ? this.state[modelMeta.key].map((g, i) => {
       const item = this.buildItem(modelMeta.key, g, i);
       const natalBrand = item.hasBrand ? this.brandLabels[g.brand] || "" : "";
+      const hasLogo = isPlacaAcrilicoNatal && item.hasBrand && this.placaBrands.some(brand => brand.key === item.brand);
       const natalName = String(item.name ?? "").trim();
       const nameLength = isPlacaAcrilicoNatal ? natalName.split(/\r?\n/).reduce((max, line) => Math.max(max, line.length), 0) : natalName.length;
       const currency = isPlacaAcrilicoNatal ? "R$" : "R$ ";
@@ -4470,6 +4490,8 @@ ${this.variant.printStyleTag}</head>
         ...item,
         natalBrand,
         natalBrandPlaceholder: !natalBrand,
+        natalBrandLogo: hasLogo ? item.brandBg : "",
+        natalShowBrandText: !hasLogo,
         natalName,
         summaryName: natalName || natalBrand || "Sem marca",
         natalBrandSize: Math.min(isPlacaAcrilicoNatal ? 3.2 : 4.8, 65 / (.95 * Math.max(1, natalBrand.length))) + "cqw",
