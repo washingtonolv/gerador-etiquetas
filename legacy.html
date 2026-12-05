@@ -73,11 +73,14 @@
     top: 5.7%; left: 10.4%; color: #fff; letter-spacing: normal; text-transform: none;
   }
   .natal-acrylic-brand-logo {
-    position: absolute; top: 3.6%; left: 10.4%; width: 25%; height: 11%; border-radius: 1cqw;
-    padding: .5cqw 1cqw; background: #fff9ef center / contain no-repeat;
-    background-origin: content-box; background-clip: padding-box;
+    position: absolute; top: 3.6%; left: 10.4%; width: 25%; height: 11%;
+    padding: .5cqw 1cqw; background: center / contain no-repeat;
+    background-origin: content-box;
   }
-  .natal-acrylic-brand-logo[data-brand="ammobeauty"] { background-color: transparent; }
+  /* Versão branca das logos monocromáticas para a arte bordô. */
+  .natal-acrylic-brand-logo:not(:is([data-brand="ammobeauty"], [data-brand="cimed"], [data-brand="nuance"], [data-brand="phallebeauty"])) {
+    filter: brightness(0) invert(1);
+  }
   /* Compensa as margens transparentes das logos com arquivos quadrados. */
   .natal-acrylic-brand-logo[data-brand="ciclo"] { background-size: auto 320%; }
   .natal-acrylic-brand-logo[data-brand="kiss"] { background-size: auto 265%; }
