@@ -127,6 +127,20 @@ assert.equal(acrylicUpdated.printPages, 2);
 assert.equal(acrylicUpdated.printOrientation, "Retrato");
 assert.equal(natalAcrylic.state.natalPrecarioLabels[0].qty, 1);
 
+const natalAcrylic64x39 = new Component();
+natalAcrylic64x39.selectModel("placaAcrilicoNatal64x39");
+const acrylic64x39Initial = natalAcrylic64x39.renderVals();
+assert.equal(acrylic64x39Initial.printModel, "Placa de Acrílico Natal 6,4 × 3,9 cm");
+assert.equal(acrylic64x39Initial.natalSheetsClass, "natal-acrylic-64x39-sheets");
+acrylic64x39Initial.natalLabels[0].setBrand({ target: { value: "truss" } });
+acrylic64x39Initial.natalLabels[0].setQty({ target: { value: "13" } });
+const acrylic64x39Updated = natalAcrylic64x39.renderVals();
+assert.deepEqual(Array.from(acrylic64x39Updated.natalPages, page => page.items.length), [12, 1]);
+assert.equal(acrylic64x39Updated.natalPages[1].items[0].natalBrandLogo, 'url("assets/placa/marcas/truss.png")');
+assert.equal(acrylic64x39Updated.printOrientation, "Retrato");
+assert.equal(natalAcrylic64x39.state.placasAcrilicoNatal[0].brand, "semmarca");
+assert.equal(natalAcrylic64x39.state.mks[0].name, "Blush Retinol");
+
 const natalRuler = new Component();
 natalRuler.selectModel("reguaPrecosNatal");
 const rulerInitial = natalRuler.renderVals();
