@@ -94,7 +94,9 @@ const acrylicInitial = natalAcrylic.renderVals();
 assert.equal(acrylicInitial.printModel, "Placa acrilico Natal");
 assert.equal(acrylicInitial.isPlacaAcrilicoNatal, true);
 assert.equal(acrylicInitial.natalShowDescription, false);
-assert.equal(acrylicInitial.natalLabels[0].natalName, "Kit Presente Cuidados");
+assert.equal(acrylicInitial.natalLabels[0].natalName, "Malbec\nDesodorante Colônia 100ml");
+assert.equal(acrylicInitial.natalLabels[0].natalOfferPrice, "R$99,99");
+assert.ok(existsSync(`${repoRoot}assets/natal/placa-acrilico-natal-48x30.svg`));
 assert.equal(acrylicInitial.natalLabels[0].nameWeight, 900);
 assert.equal(acrylicInitial.natalLabels[0].textAlign, "left");
 assert.equal(acrylicInitial.natalLabels[0].porShow, "99,99");
@@ -137,7 +139,7 @@ assert.deepEqual(Array.from(rulerUpdated.natalPages, page => page.items.length),
 assert.equal(rulerUpdated.natalPages[1].items[0].natalName, "Kit Natal");
 assert.equal(rulerUpdated.natalPages[1].items[0].showCada, false);
 assert.equal(rulerUpdated.printPages, 2);
-assert.equal(natalRuler.state.placasAcrilicoNatal[0].name, "Kit Presente Cuidados");
+assert.equal(natalRuler.state.placasAcrilicoNatal[0].name, "Malbec\nDesodorante Colônia 100ml");
 assert.equal(natalRuler.state.mks2[0].name, "Blush Retinol");
 
 const madeira = new Component();
