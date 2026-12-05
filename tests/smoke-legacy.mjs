@@ -91,7 +91,7 @@ for (const [key, label, asset] of [
 const natalAcrylic = new Component();
 natalAcrylic.selectModel("placaAcrilicoNatal");
 const acrylicInitial = natalAcrylic.renderVals();
-assert.equal(acrylicInitial.printModel, "Placa acrilico Natal");
+assert.equal(acrylicInitial.printModel, "Placa acrilico Natal (M)");
 assert.equal(acrylicInitial.isPlacaAcrilicoNatal, true);
 assert.equal(acrylicInitial.natalShowDescription, false);
 assert.equal(acrylicInitial.natalLabels[0].natalName, "Malbec\nDesodorante Colônia 100ml");
@@ -130,7 +130,7 @@ assert.equal(natalAcrylic.state.natalPrecarioLabels[0].qty, 1);
 const natalAcrylic64x39 = new Component();
 natalAcrylic64x39.selectModel("placaAcrilicoNatal64x39");
 const acrylic64x39Initial = natalAcrylic64x39.renderVals();
-assert.equal(acrylic64x39Initial.printModel, "Placa de Acrílico Natal 6,4 × 3,9 cm");
+assert.equal(acrylic64x39Initial.printModel, "Placa de Acrílico Natal (G)");
 assert.equal(acrylic64x39Initial.natalSheetsClass, "natal-acrylic-64x39-sheets");
 acrylic64x39Initial.natalLabels[0].setBrand({ target: { value: "truss" } });
 acrylic64x39Initial.natalLabels[0].setQty({ target: { value: "13" } });
