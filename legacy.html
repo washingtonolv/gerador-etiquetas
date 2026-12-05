@@ -30,7 +30,8 @@
   .natal-card { position: relative; width: 100%; max-width: 55mm; aspect-ratio: 55 / 75; container-type: inline-size; }
   .natal-card.precario { max-width: 48mm; aspect-ratio: 48 / 30; }
   .natal-art { position: absolute; inset: 0; background: url("assets/natal/madeira-joao-e-maria.svg") center / 100% 100% no-repeat; }
-  .precario .natal-art, .natal-acrylic .natal-art { background-image: url("assets/natal/precario-acrilico-48x30.svg"); }
+  .precario .natal-art { background-image: url("assets/natal/precario-acrilico-48x30.svg"); }
+  .natal-acrylic .natal-art { background-image: url("assets/natal/placa-acrilico-natal-48x30.svg"); }
   .natal-name, .natal-old, .natal-price {
     position: absolute; left: 7%; right: 7%; color: #fff; text-align: center;
     line-height: 1.1; overflow: hidden; overflow-wrap: anywhere; pointer-events: none;
@@ -57,21 +58,7 @@
   .natal-acrylic-brand, .natal-acrylic-name, .natal-acrylic-before, .natal-acrylic-por, .natal-acrylic-offer {
     position: absolute; color: #fbf1da; font-weight: 900; line-height: 1; white-space: nowrap;
   }
-  .natal-acrylic-brand { top: 3%; left: 10%; right: 24%; letter-spacing: .18em; text-transform: uppercase; }
-  .natal-acrylic-name {
-    top: 17.4%; left: 8.4%; right: 23%; color: #fff; line-height: 1.14; overflow: hidden; text-overflow: ellipsis;
-  }
-  .natal-acrylic-name[data-align="justify"] { text-align-last: justify; }
-  .natal-acrylic-before { top: 40.2%; left: 10.4%; font-size: 5.4cqw; }
-  .natal-acrylic-por { top: 61.5%; left: 10.4%; font-size: 5.4cqw; color: #f0c550; }
-  .natal-acrylic-offer { top: 68%; right: 10%; text-align: right; }
-  .natal-acrylic-offer:has(.natal-acrylic-each) { top: auto; bottom: 8.5%; }
-  .natal-acrylic-each { margin-top: .6cqw; font-size: 4.2cqw; color: #f0c550; }
-  .natal-ruler .natal-acrylic-each { font-size: 3.5cqw; }
-  .natal-acrylic-plate .natal-art { background-image: url("assets/natal/placa-acrilico-natal-48x30.svg"); }
-  .natal-acrylic-plate .natal-acrylic-brand {
-    top: 5.7%; left: 10.4%; color: #fff; letter-spacing: normal; text-transform: none;
-  }
+  .natal-acrylic-brand { top: 5.7%; left: 10.4%; right: 24%; color: #fff; }
   .natal-acrylic-brand-logo {
     position: absolute; top: 3.6%; left: 10.4%; width: 25%; height: 11%;
     padding: .5cqw 1cqw; background: center / contain no-repeat;
@@ -89,20 +76,25 @@
     background-size: 90% auto;
   }
   .natal-acrylic-brand-logo[data-brand="marykay"] { background-position: center 83%; }
-  .natal-acrylic-plate .natal-acrylic-name {
-    top: 16.4%; left: 10.4%; right: 6.8%; line-height: min(1.16em, 6.25cqw);
+  .natal-acrylic-name {
+    top: 16.4%; left: 10.4%; right: 6.8%; color: #fff; line-height: min(1.16em, 6.25cqw);
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
-    white-space: pre-line; overflow-wrap: anywhere;
+    overflow: hidden; white-space: pre-line; overflow-wrap: anywhere;
   }
-  .natal-acrylic-plate .natal-acrylic-before {
+  .natal-acrylic-name[data-align="justify"] { text-align-last: justify; }
+  .natal-ruler .natal-acrylic-name { line-height: min(1.16em, 5cqw); }
+  .natal-acrylic-before {
     top: 48.5%; left: 14.4%; right: 10%; display: flex; justify-content: space-between;
     align-items: baseline; gap: 1cqw; font-size: 4.6cqw; color: #fff;
   }
-  .natal-acrylic-plate .natal-acrylic-before-value {
+  .natal-acrylic-before-value {
     font-size: 5.8cqw; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: right;
   }
-  .natal-acrylic-plate .natal-acrylic-por { top: 65.8%; left: 14.4%; font-size: 4.6cqw; }
-  .natal-acrylic-plate .natal-acrylic-offer { top: auto; right: 6.8%; bottom: 6.4%; color: #f7b94b; }
+  .natal-acrylic-por { top: 65.8%; left: 14.4%; font-size: 4.6cqw; color: #f0c550; }
+  .natal-acrylic-offer { right: 6.8%; bottom: 6.4%; color: #f7b94b; text-align: right; }
+  .natal-acrylic-each { margin-top: .6cqw; font-size: 4.2cqw; color: #f0c550; }
+  .natal-ruler .natal-acrylic-offer { bottom: 5.5%; }
+  .natal-ruler .natal-acrylic-each { font-size: 3.5cqw; }
   .natal-madeira-name, .natal-madeira-before, .natal-madeira-por, .natal-madeira-price, .natal-madeira-each {
     position: absolute; color: #faf0dc; font-weight: 900; line-height: 1.06;
   }
@@ -1609,8 +1601,8 @@
       <button onClick="{{ pickVendedoras }}" data-on="{{ tabVendedorasOn }}" aria-pressed="{{ tabVendedorasPressed }}" aria-label="Cartões vendedoras" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background-image:url('assets/vendedoras/verde.svg');"></span><span class="model-n">7</span><span>Cartões vendedoras</span></button>
       <button onClick="{{ pickBlackFriday }}" data-on="{{ tabBlackFridayOn }}" aria-pressed="{{ tabBlackFridayPressed }}" aria-label="Preçario Black Friday" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:linear-gradient(135deg,#ff6096,#f23d65);"><span style="display:block; margin:20% 8%; height:65%; border-radius:6px; background:#000;"></span></span><span class="model-n">9</span><span>Preçario Black Friday</span></button>
       <button onClick="{{ pickPlacaAcrilicoNatal }}" data-on="{{ tabPlacaAcrilicoNatalOn }}" aria-pressed="{{ tabPlacaAcrilicoNatalPressed }}" aria-label="Placa acrilico Natal" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:#6e1724 url('assets/natal/placa-acrilico-natal-48x30.svg') center/cover;"></span><span class="model-n">10</span><span>Placa acrilico Natal</span></button>
-      <button onClick="{{ pickMadeiraJoaoMaria }}" data-on="{{ tabMadeiraJoaoMariaOn }}" aria-pressed="{{ tabMadeiraJoaoMariaPressed }}" aria-label="Madeira João e Maria" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:#6e1724 url('assets/natal/madeira-joao-e-maria.svg') center/cover;"></span><span class="model-n">11</span><span>Madeira João e Maria</span></button>
-      <button onClick="{{ pickReguaPrecosNatal }}" data-on="{{ tabReguaPrecosNatalOn }}" aria-pressed="{{ tabReguaPrecosNatalPressed }}" aria-label="Régua de Preços Natal" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:#6e1724 url('assets/natal/precario-acrilico-48x30.svg') center/cover;"></span><span class="model-n">12</span><span>Régua de Preços Natal</span></button>
+      <button onClick="{{ pickMadeiraJoaoMaria }}" data-on="{{ tabMadeiraJoaoMariaOn }}" aria-pressed="{{ tabMadeiraJoaoMariaPressed }}" aria-label="PREÇARIO MADEIRA NATAL" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:#6e1724 url('assets/natal/madeira-joao-e-maria.svg') center/cover;"></span><span class="model-n">11</span><span>PREÇARIO MADEIRA NATAL</span></button>
+      <button onClick="{{ pickReguaPrecosNatal }}" data-on="{{ tabReguaPrecosNatalOn }}" aria-pressed="{{ tabReguaPrecosNatalPressed }}" aria-label="Régua de Preços Natal" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:#6e1724 url('assets/natal/placa-acrilico-natal-48x30.svg') center/cover;"></span><span class="model-n">12</span><span>Régua de Preços Natal</span></button>
   </nav>
 
   <sc-if value="{{ isPreview }}" hint-placeholder-val="{{ false }}">
@@ -1857,12 +1849,7 @@
               </div>
               <sc-if value="{{ isNatalHorizontal }}">
                 <label style="display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:700;color:#475569;letter-spacing:.4px">NOME DO PRODUTO
-                  <sc-if value="{{ isPlacaAcrilicoNatal }}">
-                    <textarea value="{{ g.name }}" onChange="{{ g.setName }}" rows="2" aria-label="Nome do produto" style="width:100%;resize:vertical"></textarea>
-                  </sc-if>
-                  <sc-if value="{{ isReguaPrecosNatal }}">
-                    <input type="text" value="{{ g.name }}" onChange="{{ g.setName }}" aria-label="Nome do produto" style="width:100%">
-                  </sc-if>
+                  <textarea value="{{ g.name }}" onChange="{{ g.setName }}" rows="2" aria-label="Nome do produto" style="width:100%;resize:vertical"></textarea>
                 </label>
               </sc-if>
               <sc-if value="{{ natalShowDescription }}">
@@ -1927,7 +1914,7 @@
                       <div class="natal-acrylic-brand-logo" style="background-image:{{ g.natalBrandLogo }}" data-brand="{{ g.brand }}" role="img" aria-label="{{ g.natalBrand }}"></div>
                     </sc-if>
                     <sc-if value="{{ g.natalShowBrandText }}">
-                      <div class="natal-acrylic-brand" style="font-size:{{ g.natalBrandSize }}">{{ g.natalBrand }}<sc-if value="{{ g.natalBrandPlaceholder }}"><span class="no-print" aria-hidden="true">{{ natalBrandHint }}</span></sc-if></div>
+                      <div class="natal-acrylic-brand" style="font-size:{{ g.natalBrandSize }}">{{ g.natalBrand }}<sc-if value="{{ g.natalBrandPlaceholder }}"><span class="no-print" aria-hidden="true">sem marca</span></sc-if></div>
                     </sc-if>
                     <div class="natal-acrylic-name" data-align="{{ g.textAlign }}" style="font-size:{{ g.natalNameSize }};font-weight:{{ g.nameWeight }};text-align:{{ g.textAlign }}">{{ g.natalName }}</div>
                     <sc-if value="{{ g.hasDe }}"><div class="natal-acrylic-before">DE: <span class="natal-acrylic-before-value">{{ g.natalBeforePrice }}</span></div></sc-if>
@@ -3574,7 +3561,7 @@ class Component extends DCLogic {
     },
     reguaPrecosNatal: {
       sheets: ".natal-ruler-sheets",
-      labels: ".natal-ruler .natal-art",
+      labels: ".natal-ruler .natal-art, .natal-acrylic-brand-logo",
       bodyClass: "natal-print",
       css: this.natalPrintCss,
     },
@@ -3679,7 +3666,7 @@ class Component extends DCLogic {
     natalPrecario: { key: "natalPrecarioLabels", activeKey: "activeNatalPrecario", label: "Precário acrílico 4,8 × 3 cm — Natal", perPage: 1, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }) },
     placaAcrilicoNatal: { key: "placasAcrilicoNatal", activeKey: "activePlacaAcrilicoNatal", label: "Placa acrilico Natal", perPage: 24, create: () => ({ brand: "semmarca", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     reguaPrecosNatal: { key: "reguasPrecosNatal", activeKey: "activeReguaPrecosNatal", label: "Régua de Preços Natal", perPage: 27, create: () => ({ brand: "semmarca", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
-    madeiraJoaoMaria: { key: "madeiraJoaoMariaLabels", activeKey: "activeMadeiraJoaoMaria", label: "Madeira João e Maria", perPage: 9, create: () => ({ brand: "joaoemaria", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
+    madeiraJoaoMaria: { key: "madeiraJoaoMariaLabels", activeKey: "activeMadeiraJoaoMaria", label: "PREÇARIO MADEIRA NATAL", perPage: 9, create: () => ({ brand: "joaoemaria", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     pcr: { key: "pcrs", activeKey: "activePcr", label: "Expositor Madeira", perPage: 9, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00" }) },
     prec: { key: "prs", activeKey: "activePr", label: "Placa de Acrílico Promoção", perPage: 12, create: () => ({ brand: "semmarca", fundo: "rosa", name: "Novo produto", dePrice: "", porPrice: "0,00" }) },
     make: { key: "mks", activeKey: "activeMk", label: this.variant.makeLabel, perPage: 12, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: false }) },
@@ -4484,10 +4471,10 @@ ${this.variant.printStyleTag}</head>
     const natalHorizontalLabels = isNatalHorizontal ? this.state[modelMeta.key].map((g, i) => {
       const item = this.buildItem(modelMeta.key, g, i);
       const natalBrand = item.hasBrand ? this.brandLabels[g.brand] || "" : "";
-      const hasLogo = isPlacaAcrilicoNatal && item.hasBrand && this.placaBrands.some(brand => brand.key === item.brand);
+      const hasLogo = item.hasBrand && this.placaBrands.some(brand => brand.key === item.brand);
       const natalName = String(item.name ?? "").trim();
-      const nameLength = isPlacaAcrilicoNatal ? natalName.split(/\r?\n/).reduce((max, line) => Math.max(max, line.length), 0) : natalName.length;
-      const currency = isPlacaAcrilicoNatal ? "R$" : "R$ ";
+      const nameLength = natalName.split(/\r?\n/).reduce((max, line) => Math.max(max, line.length), 0);
+      const nameSize = Math.max(3.4, Math.min(isReguaPrecosNatal ? 4.3 : 5.3, 125 / Math.max(1, nameLength)));
       const priceWidth = 1.65 + (item.porShow.length - 1) * .67;
       return {
         ...item,
@@ -4497,11 +4484,11 @@ ${this.variant.printStyleTag}</head>
         natalShowBrandText: !hasLogo,
         natalName,
         summaryName: natalName || natalBrand || "Sem marca",
-        natalBrandSize: Math.min(isPlacaAcrilicoNatal ? 3.2 : 4.8, 65 / (.95 * Math.max(1, natalBrand.length))) + "cqw",
-        natalNameSize: item.hasCustomFontSize ? item.formattedNameSize : Math.max(3.4, Math.min(5.3, 125 / Math.max(1, nameLength))) + "cqw",
-        natalBeforePrice: currency + item.deShow,
-        natalOfferPrice: currency + item.porShow,
-        natalPriceSize: Math.min(isReguaPrecosNatal ? 11.9 : 13.8, 65 / priceWidth) + "cqw",
+        natalBrandSize: Math.min(3.2, 65 / (.95 * Math.max(1, natalBrand.length))) + "cqw",
+        natalNameSize: item.hasCustomFontSize ? item.formattedNameSize : nameSize + "cqw",
+        natalBeforePrice: "R$" + item.deShow,
+        natalOfferPrice: "R$" + item.porShow,
+        natalPriceSize: Math.min(isReguaPrecosNatal ? 10.8 : 13.8, 65 / priceWidth) + "cqw",
       };
     }) : [];
     const madeiraJoaoMariaLabels = isMadeiraJoaoMaria ? this.state.madeiraJoaoMariaLabels.map((g, i) => {
@@ -4771,9 +4758,7 @@ ${this.variant.printStyleTag}</head>
       isPcr: model === "pcr",
       isNatal,
       isPlacaAcrilicoNatal,
-      isReguaPrecosNatal,
       isNatalHorizontal,
-      natalBrandHint: isPlacaAcrilicoNatal ? "sem marca" : "MARCA",
       isMadeiraJoaoMaria,
       natalLegacyLayout,
       natalShowDescription: !isNatalHorizontal,
