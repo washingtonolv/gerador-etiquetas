@@ -61,6 +61,14 @@
   .avon-a6-sheets .g-natal + .g-natal { margin-top: 16px; }
   .natal-card.avon-a6 { max-width: 320px; aspect-ratio: 105 / 148; font-family: Axiforma, Archivo, sans-serif; }
   .avon-a6 .natal-art { background-image: url("assets/natal/a6-avon.svg"); }
+  .avon-a6-brand-cover { position: absolute; top: 27.5%; left: 11%; width: 30%; height: 8.1%; background: #fff9ef; }
+  .avon-a6-brand-logo { position: absolute; top: 28.5%; left: 12.1%; width: 30%; height: 6.3%; background: left center / contain no-repeat; }
+  .avon-a6-brand-logo[data-brand="ammobeauty"] { filter: brightness(0); }
+  .avon-a6-brand-logo[data-brand="ciclo"] { background-size: auto 320%; }
+  .avon-a6-brand-logo[data-brand="kiss"] { background-size: auto 255%; background-position: center; }
+  .avon-a6-brand-logo[data-brand="rubykisses"] { background-size: auto 202%; }
+  .avon-a6-brand-logo:is([data-brand="marykay"], [data-brand="mascavo"], [data-brand="pariselysees"]) { background-size: 100% auto; }
+  .avon-a6-brand-logo[data-brand="marykay"] { background-position: center 88%; }
   .avon-a6-product { position: absolute; top: 36.4%; left: 12.1%; right: 11%; color: #6b1533; }
   .avon-a6-name, .avon-a6-description {
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
@@ -1866,11 +1874,9 @@
             <div class="card-content"><div class="card-content-inner">
               <div style="display:flex;align-items:center;gap:8px">
                 <span style="font-size:11px;font-weight:800;color:#9aa6b1">#{{ g.n }}</span>
-                <sc-if value="{{ natalChooseBrand }}">
-                  <select value="{{ g.brand }}" onChange="{{ g.setBrand }}" aria-label="Marca da etiqueta" style="flex:1;min-width:0;border:1px solid #d8dee4;border-radius:8px;padding:8px;font-size:12px;font-weight:600">
-                    <sc-for list="{{ natalBrandOptions }}" as="b" hint-placeholder-count="17"><option value="{{ b.key }}">{{ b.label }}</option></sc-for>
-                  </select>
-                </sc-if>
+                <select value="{{ g.brand }}" onChange="{{ g.setBrand }}" aria-label="Marca da etiqueta" style="flex:1;min-width:0;border:1px solid #d8dee4;border-radius:8px;padding:8px;font-size:12px;font-weight:600">
+                  <sc-for list="{{ natalBrandOptions }}" as="b" hint-placeholder-count="17"><option value="{{ b.key }}">{{ b.label }}</option></sc-for>
+                </select>
                 <button onClick="{{ g.moveUp }}" title="Mover para cima" style="background:none; border:none; color:#5a6873; font-size:14px; cursor:pointer; line-height:1; padding:2px;" aria-label="Mover para cima"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></svg></button>
                 <button onClick="{{ g.moveDown }}" title="Mover para baixo" style="background:none; border:none; color:#5a6873; font-size:14px; cursor:pointer; line-height:1; padding:2px;" aria-label="Mover para baixo"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
                 <button onClick="{{ g.dup }}" title="Duplicar" style="background:none; border:none; color:#5a6873; font-size:15px; cursor:pointer; line-height:1;" aria-label="Duplicar"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>
@@ -1959,6 +1965,10 @@
                     </div>
                   </sc-if>
                   <sc-if value="{{ isAvonA6 }}">
+                    <sc-if value="{{ g.avonReplaceLogo }}"><div class="avon-a6-brand-cover" aria-hidden="true"></div></sc-if>
+                    <sc-if value="{{ g.hasBrand }}">
+                      <div class="avon-a6-brand-logo" style="background-image:{{ g.avonBrandLogo }}" data-brand="{{ g.brand }}" role="img" aria-label="{{ g.avonBrandName }}"></div>
+                    </sc-if>
                     <div class="avon-a6-product">
                       <div class="avon-a6-name" style="font-size:{{ g.formattedNameSize }};font-weight:{{ g.nameWeight }};text-align:{{ g.textAlign }}">{{ g.name }}</div>
                       <div class="avon-a6-description">{{ g.desc }}</div>
@@ -3607,7 +3617,7 @@ class Component extends DCLogic {
   isolatedPrintModels = {
     avonA6: {
       sheets: ".avon-a6-sheets",
-      labels: ".avon-a6 .natal-art",
+      labels: ".avon-a6 .natal-art, .avon-a6-brand-logo",
       bodyClass: "natal-print",
       css: `<style>
   @page { size: A4 portrait; margin: 0; }
@@ -4571,9 +4581,13 @@ ${this.variant.printStyleTag}</head>
       };
     }) : [];
     const avonA6Labels = isAvonA6 ? this.state.avonA6Labels.map((g, i) => {
-      const item = this.buildItem("avonA6Labels", g, i);
+      const brand = this.placaBrands.find(option => option.key === g.brand)?.key || "semmarca";
+      const item = this.buildItem("avonA6Labels", { ...g, brand }, i);
       return {
         ...item,
+        avonReplaceLogo: brand !== "avon",
+        avonBrandLogo: brand === "avon" ? "none" : item.brandBg,
+        avonBrandName: this.brandLabels[brand],
         setDesc: e => this.updateItem("avonA6Labels", i, { desc: e.target.value }),
         avonPriceSize: Math.min(14, 65 / item.porShow.length) + "cqw",
       };
@@ -4850,7 +4864,6 @@ ${this.variant.printStyleTag}</head>
       natalLegacyLayout,
       natalShowDescription: !isNatalHorizontal,
       isAvonA6,
-      natalChooseBrand: !isAvonA6,
       natalNameLabel: isMadeiraJoaoMaria || isAvonA6 ? "Nome do produto" : "Descrição do produto",
       tabAvonA6On: isAvonA6 ? "1" : "0",
       tabAvonA6Pressed: isAvonA6 ? "true" : "false",
