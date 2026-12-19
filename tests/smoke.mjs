@@ -6,6 +6,22 @@ const bootstrap = readFileSync(new URL("index.html", root), "utf8");
 const whatsappModel = readFileSync(new URL("cartao-agradecimento.js", root), "utf8");
 
 assert.match(bootstrap, /<iframe[^>]+id="app-frame"/);
+const christmasEditor = readFileSync(new URL("etiquetas-natal-dd.html", root), "utf8");
+for (const [name, variant] of [
+  ["Preço Natal D&D — Horizontal", "horizontal"],
+  ["Oferta de Natal D&D — A6", "vertical"],
+]) {
+  assert.ok(bootstrap.includes(name), `Modelo ${name} deve existir na galeria`);
+  assert.ok(bootstrap.includes(`./etiquetas-natal-dd.html?model=${variant}`), `Modelo ${variant} deve abrir seu editor`);
+}
+for (const field of ['name="marca"', 'name="de"', 'name="por"', 'name="quantidade"', 'name="nome"', 'name="descricao"']) {
+  assert.ok(christmasEditor.includes(field), `Campo obrigatório ausente: ${field}`);
+}
+assert.match(christmasEditor, /window\.print\(\)/);
+assert.match(christmasEditor, /105mm 105mm/);
+assert.match(christmasEditor, /96mm 96mm/);
+assert.match(christmasEditor, /data-bind/);
+
 
 const legacyPanel = readFileSync(new URL("legacy.html", root), "utf8");
 
