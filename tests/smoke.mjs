@@ -15,7 +15,7 @@ for (const [id, title] of [
   assert.ok(bootstrap.includes(title), `Título ausente: ${title}`);
 }
 assert.ok(bootstrap.includes("'Cartões vendedoras':'operational'"));
-assert.ok(bootstrap.includes("'A6 Avon':'new'"));
+assert.ok(bootstrap.includes("'A6 Natal':'new'"));
 assert.ok(bootstrap.includes("categoryByName[model.name] || 'standard'"));
 assert.ok(!bootstrap.includes('id="recent-cards"'));
 assert.ok(!bootstrap.includes('id="other-models"'));
