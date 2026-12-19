@@ -6,6 +6,20 @@ const bootstrap = readFileSync(new URL("index.html", root), "utf8");
 const whatsappModel = readFileSync(new URL("cartao-agradecimento.js", root), "utf8");
 
 assert.match(bootstrap, /<iframe[^>]+id="app-frame"/);
+for (const [id, title] of [
+  ["new-models", "Novos Modelos"],
+  ["standard-models", "Preçários Padrões"],
+  ["operational-models", "Modelos Operacionais"],
+]) {
+  assert.ok(bootstrap.includes(`id="${id}"`), `Seção ausente: ${title}`);
+  assert.ok(bootstrap.includes(title), `Título ausente: ${title}`);
+}
+assert.ok(bootstrap.includes("'Cartões vendedoras':'operational'"));
+assert.ok(bootstrap.includes("'A6 Natal':'new'"));
+assert.ok(bootstrap.includes("categoryByName[model.name] || 'standard'"));
+assert.ok(!bootstrap.includes('id="recent-cards"'));
+assert.ok(!bootstrap.includes('id="other-models"'));
+
 
 const legacyPanel = readFileSync(new URL("legacy.html", root), "utf8");
 const orangeCard = readFileSync(new URL("assets/vendedoras/franquia-natura-laranja.svg", root), "utf8");
