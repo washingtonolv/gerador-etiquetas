@@ -30,7 +30,8 @@ assert.match(legacyPanel, /grid-template-rows:repeat\\(3, 50mm\\)/);
 assert.match(legacyPanel, /outline:none !important/);
 const orangeCard = readFileSync(new URL("assets/vendedoras/franquia-natura-laranja.svg", root), "utf8");
 assert.ok(orangeCard.includes("fill: #ea752c"));
-assert.ok(orangeCard.includes("franquianatura.ded"));
+assert.ok(!orangeCard.includes("franquianatura.ded"), "Rodapé não deve aparecer no cartão laranja");
+assert.ok(orangeCard.includes("M34.21,25.44"), "Logo superior deve permanecer no SVG");
 assert.ok(!orangeCard.includes("DIGITE SEU NOME"), "O nome deve vir do campo editável");
 for (const token of ["g.setLaranja", "g.laranjaBtnStyle", "assets/vendedoras/franquia-natura-laranja.svg", "assets/vendedoras/verde.svg", "assets/vendedoras/rosa.svg"]) {
   assert.ok(legacyPanel.includes(token), `Campo ou arte ausente: ${token}`);
