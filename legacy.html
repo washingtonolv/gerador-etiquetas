@@ -3436,7 +3436,7 @@
       <button class="panel-toggle" onClick="{{ togglePanel }}" title="{{ panelToggleTitle }}" aria-label="{{ panelToggleTitle }}" aria-expanded="{{ panelExpanded }}"><span class="panel-toggle-icon">{{ panelToggleIcon }}</span></button>
       <div class="editor-panel-content">
         <h2 style="font-size:11px; font-weight:600; letter-spacing:1px; color:#657575; text-transform:uppercase; padding:0 2px; margin:0;">Cartões vendedoras ({{ vendedorasCount }})</h2>
-        <div class="continuous-hint"><span class="enter-key">Enter</span><span>Digite o nome, escolha a cor e defina a quantidade de cartões.</span></div>
+        <div class="continuous-hint"><span class="enter-key">Enter</span><span>Digite o nome, escolha entre Verde, Rosa ou Laranja e defina a quantidade de cartões.</span></div>
         <sc-for list="{{ vendedorCards }}" as="g" hint-placeholder-count="3">
           <div class="card-box" data-active="{{ g.activeOn }}" data-card-index="{{ g.cardIndex }}" style="background:#fff; border:1px solid #edf0f2; border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:12px; box-shadow:0 1px 3px rgba(30,40,50,.05);">
             <button type="button" class="card-summary" onClick="{{ g.activate }}" aria-expanded="{{ g.activeExpanded }}"><span class="card-summary-index">#{{ g.n }}</span><span class="card-summary-name">{{ g.summaryName }}</span><span class="card-summary-arrow">›</span></button>
@@ -3449,7 +3449,7 @@
                 <button onClick="{{ g.remove }}" title="Remover" style="background:none; border:none; color:#b0392b; font-size:16px; cursor:pointer;" aria-label="Remover"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
               </div>
               <input value="{{ g.name }}" onChange="{{ g.setName }}" onKeyDown="{{ addOnEnter }}" placeholder="Nome da vendedora" aria-label="Nome da vendedora" style="width:100%; border:1px solid #d8dee4; border-radius:6px; padding:9px; font-size:14px; font-weight:700;">
-              <div style="display:flex; gap:6px;"><button onClick="{{ g.setVerde }}" style="{{ g.verdeBtnStyle }}">Verde</button><button onClick="{{ g.setRosa }}" style="{{ g.rosaBtnStyle }}">Rosa</button></div>
+              <div style="display:flex; gap:6px;"><button onClick="{{ g.setVerde }}" style="{{ g.verdeBtnStyle }}">Verde</button><button onClick="{{ g.setRosa }}" style="{{ g.rosaBtnStyle }}">Rosa</button><button onClick="{{ g.setLaranja }}" style="{{ g.laranjaBtnStyle }}">Laranja</button></div>
               <div style="display:flex; align-items:center; gap:8px; justify-content:flex-end;">
                 <div style="display:flex; align-items:center; border:1px solid #d8dee4; border-radius:6px; overflow:hidden;">
                   <button onClick="{{ g.qtyMinus }}" title="Menos" style="background:#fff; border:none; color:#006B67; font-size:16px; font-weight:800; cursor:pointer; padding:6px 9px;" aria-label="Menos"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 13H5v-2h14v2z"/></svg></button>
@@ -4759,11 +4759,13 @@ ${this.variant.printStyleTag}</head>
       const fBtn = "flex:1; border-radius:6px; padding:8px; font-size:12px; font-weight:700; cursor:pointer;";
       return {
         ...item,
-        cardBg: g.fundo === "rosa" ? "url('assets/vendedoras/rosa.svg')" : "url('assets/vendedoras/verde.svg')",
-        verdeBtnStyle: fBtn + (g.fundo !== "rosa" ? "background:#006B67;color:#fff;border:1px solid #006B67;" : "background:#fff;color:#657575;border:1px solid #d8dee4;"),
+        cardBg: g.fundo === "laranja" ? "url('assets/vendedoras/franquia-natura-laranja.svg')" : g.fundo === "rosa" ? "url('assets/vendedoras/rosa.svg')" : "url('assets/vendedoras/verde.svg')",
+        verdeBtnStyle: fBtn + (g.fundo === "verde" || !g.fundo ? "background:#006B67;color:#fff;border:1px solid #006B67;" : "background:#fff;color:#657575;border:1px solid #d8dee4;"),
         rosaBtnStyle: fBtn + (g.fundo === "rosa" ? "background:#A72F50;color:#fff;border:1px solid #A72F50;" : "background:#fff;color:#657575;border:1px solid #d8dee4;"),
+        laranjaBtnStyle: fBtn + (g.fundo === "laranja" ? "background:#ea752c;color:#fff;border:1px solid #ea752c;" : "background:#fff;color:#657575;border:1px solid #d8dee4;"),
         setVerde: () => this.updateItem("vendedorCards", i, { fundo: "verde" }),
         setRosa: () => this.updateItem("vendedorCards", i, { fundo: "rosa" }),
+        setLaranja: () => this.updateItem("vendedorCards", i, { fundo: "laranja" }),
       };
     });
 

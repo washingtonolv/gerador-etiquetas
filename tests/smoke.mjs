@@ -8,6 +8,13 @@ const whatsappModel = readFileSync(new URL("cartao-agradecimento.js", root), "ut
 assert.match(bootstrap, /<iframe[^>]+id="app-frame"/);
 
 const legacyPanel = readFileSync(new URL("legacy.html", root), "utf8");
+const orangeCard = readFileSync(new URL("assets/vendedoras/franquia-natura-laranja.svg", root), "utf8");
+assert.ok(orangeCard.includes("fill: #ea752c"));
+assert.ok(orangeCard.includes("franquianatura.ded"));
+assert.ok(!orangeCard.includes("DIGITE SEU NOME"), "O nome deve vir do campo editável");
+for (const token of ["g.setLaranja", "g.laranjaBtnStyle", "assets/vendedoras/franquia-natura-laranja.svg", "assets/vendedoras/verde.svg", "assets/vendedoras/rosa.svg"]) {
+  assert.ok(legacyPanel.includes(token), `Campo ou arte ausente: ${token}`);
+}
 
 for (const name of [
   "A5 Black Friday",
