@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etiquetas Natalinas D&D</title>
+<style>
+:root{font-family:Inter,Arial,sans-serif;color:#263a35;background:#f5f8f7}
+*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button{cursor:pointer}
+.layout{display:grid;grid-template-columns:minmax(290px,350px) minmax(0,1fr);min-height:100vh}
+.sidebar{padding:26px;background:white;border-right:1px solid #dce6e2}
+h1{font-size:22px;margin:0 0 8px}.helper{font-size:13px;color:#59716b;line-height:1.6;margin:0 0 26px}
+.field{display:block;margin:0 0 16px;font-size:13px;font-weight:700;color:#344c44}
+.field input,.field textarea{display:block;width:100%;padding:12px;margin-top:7px;border:1px solid #cedbd5;border-radius:9px;background:#fff;color:#263a35;min-height:43px}
+.field textarea{min-height:80px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:9px}
+.actions button{padding:12px 15px;border:0;border-radius:9px;background:#096d63;color:white;font-weight:750}
+.actions button.secondary{background:#e6f3f0;color:#14574e}
+.preview-area{padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;overflow:auto}
+.preview-area h2{font-size:15px;align-self:flex-start;margin:0;color:#536a64}
+.preview-note{font-size:12px;color:#647971;margin:0}
+.label{position:relative;overflow:hidden;background:#760e30;color:#fffaf0;isolation:isolate}
+.label *{box-sizing:border-box}
+.decor{position:absolute;z-index:0;pointer-events:none;font-size:26px;color:#eab94d;opacity:.95}
+.decor.p1{top:2%;left:20%}.decor.p2{top:4%;right:22%}.decor.p3{bottom:2%;left:28%}.decor.p4{bottom:4%;right:2%}
+.wordmark{font-family:Georgia,serif;font-weight:400;letter-spacing:-.075em;color:#fff8eb;line-height:.83}
+.wordmark small{font:normal .18em Arial,sans-serif;display:block;letter-spacing:.02em;text-align:center;margin-top:.2em}
+.horizontal{aspect-ratio:8/5;width:min(100%,640px);padding:4.5%;container-type:inline-size}
+.h-head{display:flex;align-items:flex-start;justify-content:space-between;position:relative;z-index:1}
+.h-brand{font-weight:900;font-size:4.5cqw;letter-spacing:.15em;text-transform:uppercase;max-width:64%;overflow-wrap:anywhere}
+.h-head .wordmark{font-size:7.7cqw;padding-right:1%}
+.h-pricebox{position:absolute;left:3.7%;right:3.7%;bottom:5.7%;top:30.8%;background:#4f061d;border:3px solid #ecc15b;border-radius:5.5cqw;padding:4% 6.6%;z-index:1}
+.h-old{display:flex;align-items:center;justify-content:space-between;font-weight:900;font-size:5.8cqw;white-space:nowrap}
+.h-rule{height:2px;background:#a87946;margin:4% 0 3%}
+.h-new{display:flex;align-items:flex-start;justify-content:space-between;gap:2%}
+.h-new .por{font-size:5.4cqw;color:#f5ca66;font-weight:900}
+.h-new .value{font-size:14.7cqw;letter-spacing:-.05em;line-height:1;font-weight:900;white-space:nowrap}
+.vertical{aspect-ratio:105/148;width:min(100%,415px);padding:6% 5.5% 5%;container-type:inline-size}
+.v-title{position:relative;z-index:1;text-align:center}
+.v-title .overline{font-size:3.7cqw;letter-spacing:.2em;color:#f2bd57;font-weight:900}
+.v-title .script{font:italic 12cqw Georgia,serif;letter-spacing:-.06em;line-height:1.05}
+.v-title .sub{font-size:6.5cqw;font-weight:850;line-height:1.1}
+.v-panel{position:absolute;z-index:1;top:25.5%;left:7%;right:7%;height:46%;background:#fffaf0;color:#78132d;border:2px solid #eebd50;border-radius:5.2cqw;padding:5% 5%;overflow:hidden}
+.v-brand{font-size:4.1cqw;letter-spacing:.06em;font-weight:850;color:#9e7624;text-transform:uppercase;overflow-wrap:anywhere}
+.v-product{font-size:6cqw;line-height:1.08;font-weight:900;margin:4% 0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.v-description{font-size:3.8cqw;line-height:1.28;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.v-garland{position:absolute;z-index:3;top:60.1%;left:10%;right:10%;height:5%;border-top:12px ridge #257047;border-radius:50% 50% 0 0;text-align:center;color:#f1bf4d;font-size:4.2cqw;letter-spacing:.28em;white-space:nowrap}
+.v-pricebox{position:absolute;z-index:2;top:63%;left:11%;right:11%;height:21%;background:#760e30;border:2px solid #edc65e;border-radius:0 0 5cqw 5cqw;text-align:center;padding:6% 2% 0}
+.v-old{font-size:4.2cqw;line-height:1.1;font-weight:850}
+.v-new{display:flex;justify-content:center;align-items:baseline;gap:2%;line-height:1.1}
+.v-new .currency{font-size:4.7cqw;color:#f6c466;font-weight:900}
+.v-new .value{font-size:13cqw;font-weight:900;letter-spacing:-.06em}
+.v-footer{position:absolute;left:0;right:0;bottom:3.5%;text-align:center;z-index:1}
+.v-footer .wordmark{font-size:10cqw}
+#print-sheet{display:none}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid #dce6e2}.preview-area{padding:18px}}
+@page{size:A4 portrait;margin:0}
+@media print{
+ body{background:white;margin:0}.layout{display:none!important}#print-sheet{display:grid!important;align-content:start;justify-content:center;width:210mm;height:297mm;gap:0;page-break-after:always}
+ #print-sheet.horizontal-sheet{grid-template-columns:96mm 96mm;grid-template-rows:repeat(3,60mm)}
+ #print-sheet.vertical-sheet{grid-template-columns:105mm 105mm;grid-template-rows:148mm 148mm}
+ #print-sheet .label{width:100%!important;height:100%!important;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #print-sheet .horizontal{aspect-ratio:unset}
+ #print-sheet .vertical{aspect-ratio:unset}
+}
+</style>
+</head>
+<body>
+<main class="layout">
+<section class="sidebar">
+<h1 id="editor-title">Etiqueta D&D</h1>
+<p class="helper">Edite os dados e confira a prévia. Para imprimir com as medidas corretas, selecione escala de 100% e habilite gráficos de fundo no navegador.</p>
+<form id="fields">
+<label class="field">Marca<input name="marca" value="MARCA" maxlength="48"></label>
+<div id="product-fields" hidden>
+<label class="field">Nome do produto<input name="nome" value="Nome do produto" maxlength="100"></label>
+<label class="field">Descrição<textarea name="descricao" maxlength="200">Descrição curta: itens do kit, tamanho</textarea></label>
+</div>
+<label class="field">Preço DE (R$)<input name="de" inputmode="decimal" value="129,90" required></label>
+<label class="field">Preço POR (R$)<input name="por" inputmode="decimal" value="99,90" required></label>
+<label class="field">Quantidade para impressão<input name="quantidade" type="number" min="1" max="100" value="1"></label>
+<div class="actions"><button type="button" id="print">Imprimir etiquetas</button><button type="button" class="secondary" id="reset">Restaurar exemplo</button></div>
+</form>
+</section>
+<section class="preview-area"><h2>Pré-visualização</h2><div id="preview"></div><p class="preview-note" id="dimensions"></p></section>
+</main>
+<div id="print-sheet" aria-hidden="true"></div>
+<template id="horizontal-template">
+<article class="label horizontal">
+<span class="decor p1">✿</span><span class="decor p2">✣</span><span class="decor p3">✳</span><span class="decor p4">✿</span>
+<div class="h-head"><strong class="h-brand" data-bind="marca"></strong><div class="wordmark">D&amp;D<small>COSMÉTICOS</small></div></div>
+<div class="h-pricebox"><div class="h-old"><span>DE:</span><span data-bind="de"></span></div><div class="h-rule"></div><div class="h-new"><span class="por">POR:</span><strong class="value" data-bind="por"></strong></div></div>
+</article>
+</template>
+<template id="vertical-template">
+<article class="label vertical">
+<span class="decor p1">✿</span><span class="decor p2">✿</span><span class="decor p3">✦</span><span class="decor p4">✿</span>
+<header class="v-title"><div class="overline">OFERTA DE NATAL</div><div class="script">Presentes</div><div class="sub">que encantam</div></header>
+<section class="v-panel"><div class="v-brand" data-bind="marca"></div><div class="v-product" data-bind="nome"></div><div class="v-description" data-bind="descricao"></div></section>
+<div class="v-garland" aria-hidden="true">● ● ● ● ● ● ● ● ●</div>
+<div class="v-pricebox"><div class="v-old">DE <span data-bind="de"></span> POR</div><div class="v-new"><span class="currency">R$</span><span class="value" data-bind="por-num"></span></div></div>
+<footer class="v-footer"><div class="wordmark">D&amp;D<small>COSMÉTICOS</small></div></footer>
+</article>
+</template>
+<script>
+(()=>{
+ const model=new URLSearchParams(location.search).get('model')==='vertical'?'vertical':'horizontal';
+ const form=document.getElementById('fields'),preview=document.getElementById('preview'),sheet=document.getElementById('print-sheet');
+ document.getElementById('product-fields').hidden=model!=='vertical';
+ document.getElementById('editor-title').textContent=model==='vertical'?'Oferta de Natal — A6':'Preço de Natal — Horizontal';
+ document.getElementById('dimensions').textContent=model==='vertical'?'105 × 148 mm · 4 etiquetas por folha A4':'96 × 60 mm · 6 etiquetas por folha A4';
+ if(model==='horizontal')form.elements.de.value='99,99';
+ const defaults={marca:'MARCA',nome:'Nome do produto',descricao:'Descrição curta: itens do kit, tamanho',de:model==='vertical'?'129,90':'99,99',por:'99,90',quantidade:'1'};
+ const format=(value)=>{const num=Number(String(value).replace(/\s|R\$/g,'').replace(/\./g,'').replace(',','.'));return Number.isFinite(num)?num.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'0,00'};
+ const data=()=>({marca:form.elements.marca.value.trim()||'MARCA',nome:form.elements.nome.value.trim()||'Nome do produto',descricao:form.elements.descricao.value.trim(),de:'R$ '+format(form.elements.de.value),por:'R$ '+format(form.elements.por.value),'por-num':format(form.elements.por.value)});
+ function makeLabel(values){
+  const clone=document.getElementById(model+'-template').content.firstElementChild.cloneNode(true);
+  clone.querySelectorAll('[data-bind]').forEach(el=>{el.textContent=values[el.dataset.bind]||''});
+  return clone;
+ }
+ function render(){
+  const values=data();preview.replaceChildren(makeLabel(values));
+ }
+ form.addEventListener('input',render);
+ document.getElementById('reset').addEventListener('click',()=>{Object.entries(defaults).forEach(([k,v])=>{form.elements[k].value=v});render()});
+ document.getElementById('print').addEventListener('click',()=>{
+  const quantity=Math.max(1,Math.min(100,Number.parseInt(form.elements.quantidade.value,10)||1));
+  const values=data(),perPage=model==='vertical'?4:6;sheet.className=model+'-sheet';
+  // A single print sheet is filled with requested copies (up to the sheet capacity).
+  // Additional pages are created when the requested quantity exceeds capacity.
+  document.querySelectorAll('.print-extra').forEach(el=>el.remove());
+  for(let offset=0;offset<quantity;offset+=perPage){
+   const page=offset===0?sheet:sheet.cloneNode(false);
+   if(offset>0){page.classList.add('print-extra');document.body.appendChild(page)}
+   for(let i=offset;i<Math.min(quantity,offset+perPage);i++)page.appendChild(makeLabel(values));
+  }
+  window.print();
+ });
+ render();
+})();
+</script>
+</body>
+</html>
