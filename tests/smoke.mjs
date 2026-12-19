@@ -22,6 +22,12 @@ assert.ok(!bootstrap.includes('id="other-models"'));
 
 
 const legacyPanel = readFileSync(new URL("legacy.html", root), "utf8");
+// A impressão dos cartões deve usar iframe isolado, sem o contorno de seleção.
+assert.ok(legacyPanel.includes('vendedoras: {') && legacyPanel.includes('sheets: ".vendedoras-sheets"'));
+assert.match(legacyPanel, /dd-vendedoras-isolated-print/);
+assert.match(legacyPanel, /grid-template-columns:repeat\\(3, 90mm\\)/);
+assert.match(legacyPanel, /grid-template-rows:repeat\\(3, 50mm\\)/);
+assert.match(legacyPanel, /outline:none !important/);
 const orangeCard = readFileSync(new URL("assets/vendedoras/franquia-natura-laranja.svg", root), "utf8");
 assert.ok(orangeCard.includes("fill: #ea752c"));
 assert.ok(orangeCard.includes("franquianatura.ded"));
