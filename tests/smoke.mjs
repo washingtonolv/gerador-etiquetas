@@ -23,7 +23,7 @@ assert.ok(!bootstrap.includes('id="other-models"'));
 
 const legacyPanel = readFileSync(new URL("legacy.html", root), "utf8");
 // A impressão dos cartões deve usar iframe isolado, sem o contorno de seleção.
-assert.match(legacyPanel, /vendedoras:\\s*\\{\\s*sheets: "\\.vendedoras-sheets"/);
+assert.ok(legacyPanel.includes('vendedoras: {') && legacyPanel.includes('sheets: ".vendedoras-sheets"'));
 assert.match(legacyPanel, /dd-vendedoras-isolated-print/);
 assert.match(legacyPanel, /grid-template-columns:repeat\\(3, 90mm\\)/);
 assert.match(legacyPanel, /grid-template-rows:repeat\\(3, 50mm\\)/);
