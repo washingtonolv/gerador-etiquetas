@@ -15,7 +15,11 @@ for (const [id, title] of [
   assert.ok(bootstrap.includes(title), `Título ausente: ${title}`);
 }
 assert.ok(bootstrap.includes("'Cartões vendedoras':'operational'"));
-assert.ok(bootstrap.includes("'A6 Natal':'new'"));
+// Modelos sazonais de Natal ficam arquivados no código, mas fora do catálogo público.
+for (const name of ["A6 Natal","Placa acrilico Natal (M)","PREÇARIO MADEIRA NATAL","Régua de Preços Natal","Placa de Acrílico Natal (G)"]) {
+  assert.ok(!bootstrap.includes(`name:'${name}'`), `${name} não deve aparecer na galeria`);
+}
+assert.ok(bootstrap.includes('category.section.hidden = true'), "Categorias sem modelos devem permanecer ocultas");
 assert.ok(bootstrap.includes("categoryByName[model.name] || 'standard'"));
 assert.ok(!bootstrap.includes('id="recent-cards"'));
 assert.ok(!bootstrap.includes('id="other-models"'));
