@@ -34,7 +34,7 @@ assert.ok(bootstrap.includes("'Expositor Madeira — Verão 48×68 mm':'new'"), 
 assert.ok(!bootstrap.includes("src:'./verao-expositor-madeira.html'"), "Não pode abrir o editor independente");
 const shared = readFileSync(new URL("legacy.html", root), "utf8");
 for (const token of [
-  'summerWoodLabels', 'pickSummerWood', 'isSummerWood', 'setBrandText',
+  'summerWoodLabels', 'pickSummerWood', 'isSummerWood', 'summerHasLogo',
   'setDesc', 'summer-print', 'dd-summer-isolated-print', 'hasSeparateDescription',
   'showSeparateName', 'Expositor Madeira — Verão 48×68 mm',
   'class="card-box"', 'class="name-format-toolbar"',
@@ -46,6 +46,10 @@ assert.ok(shared.includes("grid-template-columns:repeat(4,48mm)"), "A4 com quatr
 assert.ok(shared.includes("grid-template-rows:repeat(3,88mm)"), "Altura total com aba");
 assert.ok(shared.includes('sheets: ".summer-sheets"'), "Impressão usa fluxo compartilhado");
 assert.ok(shared.includes("pickSummerWood:()=>this.selectModel"), "Catálogo abre o editor compartilhado");
+assert.ok(shared.includes('summer-brand-logo'), "Prévia de verão exibe logo da marca selecionada");
+assert.ok(shared.includes('placaBrandOptions'), "Seletor reaproveita marcas cadastradas");
+assert.ok(shared.includes('onChange="{{ g.setBrand }}"'), "A marca selecionada atualiza o estado do modelo");
+assert.ok(shared.includes('background-image:{{ g.brandBg }}'), "Arte usa o arquivo de logo existente");
 assert.ok(summerArt.includes('width="48mm" height="88mm"'), "Dimensões 48 x (68 + 20) mm");
 assert.ok(summerArt.includes("M0 780H480"), "Dobra a 10 mm na aba");
 assert.ok(summerArt.includes("data:image/webp;base64,"), "O fundo deve preservar a arte original embutida");
