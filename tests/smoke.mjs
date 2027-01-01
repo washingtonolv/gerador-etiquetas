@@ -46,6 +46,14 @@ assert.ok(shared.includes("grid-template-columns:repeat(4,48mm)"), "A4 com quatr
 assert.ok(shared.includes("grid-template-rows:repeat(3,88mm)"), "Altura total com aba");
 assert.ok(shared.includes('sheets: ".summer-sheets"'), "Impressão usa fluxo compartilhado");
 assert.ok(shared.includes("pickSummerWood:()=>this.selectModel"), "Catálogo abre o editor compartilhado");
+const summerPanelStart=shared.indexOf("<!-- A campanha de verão utiliza");
+const summerPanelEnd=shared.indexOf('<sc-if value="{{ isNotSummerWood }}">',summerPanelStart);
+const summerPanel=shared.slice(summerPanelStart,summerPanelEnd);
+assert.ok(summerPanelStart>=0 && summerPanelEnd>summerPanelStart, "Editor de verão encontrado");
+assert.ok(!summerPanel.includes('aria-label="Descrição do produto"'), "Campo de descrição removido do painel de verão");
+assert.ok(summerPanel.includes('aria-label="Nome do produto"'), "Nome do produto mantido");
+assert.ok(!shared.includes('<div class="summer-description">{{ g.desc }}</div>'), "Descrição não exibida na etiqueta de verão");
+assert.ok(shared.includes('class="summer-brand-logo"'), "Logo da marca preservada");
 assert.ok(shared.includes('summer-brand-logo'), "Prévia de verão exibe logo da marca selecionada");
 assert.ok(shared.includes('placaBrandOptions'), "Seletor reaproveita marcas cadastradas");
 assert.ok(shared.includes('onChange="{{ g.setBrand }}"'), "A marca selecionada atualiza o estado do modelo");
