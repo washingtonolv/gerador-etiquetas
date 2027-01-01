@@ -1895,7 +1895,7 @@
                 <button onClick="{{ g.dup }}" title="Duplicar" style="background:none; border:none; color:#5a6873; font-size:15px; cursor:pointer; line-height:1;" aria-label="Duplicar"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>
                 <button onClick="{{ g.remove }}" title="Remover" style="background:none; border:none; color:#b0392b; font-size:16px; cursor:pointer; line-height:1;" aria-label="Remover"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
               </div>
-              <sc-if value="{{ isNatalHorizontal }}">
+              <sc-if value="{{ showSeparateName }}">
                 <label style="display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:700;color:#475569;letter-spacing:.4px">NOME DO PRODUTO
                   <textarea value="{{ g.name }}" onChange="{{ g.setName }}" rows="2" aria-label="Nome do produto" style="width:100%;resize:vertical"></textarea>
                 </label>
@@ -4948,7 +4948,7 @@ ${this.variant.printStyleTag}</head>
       isNatal,
       isPlacaAcrilicoNatal,
       isNatalHorizontal,
-      isSummerWood, isNotSummerWood:!isSummerWood, hasSeparateDescription:isAvonA6||isSummerWood,
+      isSummerWood, isNotSummerWood:!isSummerWood, showSeparateName:isNatalHorizontal||isSummerWood, hasSeparateDescription:isAvonA6||isSummerWood,
       isMadeiraJoaoMaria,
       natalLegacyLayout,
       natalShowDescription: !isNatalHorizontal && !isSummerWood,
