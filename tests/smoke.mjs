@@ -25,6 +25,24 @@ assert.ok(!bootstrap.includes('id="recent-cards"'));
 assert.ok(!bootstrap.includes('id="other-models"'));
 
 
+
+const summerArt = readFileSync(new URL("assets/verao/expositor-madeira-48x68-aba20.svg", root), "utf8");
+const summerEditor = readFileSync(new URL("verao-expositor-madeira.html", root), "utf8");
+const summerExample = readFileSync(new URL("referencias/verao-expositor-preenchido.html", root), "utf8");
+assert.ok(bootstrap.includes("Expositor Madeira — Verão 48×68 mm"), "Modelo de verão na galeria");
+assert.ok(bootstrap.includes("'Expositor Madeira — Verão 48×68 mm':'new'"), "Modelo na categoria Novos Modelos");
+assert.ok(bootstrap.includes("./verao-expositor-madeira.html"), "Editor próprio acessível");
+for (const field of ['id="marca"', 'id="nome"', 'id="descricao"', 'id="preco"', 'id="quantidade"']) {
+  assert.ok(summerEditor.includes(field), `Campo do verão ausente: ${field}`);
+}
+assert.ok(summerEditor.includes("grid-template-columns:repeat(4,48mm)"), "A4 com quatro colunas");
+assert.ok(summerEditor.includes("grid-template-rows:repeat(3,88mm)"), "Altura total da etiqueta incluindo aba");
+assert.ok(summerEditor.includes("window.print()"), "Impressão disponível");
+assert.ok(summerArt.includes('width="48mm" height="88mm"'), "Dimensões 48 x (68 + 20) mm");
+assert.ok(summerArt.includes("M0 780H480"), "Dobra a 10 mm na aba");
+assert.ok(summerArt.includes("vibre") && summerArt.includes("a sua cor"), "Campanha de verão");
+assert.ok(summerExample.includes("R$ 24,99"), "Exemplo preenchido de referência");
+
 const legacyPanel = readFileSync(new URL("legacy.html", root), "utf8");
 // A impressão dos cartões deve usar iframe isolado, sem o contorno de seleção.
 assert.ok(legacyPanel.includes('vendedoras: {') && legacyPanel.includes('sheets: ".vendedoras-sheets"'));
