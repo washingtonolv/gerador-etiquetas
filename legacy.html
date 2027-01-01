@@ -1921,7 +1921,7 @@
                 </div>
               </details>
               <div style="display:flex;gap:8px">
-                <sc-if value="{{ isNotSummerWood }}"><label style="flex:1;display:flex-direction:column;gap:4px;font-size:10px;font-weight:700;color:#475569;letter-spacing:.4px">DE (ANTES)<input value="{{ g.dePrice }}" onChange="{{ g.setDe }}" onFocus="{{ g.selectPrice }}" onBlur="{{ g.formatDe }}" inputMode="decimal" placeholder="opcional" aria-label="Preço anterior" style="width:100%;border:1px solid #d8dee4;border-radius:8px;padding:8px;font-size:14px"></label></sc-if>
+                <sc-if value="{{ isNotSummerWood }}"><label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:700;color:#475569;letter-spacing:.4px">DE (ANTES)<input value="{{ g.dePrice }}" onChange="{{ g.setDe }}" onFocus="{{ g.selectPrice }}" onBlur="{{ g.formatDe }}" inputMode="decimal" placeholder="opcional" aria-label="Preço anterior" style="width:100%;border:1px solid #d8dee4;border-radius:8px;padding:8px;font-size:14px"></label></sc-if>
                 <label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:700;color:#A72F50;letter-spacing:.4px">POR R$<input value="{{ g.porPrice }}" onChange="{{ g.setPor }}" onFocus="{{ g.selectPrice }}" onBlur="{{ g.formatPor }}" onKeyDown="{{ addOnEnter }}" inputMode="decimal" aria-label="Preço atual" style="width:100%;border:1px solid #B9DEDC;border-radius:8px;padding:8px;font-size:14px"></label>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
