@@ -1968,7 +1968,7 @@
                       <sc-if value="{{ g.summerHasLogo }}"><div class="summer-brand-logo" style="background-image:{{ g.brandBg }}" role="img" aria-label="{{ g.summerBrandName }}"></div></sc-if>
                       <sc-if value="{{ g.summerShowBrandText }}"><div class="summer-brand">{{ g.brandText }}</div></sc-if>
                       <div class="summer-name" style="font-size:{{ g.formattedNameSize }};font-weight:{{ g.nameWeight }};text-align:{{ g.textAlign }}">{{ g.name }}</div>
-                      <div class="summer-description">{{ g.desc }}</div>
+                      
                     </div>
                     <div class="summer-price"><span>Por Apenas</span><strong>R$ {{ g.porShow }}</strong></div>
                   </sc-if>
@@ -2063,7 +2063,6 @@
           </div>
           </sc-if>
           <textarea value="{{ g.name }}" onChange="{{ g.setName }}" rows="2" placeholder="Nome do produto" aria-label="Nome do produto" style="width:100%; resize:vertical; border:1px solid #d8dee4; border-radius:6px; padding:8px; font-size:13px; font-weight:600;"></textarea>
-          <textarea value="{{ g.desc }}" onChange="{{ g.setDesc }}" rows="2" placeholder="Descrição do produto" aria-label="Descrição do produto" style="width:100%; resize:vertical; border:1px solid #d8dee4; border-radius:6px; padding:8px; font-size:13px; font-weight:600;"></textarea>
               <details class="ux-advanced no-print" open="true"><summary>Formatação do nome</summary><div class="name-format-toolbar" style="display:flex; align-items:center; justify-content:space-between; gap:4px; flex-wrap:wrap;">
                 <div role="group" aria-label="Alinhamento da descrição" style="display:flex; gap:2px;">
                   <button type="button" onClick="{{ g.alignLeft }}" aria-label="Alinhar à esquerda" title="Alinhar à esquerda" aria-pressed="{{ g.isLeft }}" style="{{ g.alignLeftStyle }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5.0h18"/><path d="M3 9.5h12"/><path d="M3 14.0h16"/><path d="M3 18.5h10"/></svg></button>
@@ -3617,7 +3616,7 @@ class Component extends DCLogic {
     activeMadeiraJoaoMaria: 0,
     activeAvonA6: 0,
     activeSummerWood: 0,
-    summerWoodLabels: [{brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"Descrição do produto",dePrice:"",porPrice:"24,99",cada:false,qty:1}],
+    summerWoodLabels: [{brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:false,qty:1}],
     natalMadeiraLabels: [{ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }],
     natalPrecarioLabels: [{ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }],
     placasAcrilicoNatal: [{ brand: "semmarca", name: "Malbec\nDesodorante Colônia 100ml", dePrice: "99,99", porPrice: "99,99", cada: false, qty: 1 }],
@@ -3903,7 +3902,7 @@ class Component extends DCLogic {
     placaAcrilicoNatal: { key: "placasAcrilicoNatal", activeKey: "activePlacaAcrilicoNatal", label: "Placa acrilico Natal (M)", perPage: 24, natalFormat: "natal-acrylic natal-acrylic-plate", natalSheetsClass: "natal-acrylic-sheets", create: () => ({ brand: "semmarca", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     placaAcrilicoNatal64x39: { key: "placasAcrilicoNatal64x39", activeKey: "activePlacaAcrilicoNatal64x39", label: "Placa de Acrílico Natal (G)", perPage: 12, natalFormat: "natal-acrylic natal-acrylic-64x39", natalSheetsClass: "natal-acrylic-64x39-sheets", create: () => ({ brand: "semmarca", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     reguaPrecosNatal: { key: "reguasPrecosNatal", activeKey: "activeReguaPrecosNatal", label: "Régua de Preços Natal", perPage: 27, natalFormat: "natal-acrylic natal-ruler", natalSheetsClass: "natal-ruler-sheets", create: () => ({ brand: "semmarca", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
-    summerWood: {key:"summerWoodLabels",activeKey:"activeSummerWood",label:"Expositor Madeira — Verão 48×68 mm",perPage:12,natalFormat:"summer-wood",natalSheetsClass:"summer-sheets",create:()=>({brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"Descrição do produto",dePrice:"",porPrice:"24,99",cada:false,qty:1})},
+    summerWood: {key:"summerWoodLabels",activeKey:"activeSummerWood",label:"Expositor Madeira — Verão 48×68 mm",perPage:12,natalFormat:"summer-wood",natalSheetsClass:"summer-sheets",create:()=>({brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:false,qty:1})},
     avonA6: { key: "avonA6Labels", activeKey: "activeAvonA6", label: "A6 Natal", perPage: 4, natalFormat: "avon-a6", natalSheetsClass: "avon-a6-sheets", create: () => ({ brand: "avon", name: "", desc: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     madeiraJoaoMaria: { key: "madeiraJoaoMariaLabels", activeKey: "activeMadeiraJoaoMaria", label: "PREÇARIO MADEIRA NATAL", perPage: 9, create: () => ({ brand: "joaoemaria", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     pcr: { key: "pcrs", activeKey: "activePcr", label: "Expositor Madeira", perPage: 9, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00" }) },
