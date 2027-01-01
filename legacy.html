@@ -445,6 +445,17 @@
       .black-friday-page .g-black-friday { width:297mm !important; height:210mm !important; grid-template-columns:repeat(5, 40mm) !important; grid-template-rows:repeat(3, 50mm) !important; column-gap:2mm !important; row-gap:2mm !important; align-content:center !important; justify-content:center !important; }
       .black-friday-page .black-friday-label { box-sizing:border-box !important; width:40mm !important; min-width:40mm !important; max-width:40mm !important; height:50mm !important; min-height:50mm !important; max-height:50mm !important; aspect-ratio:auto !important; background-image:var(--black-friday-bg) !important; }
     }
+    /* VERÃO — arte original; usa a edição compartilhada de modelos sazonais. */
+    .summer-sheets .g-natal {display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,215px));gap:16px;justify-content:center;}
+    .natal-card.summer-wood {position:relative;width:100%;max-width:215px;aspect-ratio:48/88;container-type:inline-size;overflow:hidden;}
+    .summer-wood .natal-art {background:url('assets/verao/expositor-madeira-48x68-aba20.svg') center/100% 100% no-repeat!important;}
+    .summer-wood .summer-product {position:absolute;top:16.5%;left:12%;right:12%;height:22%;display:flex;flex-direction:column;justify-content:center;gap:1cqw;overflow:hidden;color:#111;font-family:Arial,sans-serif;}
+    .summer-wood .summer-brand {font-size:5.8cqw;font-weight:800;line-height:1.08;overflow-wrap:anywhere;}
+    .summer-wood .summer-name {font-size:6.6cqw;line-height:1.1;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+    .summer-wood .summer-description {font-size:4.5cqw;line-height:1.16;font-weight:400;overflow-wrap:anywhere;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;}
+    .summer-wood .summer-price {position:absolute;top:46%;left:17%;right:17%;height:12%;display:flex;justify-content:space-between;gap:1cqw;align-items:center;color:#181818;}
+    .summer-wood .summer-price span {font-size:4cqw;white-space:nowrap;}
+    .summer-wood .summer-price strong {font-size:7.5cqw;letter-spacing:-.2cqw;color:#e86a14;white-space:nowrap;font-weight:900;}
     /* CARTÕES VENDEDORAS: nove cartões horizontais por folha A4 paisagem. */
     .vendedoras-sheets { width:100%; display:flex; flex-direction:column; align-items:center; gap:18px; }
     .vendedoras-sheet { width:min(100%, 980px) !important; max-width:980px !important; height:auto !important; padding:16px !important; }
@@ -1631,6 +1642,7 @@
       <button onClick="{{ pickMake3 }}" data-on="{{ tabMake3On }}" aria-pressed="{{ tabMake3Pressed }}" aria-label="Régua de Preço Promoção" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background-image:url('assets/precificador/fundo-rosa.png');"></span><span class="model-n">4</span><span>Régua de Preço Promoção</span></button>
       <button onClick="{{ pickPlaca }}" data-on="{{ tabPlacaOn }}" aria-pressed="{{ tabPlacaPressed }}" aria-label="Etiqueta Vitrine" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background-image:url('assets/placa/nuvem-rosa.png');"></span><span class="model-n">5</span><span>Etiqueta Vitrine</span></button>
       <button onClick="{{ pickPcr }}" data-on="{{ tabPcrOn }}" aria-pressed="{{ tabPcrPressed }}" aria-label="Expositor Madeira" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background-image:url('assets/precario/template.png');"></span><span class="model-n">6</span><span>Expositor Madeira</span></button>
+      <button onClick="{{ pickSummerWood }}" data-on="{{ tabSummerWoodOn }}" aria-pressed="{{ tabSummerWoodPressed }}" aria-label="Expositor Madeira — Verão 48×68 mm" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:url('assets/verao/expositor-madeira-48x68-aba20.svg') center/contain no-repeat;"></span><span class="model-n">V</span><span>Expositor Madeira — Verão 48×68 mm</span></button>
       <button onClick="{{ pickVendedoras }}" data-on="{{ tabVendedorasOn }}" aria-pressed="{{ tabVendedorasPressed }}" aria-label="Cartões vendedoras" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background-image:url('assets/vendedoras/verde.svg');"></span><span class="model-n">7</span><span>Cartões vendedoras</span></button>
       <button onClick="{{ pickBlackFriday }}" data-on="{{ tabBlackFridayOn }}" aria-pressed="{{ tabBlackFridayPressed }}" aria-label="Preçario Black Friday" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:linear-gradient(135deg,#ff6096,#f23d65);"><span style="display:block; margin:20% 8%; height:65%; border-radius:6px; background:#000;"></span></span><span class="model-n">9</span><span>Preçario Black Friday</span></button>
       <button onClick="{{ pickPlacaAcrilicoNatal }}" data-on="{{ tabPlacaAcrilicoNatalOn }}" aria-pressed="{{ tabPlacaAcrilicoNatalPressed }}" aria-label="Placa acrilico Natal (M)" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:#6e1724 url('assets/natal/placa-acrilico-natal-48x30.svg') center/cover;"></span><span class="model-n">10</span><span>Placa acrilico Natal (M)</span></button>
@@ -3514,6 +3526,8 @@ class Component extends DCLogic {
     activeReguaPrecosNatal: 0,
     activeMadeiraJoaoMaria: 0,
     activeAvonA6: 0,
+    activeSummerWood: 0,
+    summerWoodLabels: [{brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"Descrição do produto",dePrice:"",porPrice:"24,99",cada:false,qty:1}],
     natalMadeiraLabels: [{ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }],
     natalPrecarioLabels: [{ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }],
     placasAcrilicoNatal: [{ brand: "semmarca", name: "Malbec\nDesodorante Colônia 100ml", dePrice: "99,99", porPrice: "99,99", cada: false, qty: 1 }],
@@ -3590,7 +3604,7 @@ class Component extends DCLogic {
     onboardingSeen: "dd-onboarding-seen",
   };
   persistedLists = [
-    "natalMadeiraLabels", "natalPrecarioLabels", "placasAcrilicoNatal", "placasAcrilicoNatal64x39", "reguasPrecosNatal", "madeiraJoaoMariaLabels", "avonA6Labels", "pcrs", "prs", "mks", "mks2", "mks3", "pss", "pss6",
+    "natalMadeiraLabels", "natalPrecarioLabels", "placasAcrilicoNatal", "placasAcrilicoNatal64x39", "reguasPrecosNatal", "madeiraJoaoMariaLabels", "avonA6Labels", "summerWoodLabels", "pcrs", "prs", "mks", "mks2", "mks3", "pss", "pss6",
     "blitzs", "blackFridayLabels", "aniversarioA6s", "aniversarioA5s", "blackFridayA6s", "placas",
   ];
   blitzPptxPartCount = 21;
@@ -3615,6 +3629,20 @@ class Component extends DCLogic {
   // Modelos impressos em iframe isolado: seletor das folhas, seletor das artes de fundo,
   // classe do <body> e o CSS de página de cada um.
   isolatedPrintModels = {
+    summerWood: {
+      sheets: ".summer-sheets",
+      labels: ".summer-wood .natal-art",
+      bodyClass: "summer-print",
+      css: `<style id="dd-summer-isolated-print">
+        @page { size: A4 portrait; margin: 0; }
+        html,body { width:210mm!important;margin:0!important;padding:0!important;background:#fff!important; }
+        body.summer-print .preview-wrap, body.summer-print .summer-sheets { display:block!important;width:210mm!important;margin:0!important;padding:0!important; }
+        body.summer-print .g-natal { display:grid!important;box-sizing:border-box!important;width:210mm!important;height:296mm!important;grid-template-columns:repeat(4,48mm)!important;grid-template-rows:repeat(3,88mm)!important;gap:5mm 3mm!important;align-content:center!important;justify-content:center!important;margin:0!important;padding:0!important;break-after:page!important;page-break-after:always!important;overflow:hidden!important; }
+        body.summer-print .g-natal:last-child { break-after:auto!important;page-break-after:auto!important; }
+        body.summer-print .summer-wood { box-sizing:border-box!important;width:48mm!important;max-width:none!important;min-width:48mm!important;height:88mm!important;min-height:88mm!important;max-height:88mm!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;break-inside:avoid!important;page-break-inside:avoid!important;outline:none!important;box-shadow:none!important;transform:none!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important; }
+        .no-print,button { display:none!important; }
+      </style>`,
+    },
     avonA6: {
       sheets: ".avon-a6-sheets",
       labels: ".avon-a6 .natal-art, .avon-a6-brand-logo",
@@ -3785,6 +3813,7 @@ class Component extends DCLogic {
     placaAcrilicoNatal: { key: "placasAcrilicoNatal", activeKey: "activePlacaAcrilicoNatal", label: "Placa acrilico Natal (M)", perPage: 24, natalFormat: "natal-acrylic natal-acrylic-plate", natalSheetsClass: "natal-acrylic-sheets", create: () => ({ brand: "semmarca", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     placaAcrilicoNatal64x39: { key: "placasAcrilicoNatal64x39", activeKey: "activePlacaAcrilicoNatal64x39", label: "Placa de Acrílico Natal (G)", perPage: 12, natalFormat: "natal-acrylic natal-acrylic-64x39", natalSheetsClass: "natal-acrylic-64x39-sheets", create: () => ({ brand: "semmarca", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     reguaPrecosNatal: { key: "reguasPrecosNatal", activeKey: "activeReguaPrecosNatal", label: "Régua de Preços Natal", perPage: 27, natalFormat: "natal-acrylic natal-ruler", natalSheetsClass: "natal-ruler-sheets", create: () => ({ brand: "semmarca", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
+    summerWood: {key:"summerWoodLabels",activeKey:"activeSummerWood",label:"Expositor Madeira — Verão 48×68 mm",perPage:12,natalFormat:"summer-wood",natalSheetsClass:"summer-sheets",create:()=>({brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"Descrição do produto",dePrice:"",porPrice:"24,99",cada:false,qty:1})},
     avonA6: { key: "avonA6Labels", activeKey: "activeAvonA6", label: "A6 Natal", perPage: 4, natalFormat: "avon-a6", natalSheetsClass: "avon-a6-sheets", create: () => ({ brand: "avon", name: "", desc: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     madeiraJoaoMaria: { key: "madeiraJoaoMariaLabels", activeKey: "activeMadeiraJoaoMaria", label: "PREÇARIO MADEIRA NATAL", perPage: 9, create: () => ({ brand: "joaoemaria", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     pcr: { key: "pcrs", activeKey: "activePcr", label: "Expositor Madeira", perPage: 9, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00" }) },
@@ -3968,6 +3997,7 @@ class Component extends DCLogic {
       natalMadeiraLabels: [55, 3.2, 800], natalPrecarioLabels: [48, 3.2, 800],
       placasAcrilicoNatal: [48, 5.3, 900, 10], placasAcrilicoNatal64x39: [64, 5.3, 900, 13], reguasPrecosNatal: [55, 5.3, 900, 9], madeiraJoaoMariaLabels: [55, 6.4, 900, 12],
       avonA6Labels: [105, 7.05, 900, 24],
+      summerWoodLabels: [48, 6.6, 800, 16],
       pcrs: [48, 5.3, 700], prs: [65, 3.3, 800], mks: [64, 3.25, 800], mks2: [55, 3.25, 800], mks3: [55, 3.25, 800],
       placas: [50, 3.56, 700], aniversarioA6s: [105, 7.4, 700], blackFridayA6s: [105, 6.67, 700], aniversarioA5s: [148, 6.67, 700],
     };
@@ -4590,7 +4620,8 @@ ${this.variant.printStyleTag}</head>
     const isReguaPrecosNatal = model === "reguaPrecosNatal";
     const modelMeta = this.getModelMeta(model);
     const isAvonA6 = model === "avonA6";
-    const isNatalHorizontal = Boolean(modelMeta.natalFormat) && !isAvonA6;
+    const isSummerWood = model === "summerWood";
+    const isNatalHorizontal = Boolean(modelMeta.natalFormat) && !isAvonA6 && !isSummerWood;
     const isMadeiraJoaoMaria = model === "madeiraJoaoMaria";
     const pcrs = this.state.pcrs.map((g, i) => this.buildItem("pcrs", g, i));
 
@@ -4620,6 +4651,12 @@ ${this.variant.printStyleTag}</head>
         natalPriceSize: Math.min(isReguaPrecosNatal ? 10.8 : 13.8, 65 / priceWidth) + "cqw",
       };
     }) : [];
+    const summerWoodLabels = isSummerWood ? this.state.summerWoodLabels.map((g,i)=>({
+      ...this.buildItem("summerWoodLabels",g,i),
+      brandText:String(g.brandText||""),
+      setBrandText:e=>this.updateItem("summerWoodLabels",i,{brandText:e.target.value}),
+      setDesc:e=>this.updateItem("summerWoodLabels",i,{desc:e.target.value}),
+    })) : [];
     const avonA6Labels = isAvonA6 ? this.state.avonA6Labels.map((g, i) => {
       const brand = this.placaBrands.find(option => option.key === g.brand)?.key || "semmarca";
       const item = this.buildItem("avonA6Labels", { ...g, brand }, i);
@@ -4819,7 +4856,7 @@ ${this.variant.printStyleTag}</head>
 
     const expand = items => items.flatMap(item => Array(this.clampQty(item.qty)).fill(item));
     const renderedLists = {
-      natalMadeiraLabels, natalPrecarioLabels, madeiraJoaoMariaLabels, avonA6Labels,
+      natalMadeiraLabels, natalPrecarioLabels, madeiraJoaoMariaLabels, avonA6Labels, summerWoodLabels,
       placas, pcrs, prs, mks, mks2, mks3, pss, pss6, blitzs, blitzA6s, blackFridayLabels, aniversarioA6s, aniversarioA5s, blackFridayA6s: aniversarioA5s, vendedorCards,
     };
     const blitzGrid = expand(blitzs);
@@ -4842,7 +4879,7 @@ ${this.variant.printStyleTag}</head>
     for (let i = 0; i < vendedorasGrid.length; i += 9) vendedorasPages.push({ n: vendedorasPages.length + 1, items: vendedorasGrid.slice(i, i + 9) });
     const isNatalMadeira = model === "natalMadeira";
     const natalLegacyLayout = isNatalMadeira || model === "natalPrecario";
-    const isNatal = isNatalHorizontal || isMadeiraJoaoMaria || isAvonA6 || natalLegacyLayout;
+    const isNatal = isNatalHorizontal || isMadeiraJoaoMaria || isAvonA6 || isSummerWood || natalLegacyLayout;
     const activeList = isNatalHorizontal ? natalHorizontalLabels : renderedLists[modelMeta.key];
     const activeGrid = expand(activeList);
     const activeCount = activeGrid.length;
@@ -4902,11 +4939,14 @@ ${this.variant.printStyleTag}</head>
       isNatal,
       isPlacaAcrilicoNatal,
       isNatalHorizontal,
+      isSummerWood, isNotSummerWood:!isSummerWood, hasSeparateDescription:isAvonA6||isSummerWood,
       isMadeiraJoaoMaria,
       natalLegacyLayout,
-      natalShowDescription: !isNatalHorizontal,
+      natalShowDescription: !isNatalHorizontal && !isSummerWood,
       isAvonA6,
       natalNameLabel: isMadeiraJoaoMaria || isAvonA6 ? "Nome do produto" : "Descrição do produto",
+      tabSummerWoodOn:isSummerWood?"1":"0",
+      tabSummerWoodPressed:isSummerWood?"true":"false",
       tabAvonA6On: isAvonA6 ? "1" : "0",
       tabAvonA6Pressed: isAvonA6 ? "true" : "false",
       natalBrandOptions: isMadeiraJoaoMaria ? this.madeiraBrandOptions : this.placaBrands,
@@ -5000,6 +5040,7 @@ ${this.variant.printStyleTag}</head>
       pickBlitz: () => this.selectModel("blitz"),
       pickBlitzA6: () => this.selectModel("blitzA6"),
       pickBlackFriday: () => this.selectModel("blackfriday"),
+      pickSummerWood:()=>this.selectModel("summerWood"),
       pickVendedoras: () => this.selectModel("vendedoras"),
       pickPrec: () => this.selectModel("prec"),
       pickPlaca: () => this.selectModel("placa"),
