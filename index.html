@@ -123,6 +123,7 @@
   <script>
     (() => {
       const models = [
+        {name:'Expositor Madeira — Verão 48×68 mm',image:'assets/verao/expositor-madeira-48x68-aba20.svg',tint:'#fff2d5',src:'./verao-expositor-madeira.html',isNew:true,recent:true},
         {name:'Placa de Acrílico',image:'assets/precificador/fundo-verde.png',tint:'#e9f6ee'},
         {name:'Placa acrilico 4,8 x 3 cm',image:'assets/precificador/fundo-verde.png',tint:'#e9f6ee',src:'./legacy.html?variant=placa-48x30',isNew:true},
         {name:'Placa de Acrílico Promoção',image:'assets/precificador/fundo-verde.png',tint:'#e4f6f1'},
@@ -134,6 +135,7 @@
         {name:'Preçario Black Friday',tint:'#ffe9ee',accent:'#bc2d56'},
       ];
       const categoryByName = {
+        'Expositor Madeira — Verão 48×68 mm':'new',
         'Cartões vendedoras':'operational'
       };
       const categories = {
@@ -203,6 +205,7 @@
           return;
         }
         if (frameReady) {
+          if (source !== './legacy.html' && !source.startsWith('./legacy.html?')) { status.hidden = true; frame.focus(); return; }
           selectEditorModel(model, id);
         }
       }
@@ -241,6 +244,7 @@
         const id = requestId;
         const source = active.src || './legacy.html';
         if (source !== currentSource) return;
+        if (source !== './legacy.html' && !source.startsWith('./legacy.html?')) { status.hidden = true; frame.focus(); return; }
         selectEditorModel(active, id);
       });
       draw();
