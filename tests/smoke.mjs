@@ -40,8 +40,11 @@ assert.ok(summerEditor.includes("grid-template-rows:repeat(3,88mm)"), "Altura to
 assert.ok(summerEditor.includes("window.print()"), "Impressão disponível");
 assert.ok(summerArt.includes('width="48mm" height="88mm"'), "Dimensões 48 x (68 + 20) mm");
 assert.ok(summerArt.includes("M0 780H480"), "Dobra a 10 mm na aba");
-assert.ok(summerArt.includes("vibre") && summerArt.includes("a sua cor"), "Campanha de verão");
-assert.ok(summerExample.includes("R$ 24,99"), "Exemplo preenchido de referência");
+assert.ok(summerArt.includes("data:image/webp;base64,"), "O fundo deve preservar a arte original embutida");
+assert.ok(summerArt.includes('width="48mm" height="88mm"'), "Arte original mantém medidas");
+assert.ok(summerExample.includes("verao-exemplo-original.svg"), "Exemplo preenchido deve usar referência original");
+const originalExample = readFileSync(new URL("referencias/verao-exemplo-original.svg", root), "utf8");
+assert.ok(originalExample.includes("data:image/webp;base64,"), "Imagem preenchida deve permanecer a original");
 
 const legacyPanel = readFileSync(new URL("legacy.html", root), "utf8");
 // A impressão dos cartões deve usar iframe isolado, sem o contorno de seleção.
