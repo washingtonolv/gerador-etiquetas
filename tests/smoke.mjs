@@ -51,6 +51,8 @@ const summerPanelEnd=shared.indexOf('<sc-if value="{{ isNotSummerWood }}">',summ
 const summerPanel=shared.slice(summerPanelStart,summerPanelEnd);
 assert.ok(summerPanelStart>=0 && summerPanelEnd>summerPanelStart, "Editor de verão encontrado");
 assert.ok(!summerPanel.includes('aria-label="Descrição do produto"'), "Campo de descrição removido do painel de verão");
+assert.ok(shared.includes("hasSeparateDescription:isAvonA6,"), "Descrição deve aparecer apenas para A6, nunca para o verão");
+assert.ok(!shared.includes("hasSeparateDescription:isAvonA6||isSummerWood"), "Verão não deve habilitar a descrição compartilhada");
 assert.ok(summerPanel.includes('aria-label="Nome do produto"'), "Nome do produto mantido");
 assert.ok(!shared.includes('<div class="summer-description">{{ g.desc }}</div>'), "Descrição não exibida na etiqueta de verão");
 assert.ok(shared.includes('class="summer-brand-logo"'), "Logo da marca preservada");
