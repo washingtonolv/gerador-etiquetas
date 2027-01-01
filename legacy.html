@@ -451,6 +451,7 @@
     .summer-wood .natal-art {background:url('assets/verao/expositor-madeira-48x68-aba20.svg') center/100% 100% no-repeat!important;}
     .summer-wood .summer-product {position:absolute;top:16.5%;left:12%;right:12%;height:22%;display:flex;flex-direction:column;justify-content:center;gap:1cqw;overflow:hidden;color:#111;font-family:Arial,sans-serif;}
     .summer-wood .summer-brand {font-size:5.8cqw;font-weight:800;line-height:1.08;overflow-wrap:anywhere;}
+    .summer-wood .summer-brand-logo {width:52%;height:9.5cqw;flex:none;background-position:left center;background-size:contain;background-repeat:no-repeat;}
     .summer-wood .summer-name {font-size:6.6cqw;line-height:1.1;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
     .summer-wood .summer-description {font-size:4.5cqw;line-height:1.16;font-weight:400;overflow-wrap:anywhere;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;}
     .summer-wood .summer-price {position:absolute;top:46%;left:17%;right:17%;height:12%;display:flex;justify-content:space-between;gap:1cqw;align-items:center;color:#181818;}
@@ -1886,7 +1887,7 @@
             <div class="card-content"><div class="card-content-inner">
               <div style="display:flex;align-items:center;gap:8px">
                 <span style="font-size:11px;font-weight:800;color:#9aa6b1">#{{ g.n }}</span>
-                <sc-if value="{{ isSummerWood }}"><input value="{{ g.brandText }}" onChange="{{ g.setBrandText }}" aria-label="Marca do produto" placeholder="Marca" maxlength="65" style="flex:1;min-width:0;border:1px solid #d8dee4;border-radius:8px;padding:8px;font-size:12px;font-weight:600"></sc-if>
+                <sc-if value="{{ isSummerWood }}"><select value="{{ g.brand }}" onChange="{{ g.setBrand }}" aria-label="Marca da etiqueta" style="flex:1;min-width:0;border:1px solid #d8dee4;border-radius:8px;padding:8px;font-size:12px;font-weight:600"><sc-for list="{{ placaBrandOptions }}" as="b"><option value="{{ b.key }}">{{ b.label }}</option></sc-for></select></sc-if>
                 <sc-if value="{{ isNotSummerWood }}"><select value="{{ g.brand }}" onChange="{{ g.setBrand }}" aria-label="Marca da etiqueta" style="flex:1;min-width:0;border:1px solid #d8dee4;border-radius:8px;padding:8px;font-size:12px;font-weight:600">
                   <sc-for list="{{ natalBrandOptions }}" as="b" hint-placeholder-count="17"><option value="{{ b.key }}">{{ b.label }}</option></sc-for>
                 </select></sc-if>
@@ -1964,7 +1965,8 @@
                   <div class="natal-art" aria-hidden="true"></div>
                   <sc-if value="{{ isSummerWood }}">
                     <div class="summer-product">
-                      <div class="summer-brand">{{ g.brandText }}</div>
+                      <sc-if value="{{ g.summerHasLogo }}"><div class="summer-brand-logo" style="background-image:{{ g.brandBg }}" role="img" aria-label="{{ g.summerBrandName }}"></div></sc-if>
+                      <sc-if value="{{ g.summerShowBrandText }}"><div class="summer-brand">{{ g.brandText }}</div></sc-if>
                       <div class="summer-name" style="font-size:{{ g.formattedNameSize }};font-weight:{{ g.nameWeight }};text-align:{{ g.textAlign }}">{{ g.name }}</div>
                       <div class="summer-description">{{ g.desc }}</div>
                     </div>
@@ -2045,7 +2047,10 @@
             <div class="card-content-inner">
           <div style="display:flex; align-items:center; gap:8px;">
             <span style="font-size:11px; font-weight:800; color:#9aa6b1;">#{{ g.n }}</span>
-            <input value="{{ g.brandText }}" onChange="{{ g.setBrandText }}" aria-label="Marca do produto" placeholder="Marca" style="flex:1; border:1px solid #d8dee4; border-radius:6px; padding:6px; font-size:12px; font-weight:600;">
+            <select value="{{ g.brand }}" onChange="{{ g.setBrand }}" aria-label="Marca da etiqueta" style="flex:1; border:1px solid #d8dee4; border-radius:6px; padding:6px; font-size:12px; font-weight:600;">
+              <sc-for list="{{ placaBrandOptions }}" as="b"><option value="{{ b.key }}">{{ b.label }}</option></sc-for>
+            </select>
+            <sc-if value="{{ g.summerHasLogo }}"><div aria-label="{{ g.summerBrandName }}" role="img" style="width:36px;height:28px;flex:none;border:1px solid #d8dee4;border-radius:6px;background:#fff center/contain no-repeat;background-image:{{ g.brandBg }};"></div></sc-if>
             <button onClick="{{ g.moveUp }}" title="Mover para cima" style="background:none; border:none; color:#5a6873; font-size:14px; cursor:pointer; line-height:1; padding:2px;" aria-label="Mover para cima"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></svg></button>
             <button onClick="{{ g.moveDown }}" title="Mover para baixo" style="background:none; border:none; color:#5a6873; font-size:14px; cursor:pointer; line-height:1; padding:2px;" aria-label="Mover para baixo"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
             <button onClick="{{ g.dup }}" title="Duplicar" style="background:none; border:none; color:#5a6873; font-size:15px; cursor:pointer; line-height:1;" aria-label="Duplicar"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>
@@ -4738,8 +4743,10 @@ ${this.variant.printStyleTag}</head>
     }) : [];
     const summerWoodLabels = isSummerWood ? this.state.summerWoodLabels.map((g,i)=>({
       ...this.buildItem("summerWoodLabels",g,i),
-      brandText:String(g.brandText||""),
-      setBrandText:e=>this.updateItem("summerWoodLabels",i,{brandText:e.target.value}),
+      brandText:String(g.brandText||"MARCA"),
+      summerHasLogo: this.placaBrands.some(option=>option.key===g.brand && g.brand!=="semmarca"),
+      summerShowBrandText: !this.placaBrands.some(option=>option.key===g.brand && g.brand!=="semmarca"),
+      summerBrandName: this.brandLabels[g.brand] || "Marca",
       setDesc:e=>this.updateItem("summerWoodLabels",i,{desc:e.target.value}),
     })) : [];
     const avonA6Labels = isAvonA6 ? this.state.avonA6Labels.map((g, i) => {
