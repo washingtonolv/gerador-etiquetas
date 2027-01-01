@@ -445,6 +445,17 @@
       .black-friday-page .g-black-friday { width:297mm !important; height:210mm !important; grid-template-columns:repeat(5, 40mm) !important; grid-template-rows:repeat(3, 50mm) !important; column-gap:2mm !important; row-gap:2mm !important; align-content:center !important; justify-content:center !important; }
       .black-friday-page .black-friday-label { box-sizing:border-box !important; width:40mm !important; min-width:40mm !important; max-width:40mm !important; height:50mm !important; min-height:50mm !important; max-height:50mm !important; aspect-ratio:auto !important; background-image:var(--black-friday-bg) !important; }
     }
+    /* VERÃO — arte original; usa a edição compartilhada de modelos sazonais. */
+    .summer-sheets .g-natal {display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,215px));gap:16px;justify-content:center;}
+    .natal-card.summer-wood {position:relative;width:100%;max-width:215px;aspect-ratio:48/88;container-type:inline-size;overflow:hidden;}
+    .summer-wood .natal-art {background:url('assets/verao/expositor-madeira-48x68-aba20.svg') center/100% 100% no-repeat!important;}
+    .summer-wood .summer-product {position:absolute;top:16.5%;left:12%;right:12%;height:22%;display:flex;flex-direction:column;justify-content:center;gap:1cqw;overflow:hidden;color:#111;font-family:Arial,sans-serif;}
+    .summer-wood .summer-brand {font-size:5.8cqw;font-weight:800;line-height:1.08;overflow-wrap:anywhere;}
+    .summer-wood .summer-name {font-size:6.6cqw;line-height:1.1;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+    .summer-wood .summer-description {font-size:4.5cqw;line-height:1.16;font-weight:400;overflow-wrap:anywhere;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;}
+    .summer-wood .summer-price {position:absolute;top:46%;left:17%;right:17%;height:12%;display:flex;justify-content:space-between;gap:1cqw;align-items:center;color:#181818;}
+    .summer-wood .summer-price span {font-size:4cqw;white-space:nowrap;}
+    .summer-wood .summer-price strong {font-size:7.5cqw;letter-spacing:-.2cqw;color:#e86a14;white-space:nowrap;font-weight:900;}
     /* CARTÕES VENDEDORAS: nove cartões horizontais por folha A4 paisagem. */
     .vendedoras-sheets { width:100%; display:flex; flex-direction:column; align-items:center; gap:18px; }
     .vendedoras-sheet { width:min(100%, 980px) !important; max-width:980px !important; height:auto !important; padding:16px !important; }
@@ -1631,6 +1642,7 @@
       <button onClick="{{ pickMake3 }}" data-on="{{ tabMake3On }}" aria-pressed="{{ tabMake3Pressed }}" aria-label="Régua de Preço Promoção" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background-image:url('assets/precificador/fundo-rosa.png');"></span><span class="model-n">4</span><span>Régua de Preço Promoção</span></button>
       <button onClick="{{ pickPlaca }}" data-on="{{ tabPlacaOn }}" aria-pressed="{{ tabPlacaPressed }}" aria-label="Etiqueta Vitrine" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background-image:url('assets/placa/nuvem-rosa.png');"></span><span class="model-n">5</span><span>Etiqueta Vitrine</span></button>
       <button onClick="{{ pickPcr }}" data-on="{{ tabPcrOn }}" aria-pressed="{{ tabPcrPressed }}" aria-label="Expositor Madeira" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background-image:url('assets/precario/template.png');"></span><span class="model-n">6</span><span>Expositor Madeira</span></button>
+      <button onClick="{{ pickSummerWood }}" data-on="{{ tabSummerWoodOn }}" aria-pressed="{{ tabSummerWoodPressed }}" aria-label="Expositor Madeira — Verão 48×68 mm" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:url('assets/verao/expositor-madeira-48x68-aba20.svg') center/contain no-repeat;"></span><span class="model-n">V</span><span>Expositor Madeira — Verão 48×68 mm</span></button>
       <button onClick="{{ pickVendedoras }}" data-on="{{ tabVendedorasOn }}" aria-pressed="{{ tabVendedorasPressed }}" aria-label="Cartões vendedoras" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background-image:url('assets/vendedoras/verde.svg');"></span><span class="model-n">7</span><span>Cartões vendedoras</span></button>
       <button onClick="{{ pickBlackFriday }}" data-on="{{ tabBlackFridayOn }}" aria-pressed="{{ tabBlackFridayPressed }}" aria-label="Preçario Black Friday" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:linear-gradient(135deg,#ff6096,#f23d65);"><span style="display:block; margin:20% 8%; height:65%; border-radius:6px; background:#000;"></span></span><span class="model-n">9</span><span>Preçario Black Friday</span></button>
       <button onClick="{{ pickPlacaAcrilicoNatal }}" data-on="{{ tabPlacaAcrilicoNatalOn }}" aria-pressed="{{ tabPlacaAcrilicoNatalPressed }}" aria-label="Placa acrilico Natal (M)" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:#6e1724 url('assets/natal/placa-acrilico-natal-48x30.svg') center/cover;"></span><span class="model-n">10</span><span>Placa acrilico Natal (M)</span></button>
@@ -1874,15 +1886,16 @@
             <div class="card-content"><div class="card-content-inner">
               <div style="display:flex;align-items:center;gap:8px">
                 <span style="font-size:11px;font-weight:800;color:#9aa6b1">#{{ g.n }}</span>
-                <select value="{{ g.brand }}" onChange="{{ g.setBrand }}" aria-label="Marca da etiqueta" style="flex:1;min-width:0;border:1px solid #d8dee4;border-radius:8px;padding:8px;font-size:12px;font-weight:600">
+                <sc-if value="{{ isSummerWood }}"><input value="{{ g.brandText }}" onChange="{{ g.setBrandText }}" aria-label="Marca do produto" placeholder="Marca" maxlength="65" style="flex:1;min-width:0;border:1px solid #d8dee4;border-radius:8px;padding:8px;font-size:12px;font-weight:600"></sc-if>
+                <sc-if value="{{ isNotSummerWood }}"><select value="{{ g.brand }}" onChange="{{ g.setBrand }}" aria-label="Marca da etiqueta" style="flex:1;min-width:0;border:1px solid #d8dee4;border-radius:8px;padding:8px;font-size:12px;font-weight:600">
                   <sc-for list="{{ natalBrandOptions }}" as="b" hint-placeholder-count="17"><option value="{{ b.key }}">{{ b.label }}</option></sc-for>
-                </select>
+                </select></sc-if>
                 <button onClick="{{ g.moveUp }}" title="Mover para cima" style="background:none; border:none; color:#5a6873; font-size:14px; cursor:pointer; line-height:1; padding:2px;" aria-label="Mover para cima"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></svg></button>
                 <button onClick="{{ g.moveDown }}" title="Mover para baixo" style="background:none; border:none; color:#5a6873; font-size:14px; cursor:pointer; line-height:1; padding:2px;" aria-label="Mover para baixo"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
                 <button onClick="{{ g.dup }}" title="Duplicar" style="background:none; border:none; color:#5a6873; font-size:15px; cursor:pointer; line-height:1;" aria-label="Duplicar"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>
                 <button onClick="{{ g.remove }}" title="Remover" style="background:none; border:none; color:#b0392b; font-size:16px; cursor:pointer; line-height:1;" aria-label="Remover"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
               </div>
-              <sc-if value="{{ isNatalHorizontal }}">
+              <sc-if value="{{ showSeparateName }}">
                 <label style="display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:700;color:#475569;letter-spacing:.4px">NOME DO PRODUTO
                   <textarea value="{{ g.name }}" onChange="{{ g.setName }}" rows="2" aria-label="Nome do produto" style="width:100%;resize:vertical"></textarea>
                 </label>
@@ -1890,7 +1903,7 @@
               <sc-if value="{{ natalShowDescription }}">
                 <textarea value="{{ g.name }}" onChange="{{ g.setName }}" rows="2" placeholder="{{ natalNameLabel }}" aria-label="{{ natalNameLabel }}" style="width:100%;resize:vertical;border:1px solid #d8dee4;border-radius:8px;padding:9px;font-size:14px;font-weight:600"></textarea>
               </sc-if>
-              <sc-if value="{{ isAvonA6 }}">
+              <sc-if value="{{ hasSeparateDescription }}">
                 <label style="display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:700;color:#475569;letter-spacing:.4px">DESCRIÇÃO DO PRODUTO
                   <textarea value="{{ g.desc }}" onChange="{{ g.setDesc }}" rows="2" placeholder="Itens do kit, tamanho, volume" style="width:100%;resize:vertical"></textarea>
                 </label>
@@ -1908,13 +1921,13 @@
                 </div>
               </details>
               <div style="display:flex;gap:8px">
-                <label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:700;color:#475569;letter-spacing:.4px">DE (ANTES)<input value="{{ g.dePrice }}" onChange="{{ g.setDe }}" onFocus="{{ g.selectPrice }}" onBlur="{{ g.formatDe }}" inputMode="decimal" placeholder="opcional" aria-label="Preço anterior" style="width:100%;border:1px solid #d8dee4;border-radius:8px;padding:8px;font-size:14px"></label>
+                <sc-if value="{{ isNotSummerWood }}"><label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:700;color:#475569;letter-spacing:.4px">DE (ANTES)<input value="{{ g.dePrice }}" onChange="{{ g.setDe }}" onFocus="{{ g.selectPrice }}" onBlur="{{ g.formatDe }}" inputMode="decimal" placeholder="opcional" aria-label="Preço anterior" style="width:100%;border:1px solid #d8dee4;border-radius:8px;padding:8px;font-size:14px"></label></sc-if>
                 <label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:700;color:#A72F50;letter-spacing:.4px">POR R$<input value="{{ g.porPrice }}" onChange="{{ g.setPor }}" onFocus="{{ g.selectPrice }}" onBlur="{{ g.formatPor }}" onKeyDown="{{ addOnEnter }}" inputMode="decimal" aria-label="Preço atual" style="width:100%;border:1px solid #B9DEDC;border-radius:8px;padding:8px;font-size:14px"></label>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                <label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#5a6873">
+                <sc-if value="{{ isNotSummerWood }}"><label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#5a6873">
                   <input type="checkbox" checked="{{ g.cada }}" onChange="{{ g.setCada }}"> Mostrar "cada"
-                </label>
+                </label></sc-if>
                 <div style="flex:1"></div>
                 <div style="display:flex;align-items:center;gap:6px">
                   <div style="display:flex;align-items:center;border:1px solid #d8dee4;border-radius:6px;overflow:hidden">
@@ -1949,6 +1962,14 @@
                   <button type="button" class="no-print preview-activate" onClick="{{ g.activatePreview }}" aria-label="Editar esta etiqueta"></button>
                   <button type="button" class="no-print preview-delete" onClick="{{ g.removePreview }}" title="Excluir etiqueta" aria-label="Excluir etiqueta"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
                   <div class="natal-art" aria-hidden="true"></div>
+                  <sc-if value="{{ isSummerWood }}">
+                    <div class="summer-product">
+                      <div class="summer-brand">{{ g.brandText }}</div>
+                      <div class="summer-name" style="font-size:{{ g.formattedNameSize }};font-weight:{{ g.nameWeight }};text-align:{{ g.textAlign }}">{{ g.name }}</div>
+                      <div class="summer-description">{{ g.desc }}</div>
+                    </div>
+                    <div class="summer-price"><span>Por Apenas</span><strong>R$ {{ g.porShow }}</strong></div>
+                  </sc-if>
                   <sc-if value="{{ isNatalHorizontal }}">
                     <sc-if value="{{ g.natalBrandLogo }}">
                       <div class="natal-acrylic-brand-logo" style="background-image:{{ g.natalBrandLogo }}" data-brand="{{ g.brand }}" role="img" aria-label="{{ g.natalBrand }}"></div>
@@ -2010,6 +2031,81 @@
   <!-- ==================== MODELO: PRECIFICADOR ==================== -->
   <sc-if value="{{ isPrec }}" hint-placeholder-val="{{ true }}">
   <div class="workspace-layout" style="display:flex; flex:1; align-items:flex-start; flex-wrap:wrap;">
+    <!-- A campanha de verão utiliza EXATAMENTE os controles do editor padrão Placa de Acrílico. -->
+    <sc-if value="{{ isSummerWood }}">
+    <div class="no-print editor-col" style="flex:1 1 340px; min-width:280px; padding:20px 18px; display:flex; flex-direction:column; gap:14px; border-right:1px solid #e7e2e4;">
+      <button class="panel-toggle" onClick="{{ togglePanel }}" title="{{ panelToggleTitle }}" aria-label="{{ panelToggleTitle }}" aria-expanded="{{ panelExpanded }}"><span class="panel-toggle-icon">{{ panelToggleIcon }}</span></button>
+      <div class="editor-panel-content">
+      <h2 style="font-size:11px; font-weight:600; letter-spacing:1px; color:#657575; text-transform:uppercase; padding:0 2px; margin:0;">{{ printModel }} ({{ natalCount }})</h2>
+      <div class="continuous-hint"><span class="enter-key">Enter</span><span>Após preencher o preço, pressione <strong>Enter</strong> para abrir a próxima etiqueta.</span></div>
+      <sc-for list="{{ natalLabels }}" as="g" hint-placeholder-count="3">
+        <div class="card-box" data-active="{{ g.activeOn }}" data-card-index="{{ g.cardIndex }}" style="background:#fff; border:1px solid #edf0f2; border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:12px; box-shadow:0 1px 3px rgba(30,40,50,.05);">
+          <button type="button" class="card-summary" onClick="{{ g.activate }}" aria-expanded="{{ g.activeExpanded }}"><span class="card-summary-index">#{{ g.n }}</span><span class="card-summary-name">{{ g.summaryName }}</span><span class="card-summary-price">R$ {{ g.porShow }}</span><span class="card-summary-arrow">›</span></button>
+          <div class="card-content">
+            <div class="card-content-inner">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:11px; font-weight:800; color:#9aa6b1;">#{{ g.n }}</span>
+            <input value="{{ g.brandText }}" onChange="{{ g.setBrandText }}" aria-label="Marca do produto" placeholder="Marca" style="flex:1; border:1px solid #d8dee4; border-radius:6px; padding:6px; font-size:12px; font-weight:600;">
+            <button onClick="{{ g.moveUp }}" title="Mover para cima" style="background:none; border:none; color:#5a6873; font-size:14px; cursor:pointer; line-height:1; padding:2px;" aria-label="Mover para cima"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></svg></button>
+            <button onClick="{{ g.moveDown }}" title="Mover para baixo" style="background:none; border:none; color:#5a6873; font-size:14px; cursor:pointer; line-height:1; padding:2px;" aria-label="Mover para baixo"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
+            <button onClick="{{ g.dup }}" title="Duplicar" style="background:none; border:none; color:#5a6873; font-size:15px; cursor:pointer; line-height:1;" aria-label="Duplicar"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>
+            <button onClick="{{ g.remove }}" title="Remover" style="background:none; border:none; color:#b0392b; font-size:16px; cursor:pointer; line-height:1;" aria-label="Remover"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
+          </div>
+          <sc-if value="{{ isNotSummerWood }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex; gap:6px;">
+            <button onClick="{{ g.setRosa }}" style="{{ g.rosaBtnStyle }}">Fundo rosa</button>
+            <button onClick="{{ g.setVerde }}" style="{{ g.verdeBtnStyle }}">Fundo verde</button>
+          </div>
+          </sc-if>
+          <textarea value="{{ g.name }}" onChange="{{ g.setName }}" rows="2" placeholder="Nome do produto" aria-label="Nome do produto" style="width:100%; resize:vertical; border:1px solid #d8dee4; border-radius:6px; padding:8px; font-size:13px; font-weight:600;"></textarea>
+          <textarea value="{{ g.desc }}" onChange="{{ g.setDesc }}" rows="2" placeholder="Descrição do produto" aria-label="Descrição do produto" style="width:100%; resize:vertical; border:1px solid #d8dee4; border-radius:6px; padding:8px; font-size:13px; font-weight:600;"></textarea>
+              <details class="ux-advanced no-print" open="true"><summary>Formatação do nome</summary><div class="name-format-toolbar" style="display:flex; align-items:center; justify-content:space-between; gap:4px; flex-wrap:wrap;">
+                <div role="group" aria-label="Alinhamento da descrição" style="display:flex; gap:2px;">
+                  <button type="button" onClick="{{ g.alignLeft }}" aria-label="Alinhar à esquerda" title="Alinhar à esquerda" aria-pressed="{{ g.isLeft }}" style="{{ g.alignLeftStyle }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5.0h18"/><path d="M3 9.5h12"/><path d="M3 14.0h16"/><path d="M3 18.5h10"/></svg></button>
+                  <button type="button" onClick="{{ g.alignCenter }}" aria-label="Centralizar" title="Centralizar" aria-pressed="{{ g.isCenter }}" style="{{ g.alignCenterStyle }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.0 5.0h18"/><path d="M6.0 9.5h12"/><path d="M4.0 14.0h16"/><path d="M7.0 18.5h10"/></svg></button>
+                  <button type="button" onClick="{{ g.alignRight }}" aria-label="Alinhar à direita" title="Alinhar à direita" aria-pressed="{{ g.isRight }}" style="{{ g.alignRightStyle }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5.0h18"/><path d="M9 9.5h12"/><path d="M5 14.0h16"/><path d="M11 18.5h10"/></svg></button>
+                  <button type="button" onClick="{{ g.alignJustify }}" aria-label="Justificar" title="Justificar" aria-pressed="{{ g.isJustify }}" style="{{ g.alignJustifyStyle }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5.0h18"/><path d="M3 9.5h18"/><path d="M3 14.0h18"/><path d="M3 18.5h18"/></svg></button>
+                </div>
+                <button type="button" onClick="{{ g.toggleBold }}" aria-label="Negrito" title="Negrito" aria-pressed="{{ g.boldPressed }}" style="{{ g.boldStyle }}">B</button>
+                <label style="display:flex; align-items:center; gap:5px; font-size:12px;">
+                  <button type="button" onClick="{{ g.openFontSizePicker }}" aria-label="Tamanho da fonte em pontos" aria-haspopup="listbox" aria-expanded="false" style="display:flex; align-items:center; justify-content:space-between; gap:10px; width:68px; padding:7px; border:1px solid #d8dee4; border-radius:6px; background:#fff; color:#334155; cursor:pointer;"><span>{{ g.fontSizePt }}</span><span aria-hidden="true">⌄</span></button> pt
+                </label>
+              </div></details>
+
+          <div style="display:flex; gap:8px;">
+            <div style="flex:1; display:flex; flex-direction:column; gap:4px;">
+              <span style="font-size:10px; font-weight:700; color:#475569; letter-spacing:.4px;">DE (ANTES)</span>
+              <input value="{{ g.dePrice }}" onChange="{{ g.setDe }}" onFocus="{{ g.selectPrice }}" onBlur="{{ g.formatDe }}" inputMode="decimal" placeholder="opcional" aria-label="Preço anterior" style="width:100%; border:1px solid #d8dee4; border-radius:6px; padding:7px; font-size:13px;">
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; gap:4px;">
+              <span style="font-size:10px; font-weight:700; color:#A72F50; letter-spacing:.4px;">POR R$</span>
+              <input value="{{ g.porPrice }}" onChange="{{ g.setPor }}" onFocus="{{ g.selectPrice }}" onBlur="{{ g.formatPor }}" onKeyDown="{{ addOnEnter }}" inputMode="decimal" aria-label="Preço atual" style="width:100%; border:1px solid #B9DEDC; border-radius:6px; padding:7px; font-size:13px;">
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:600; color:#5a6873; cursor:pointer;">
+              <input type="checkbox" checked="{{ g.cada }}" onChange="{{ g.setCada }}"> Mostrar "cada"
+            </label>
+            <div style="flex:1;"></div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <div style="display:flex; align-items:center; border:1px solid #d8dee4; border-radius:6px; overflow:hidden;">
+                <button onClick="{{ g.qtyMinus }}" title="Menos" style="background:#fff; border:none; color:#006B67; font-size:16px; font-weight:800; cursor:pointer; padding:6px 9px; line-height:1;" aria-label="Menos"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 13H5v-2h14v2z"/></svg></button>
+                <input type="number" min="1" max="999" value="{{ g.qty }}" onChange="{{ g.setQty }}" aria-label="Quantidade de cópias" style="width:34px; border:none; border-left:1px solid #eef1f3; border-right:1px solid #eef1f3; padding:6px 2px; font-size:13px; text-align:center;">
+                <button onClick="{{ g.qtyPlus }}" title="Mais" style="background:#fff; border:none; color:#006B67; font-size:16px; font-weight:800; cursor:pointer; padding:6px 9px; line-height:1;" aria-label="Mais"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
+              </div>
+              <span style="font-size:12px; font-weight:600; color:#475569;">cópias</span>
+            </div>
+          </div>
+                              </div>
+</div>
+</div>
+      </sc-for>
+      <button onClick="{{ addCurrent }}" style="background:#fff; color:#006B67; border:1.5px dashed #A9DAD7; border-radius:14px; padding:14px; font-size:13px; font-weight:800; cursor:pointer;" style-hover="background:#E7F6F5; border-color:#006B67;"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>Adicionar etiqueta</button>
+          </div>
+</div>
+
+    </sc-if>
+    <sc-if value="{{ isNotSummerWood }}">
     <div class="no-print editor-col" style="flex:1 1 340px; min-width:280px; padding:20px 18px; display:flex; flex-direction:column; gap:14px; border-right:1px solid #e7e2e4;">
       <button class="panel-toggle" onClick="{{ togglePanel }}" title="{{ panelToggleTitle }}" aria-label="{{ panelToggleTitle }}" aria-expanded="{{ panelExpanded }}"><span class="panel-toggle-icon">{{ panelToggleIcon }}</span></button>
       <div class="editor-panel-content">
@@ -2083,6 +2179,7 @@
           </div>
 </div>
 
+    </sc-if>
     <div class="preview-wrap" style="flex:9999 1 460px; padding:clamp(12px,3vw,26px); display:flex; flex-direction:column; align-items:center; gap:10px; min-width:0;">
       <div class="no-print" style="display:flex; align-items:center; gap:10px; width:100%; max-width:980px;">
         <span style="font-size:12px; font-weight:700; color:#475569;">{{ pageInfo }}</span>
@@ -3514,6 +3611,8 @@ class Component extends DCLogic {
     activeReguaPrecosNatal: 0,
     activeMadeiraJoaoMaria: 0,
     activeAvonA6: 0,
+    activeSummerWood: 0,
+    summerWoodLabels: [{brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"Descrição do produto",dePrice:"",porPrice:"24,99",cada:false,qty:1}],
     natalMadeiraLabels: [{ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }],
     natalPrecarioLabels: [{ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }],
     placasAcrilicoNatal: [{ brand: "semmarca", name: "Malbec\nDesodorante Colônia 100ml", dePrice: "99,99", porPrice: "99,99", cada: false, qty: 1 }],
@@ -3590,7 +3689,7 @@ class Component extends DCLogic {
     onboardingSeen: "dd-onboarding-seen",
   };
   persistedLists = [
-    "natalMadeiraLabels", "natalPrecarioLabels", "placasAcrilicoNatal", "placasAcrilicoNatal64x39", "reguasPrecosNatal", "madeiraJoaoMariaLabels", "avonA6Labels", "pcrs", "prs", "mks", "mks2", "mks3", "pss", "pss6",
+    "natalMadeiraLabels", "natalPrecarioLabels", "placasAcrilicoNatal", "placasAcrilicoNatal64x39", "reguasPrecosNatal", "madeiraJoaoMariaLabels", "avonA6Labels", "summerWoodLabels", "pcrs", "prs", "mks", "mks2", "mks3", "pss", "pss6",
     "blitzs", "blackFridayLabels", "aniversarioA6s", "aniversarioA5s", "blackFridayA6s", "placas",
   ];
   blitzPptxPartCount = 21;
@@ -3615,6 +3714,20 @@ class Component extends DCLogic {
   // Modelos impressos em iframe isolado: seletor das folhas, seletor das artes de fundo,
   // classe do <body> e o CSS de página de cada um.
   isolatedPrintModels = {
+    summerWood: {
+      sheets: ".summer-sheets",
+      labels: ".summer-wood .natal-art",
+      bodyClass: "summer-print",
+      css: `<style id="dd-summer-isolated-print">
+        @page { size: A4 portrait; margin: 0; }
+        html,body { width:210mm!important;margin:0!important;padding:0!important;background:#fff!important; }
+        body.summer-print .preview-wrap, body.summer-print .summer-sheets { display:block!important;width:210mm!important;margin:0!important;padding:0!important; }
+        body.summer-print .g-natal { display:grid!important;box-sizing:border-box!important;width:210mm!important;height:296mm!important;grid-template-columns:repeat(4,48mm)!important;grid-template-rows:repeat(3,88mm)!important;gap:5mm 3mm!important;align-content:center!important;justify-content:center!important;margin:0!important;padding:0!important;break-after:page!important;page-break-after:always!important;overflow:hidden!important; }
+        body.summer-print .g-natal:last-child { break-after:auto!important;page-break-after:auto!important; }
+        body.summer-print .summer-wood { box-sizing:border-box!important;width:48mm!important;max-width:none!important;min-width:48mm!important;height:88mm!important;min-height:88mm!important;max-height:88mm!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;break-inside:avoid!important;page-break-inside:avoid!important;outline:none!important;box-shadow:none!important;transform:none!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important; }
+        .no-print,button { display:none!important; }
+      </style>`,
+    },
     avonA6: {
       sheets: ".avon-a6-sheets",
       labels: ".avon-a6 .natal-art, .avon-a6-brand-logo",
@@ -3785,6 +3898,7 @@ class Component extends DCLogic {
     placaAcrilicoNatal: { key: "placasAcrilicoNatal", activeKey: "activePlacaAcrilicoNatal", label: "Placa acrilico Natal (M)", perPage: 24, natalFormat: "natal-acrylic natal-acrylic-plate", natalSheetsClass: "natal-acrylic-sheets", create: () => ({ brand: "semmarca", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     placaAcrilicoNatal64x39: { key: "placasAcrilicoNatal64x39", activeKey: "activePlacaAcrilicoNatal64x39", label: "Placa de Acrílico Natal (G)", perPage: 12, natalFormat: "natal-acrylic natal-acrylic-64x39", natalSheetsClass: "natal-acrylic-64x39-sheets", create: () => ({ brand: "semmarca", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     reguaPrecosNatal: { key: "reguasPrecosNatal", activeKey: "activeReguaPrecosNatal", label: "Régua de Preços Natal", perPage: 27, natalFormat: "natal-acrylic natal-ruler", natalSheetsClass: "natal-ruler-sheets", create: () => ({ brand: "semmarca", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
+    summerWood: {key:"summerWoodLabels",activeKey:"activeSummerWood",label:"Expositor Madeira — Verão 48×68 mm",perPage:12,natalFormat:"summer-wood",natalSheetsClass:"summer-sheets",create:()=>({brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"Descrição do produto",dePrice:"",porPrice:"24,99",cada:false,qty:1})},
     avonA6: { key: "avonA6Labels", activeKey: "activeAvonA6", label: "A6 Natal", perPage: 4, natalFormat: "avon-a6", natalSheetsClass: "avon-a6-sheets", create: () => ({ brand: "avon", name: "", desc: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     madeiraJoaoMaria: { key: "madeiraJoaoMariaLabels", activeKey: "activeMadeiraJoaoMaria", label: "PREÇARIO MADEIRA NATAL", perPage: 9, create: () => ({ brand: "joaoemaria", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     pcr: { key: "pcrs", activeKey: "activePcr", label: "Expositor Madeira", perPage: 9, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00" }) },
@@ -3968,6 +4082,7 @@ class Component extends DCLogic {
       natalMadeiraLabels: [55, 3.2, 800], natalPrecarioLabels: [48, 3.2, 800],
       placasAcrilicoNatal: [48, 5.3, 900, 10], placasAcrilicoNatal64x39: [64, 5.3, 900, 13], reguasPrecosNatal: [55, 5.3, 900, 9], madeiraJoaoMariaLabels: [55, 6.4, 900, 12],
       avonA6Labels: [105, 7.05, 900, 24],
+      summerWoodLabels: [48, 6.6, 800, 16],
       pcrs: [48, 5.3, 700], prs: [65, 3.3, 800], mks: [64, 3.25, 800], mks2: [55, 3.25, 800], mks3: [55, 3.25, 800],
       placas: [50, 3.56, 700], aniversarioA6s: [105, 7.4, 700], blackFridayA6s: [105, 6.67, 700], aniversarioA5s: [148, 6.67, 700],
     };
@@ -4590,7 +4705,8 @@ ${this.variant.printStyleTag}</head>
     const isReguaPrecosNatal = model === "reguaPrecosNatal";
     const modelMeta = this.getModelMeta(model);
     const isAvonA6 = model === "avonA6";
-    const isNatalHorizontal = Boolean(modelMeta.natalFormat) && !isAvonA6;
+    const isSummerWood = model === "summerWood";
+    const isNatalHorizontal = Boolean(modelMeta.natalFormat) && !isAvonA6 && !isSummerWood;
     const isMadeiraJoaoMaria = model === "madeiraJoaoMaria";
     const pcrs = this.state.pcrs.map((g, i) => this.buildItem("pcrs", g, i));
 
@@ -4620,6 +4736,12 @@ ${this.variant.printStyleTag}</head>
         natalPriceSize: Math.min(isReguaPrecosNatal ? 10.8 : 13.8, 65 / priceWidth) + "cqw",
       };
     }) : [];
+    const summerWoodLabels = isSummerWood ? this.state.summerWoodLabels.map((g,i)=>({
+      ...this.buildItem("summerWoodLabels",g,i),
+      brandText:String(g.brandText||""),
+      setBrandText:e=>this.updateItem("summerWoodLabels",i,{brandText:e.target.value}),
+      setDesc:e=>this.updateItem("summerWoodLabels",i,{desc:e.target.value}),
+    })) : [];
     const avonA6Labels = isAvonA6 ? this.state.avonA6Labels.map((g, i) => {
       const brand = this.placaBrands.find(option => option.key === g.brand)?.key || "semmarca";
       const item = this.buildItem("avonA6Labels", { ...g, brand }, i);
@@ -4819,7 +4941,7 @@ ${this.variant.printStyleTag}</head>
 
     const expand = items => items.flatMap(item => Array(this.clampQty(item.qty)).fill(item));
     const renderedLists = {
-      natalMadeiraLabels, natalPrecarioLabels, madeiraJoaoMariaLabels, avonA6Labels,
+      natalMadeiraLabels, natalPrecarioLabels, madeiraJoaoMariaLabels, avonA6Labels, summerWoodLabels,
       placas, pcrs, prs, mks, mks2, mks3, pss, pss6, blitzs, blitzA6s, blackFridayLabels, aniversarioA6s, aniversarioA5s, blackFridayA6s: aniversarioA5s, vendedorCards,
     };
     const blitzGrid = expand(blitzs);
@@ -4842,7 +4964,7 @@ ${this.variant.printStyleTag}</head>
     for (let i = 0; i < vendedorasGrid.length; i += 9) vendedorasPages.push({ n: vendedorasPages.length + 1, items: vendedorasGrid.slice(i, i + 9) });
     const isNatalMadeira = model === "natalMadeira";
     const natalLegacyLayout = isNatalMadeira || model === "natalPrecario";
-    const isNatal = isNatalHorizontal || isMadeiraJoaoMaria || isAvonA6 || natalLegacyLayout;
+    const isNatal = isNatalHorizontal || isMadeiraJoaoMaria || isAvonA6 || isSummerWood || natalLegacyLayout;
     const activeList = isNatalHorizontal ? natalHorizontalLabels : renderedLists[modelMeta.key];
     const activeGrid = expand(activeList);
     const activeCount = activeGrid.length;
@@ -4902,11 +5024,14 @@ ${this.variant.printStyleTag}</head>
       isNatal,
       isPlacaAcrilicoNatal,
       isNatalHorizontal,
+      isSummerWood, isNotSummerWood:!isSummerWood, showSeparateName:isNatalHorizontal||isSummerWood, hasSeparateDescription:isAvonA6||isSummerWood,
       isMadeiraJoaoMaria,
       natalLegacyLayout,
-      natalShowDescription: !isNatalHorizontal,
+      natalShowDescription: !isNatalHorizontal && !isSummerWood,
       isAvonA6,
       natalNameLabel: isMadeiraJoaoMaria || isAvonA6 ? "Nome do produto" : "Descrição do produto",
+      tabSummerWoodOn:isSummerWood?"1":"0",
+      tabSummerWoodPressed:isSummerWood?"true":"false",
       tabAvonA6On: isAvonA6 ? "1" : "0",
       tabAvonA6Pressed: isAvonA6 ? "true" : "false",
       natalBrandOptions: isMadeiraJoaoMaria ? this.madeiraBrandOptions : this.placaBrands,
@@ -5000,6 +5125,7 @@ ${this.variant.printStyleTag}</head>
       pickBlitz: () => this.selectModel("blitz"),
       pickBlitzA6: () => this.selectModel("blitzA6"),
       pickBlackFriday: () => this.selectModel("blackfriday"),
+      pickSummerWood:()=>this.selectModel("summerWood"),
       pickVendedoras: () => this.selectModel("vendedoras"),
       pickPrec: () => this.selectModel("prec"),
       pickPlaca: () => this.selectModel("placa"),

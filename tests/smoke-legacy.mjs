@@ -311,7 +311,7 @@ component.state = { ...component.state, pss6: [...component.state.pss6] };
 component.componentDidUpdate(null, previousDataState);
 assert.equal(storageWrites, 1, "Mudanças de dados devem ser persistidas");
 
-assert.equal((html.match(/type="number" min="1" max="999"/g) || []).length, 15);
+assert.equal((html.match(/type="number" min="1" max="999"/g) || []).length, 16, "Painel de verão reutiliza o seletor de cópias do editor padrão");
 assert.match(html, /Cartões vendedoras/);
 assert.doesNotMatch(html, /class="model-n">#(?:14|15|16)<\/span>/);
 assert.match(html, /Preçario Black Friday/);

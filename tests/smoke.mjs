@@ -31,13 +31,21 @@ const summerEditor = readFileSync(new URL("verao-expositor-madeira.html", root),
 const summerExample = readFileSync(new URL("referencias/verao-expositor-preenchido.html", root), "utf8");
 assert.ok(bootstrap.includes("Expositor Madeira — Verão 48×68 mm"), "Modelo de verão na galeria");
 assert.ok(bootstrap.includes("'Expositor Madeira — Verão 48×68 mm':'new'"), "Modelo na categoria Novos Modelos");
-assert.ok(bootstrap.includes("./verao-expositor-madeira.html"), "Editor próprio acessível");
-for (const field of ['id="marca"', 'id="nome"', 'id="descricao"', 'id="preco"', 'id="quantidade"']) {
-  assert.ok(summerEditor.includes(field), `Campo do verão ausente: ${field}`);
+assert.ok(!bootstrap.includes("src:'./verao-expositor-madeira.html'"), "Não pode abrir o editor independente");
+const shared = readFileSync(new URL("legacy.html", root), "utf8");
+for (const token of [
+  'summerWoodLabels', 'pickSummerWood', 'isSummerWood', 'setBrandText',
+  'setDesc', 'summer-print', 'dd-summer-isolated-print', 'hasSeparateDescription',
+  'showSeparateName', 'Expositor Madeira — Verão 48×68 mm',
+  'class="card-box"', 'class="name-format-toolbar"',
+  'class="summer-price"', 'class="summer-product"'
+]) {
+  assert.ok(shared.includes(token), `Integração do painel padrão ausente: ${token}`);
 }
-assert.ok(summerEditor.includes("grid-template-columns:repeat(4,48mm)"), "A4 com quatro colunas");
-assert.ok(summerEditor.includes("grid-template-rows:repeat(3,88mm)"), "Altura total da etiqueta incluindo aba");
-assert.ok(summerEditor.includes("window.print()"), "Impressão disponível");
+assert.ok(shared.includes("grid-template-columns:repeat(4,48mm)"), "A4 com quatro colunas");
+assert.ok(shared.includes("grid-template-rows:repeat(3,88mm)"), "Altura total com aba");
+assert.ok(shared.includes('sheets: ".summer-sheets"'), "Impressão usa fluxo compartilhado");
+assert.ok(shared.includes("pickSummerWood:()=>this.selectModel"), "Catálogo abre o editor compartilhado");
 assert.ok(summerArt.includes('width="48mm" height="88mm"'), "Dimensões 48 x (68 + 20) mm");
 assert.ok(summerArt.includes("M0 780H480"), "Dobra a 10 mm na aba");
 assert.ok(summerArt.includes("data:image/webp;base64,"), "O fundo deve preservar a arte original embutida");
