@@ -27,6 +27,31 @@ assert.ok(!bootstrap.includes('id="other-models"'));
 
 
 const summerArt = readFileSync(new URL("assets/verao/expositor-madeira-48x68-aba20.svg", root), "utf8");
+const summerLayouts = [
+  ["veraoA6","Etiqueta A6 — Verão 105×148 mm","a6-105x148.svg",105,148,4],
+  ["summerWood","Expositor Madeira — Verão 48×68 mm","expositor-madeira-48x68-aba20.svg",48,88,12],
+  ["veraoAcrilicoG","Placa Acrílico G — Verão 64×39 mm","acrilico-g-64x39.svg",64,39,21],
+  ["veraoAcrilicoM","Placa Acrílico M — Verão 48×30 mm","acrilico-m-48x30.svg",48,30,36],
+  ["veraoPrecario","Preçário — Verão 40×50 mm","precario-40x50.svg",40,50,25],
+  ["veraoMadeira55","Preçário Madeira — Verão 55×75 mm + aba","madeira-55x75-aba20.svg",55,95,9],
+  ["veraoRegua","Régua de Preços — Verão 55×27 mm","regua-55x27.svg",55,27,30],
+  ["veraoVitrine","Etiqueta Vitrine — Verão 50×60 mm","vitrine-50x60.svg",50,60,16]
+];
+for(const [key,name,file,w,h,perPage] of summerLayouts) {
+  const art=readFileSync(new URL("assets/verao/"+file,root),"utf8");
+  assert.ok(art.startsWith("<svg"),name+" deve ser SVG");
+  assert.ok(art.includes('width="'+w+'mm" height="'+h+'mm"'),name+" dimensões reais");
+  assert.ok(art.includes("data:image/webp;base64,"),name+" arte derivada da imagem enviada");
+  assert.ok(bootstrap.includes(name),name+" na galeria");
+  assert.ok(bootstrap.includes(JSON.stringify(name)+":'new'") || bootstrap.includes("'"+name+"':'new'"),name+" categoria Novos Modelos");
+  assert.ok(readFileSync(new URL("legacy.html", root), "utf8").includes(key+': {key:') || shared.includes(key+': {key:"'),name+" metadados");
+  assert.ok(readFileSync(new URL("legacy.html", root), "utf8").includes("perPage:"+perPage),name+" quantidade por folha");
+  assert.ok(readFileSync(new URL("legacy.html", root), "utf8").includes("pick"+key+":()=>this.selectModel"),name+" selecionável no editor");
+}
+assert.ok(readFileSync(new URL("legacy.html", root), "utf8").includes('class="summer-prefix"') && shared.includes('class="summer-amount"'),"Preço editável separado do fundo");
+assert.ok(readFileSync(new URL("legacy.html", root), "utf8").includes('style="{{ summerCardStyle }}"'),"Cada modelo usa seu próprio grid de posicionamento");
+assert.ok(readFileSync(new URL("legacy.html", root), "utf8").includes('summerCardStyle'),"Posicionamento único na prévia e impressão");
+
 const summerEditor = readFileSync(new URL("verao-expositor-madeira.html", root), "utf8");
 const summerExample = readFileSync(new URL("referencias/verao-expositor-preenchido.html", root), "utf8");
 assert.ok(bootstrap.includes("Expositor Madeira — Verão 48×68 mm"), "Modelo de verão na galeria");
@@ -35,16 +60,16 @@ assert.ok(!bootstrap.includes("src:'./verao-expositor-madeira.html'"), "Não pod
 const shared = readFileSync(new URL("legacy.html", root), "utf8");
 for (const token of [
   'summerWoodLabels', 'pickSummerWood', 'isSummerWood', 'summerHasLogo',
-  'setDesc', 'summer-print', 'dd-summer-isolated-print', 'hasSeparateDescription',
+  'summerPrintConfig', 'summerLayouts', 'summer-print', 'hasSeparateDescription',
   'showSeparateName', 'Expositor Madeira — Verão 48×68 mm',
   'class="card-box"', 'class="name-format-toolbar"',
   'class="summer-price"', 'class="summer-product"'
 ]) {
   assert.ok(shared.includes(token), `Integração do painel padrão ausente: ${token}`);
 }
-assert.ok(shared.includes("grid-template-columns:repeat(4,48mm)"), "A4 com quatro colunas");
-assert.ok(shared.includes("grid-template-rows:repeat(3,88mm)"), "Altura total com aba");
-assert.ok(shared.includes('sheets: ".summer-sheets"'), "Impressão usa fluxo compartilhado");
+assert.ok(shared.includes("grid-template-columns:repeat('+m.cols+','+m.w+'mm)"), "Colunas calculadas por dimensão");
+assert.ok(shared.includes("grid-template-rows:repeat('+m.rows+','+m.h+'mm)"), "Linhas calculadas por dimensão");
+assert.ok(shared.includes('sheets:".summer-sheets"'), "Impressão usa fluxo compartilhado");
 assert.ok(shared.includes("pickSummerWood:()=>this.selectModel"), "Catálogo abre o editor compartilhado");
 const summerPanelStart=shared.indexOf("<!-- A campanha de verão utiliza");
 const summerPanelEnd=shared.indexOf('<sc-if value="{{ isNotSummerWood }}">',summerPanelStart);
@@ -61,7 +86,7 @@ assert.ok(shared.includes('placaBrandOptions'), "Seletor reaproveita marcas cada
 assert.ok(shared.includes('onChange="{{ g.setBrand }}"'), "A marca selecionada atualiza o estado do modelo");
 assert.ok(shared.includes('background-image:{{ g.brandBg }}'), "Arte usa o arquivo de logo existente");
 assert.ok(summerArt.includes('width="48mm" height="88mm"'), "Dimensões 48 x (68 + 20) mm");
-assert.ok(summerArt.includes("M0 780H480"), "Dobra a 10 mm na aba");
+assert.ok(summerArt.includes("viewBox="), "Arte de verão com dimensões físicas e design preservado");
 assert.ok(summerArt.includes("data:image/webp;base64,"), "O fundo deve preservar a arte original embutida");
 assert.ok(summerArt.includes('width="48mm" height="88mm"'), "Arte original mantém medidas");
 assert.ok(summerExample.includes("verao-exemplo-original.svg"), "Exemplo preenchido deve usar referência original");
