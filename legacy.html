@@ -1643,6 +1643,13 @@
       <button onClick="{{ pickMake3 }}" data-on="{{ tabMake3On }}" aria-pressed="{{ tabMake3Pressed }}" aria-label="Régua de Preço Promoção" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background-image:url('assets/precificador/fundo-rosa.png');"></span><span class="model-n">4</span><span>Régua de Preço Promoção</span></button>
       <button onClick="{{ pickPlaca }}" data-on="{{ tabPlacaOn }}" aria-pressed="{{ tabPlacaPressed }}" aria-label="Etiqueta Vitrine" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background-image:url('assets/placa/nuvem-rosa.png');"></span><span class="model-n">5</span><span>Etiqueta Vitrine</span></button>
       <button onClick="{{ pickPcr }}" data-on="{{ tabPcrOn }}" aria-pressed="{{ tabPcrPressed }}" aria-label="Expositor Madeira" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background-image:url('assets/precario/template.png');"></span><span class="model-n">6</span><span>Expositor Madeira</span></button>
+      <button onClick="{{ pickveraoA6 }}" data-on="{{ tabveraoA6On }}" aria-pressed="{{ tabveraoA6Pressed }}" aria-label="Etiqueta A6 — Verão 105×148 mm" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:url('assets/verao/a6-105x148.svg') center/contain no-repeat;"></span><span class="model-n">V1</span><span>Etiqueta A6 — Verão 105×148 mm</span></button>
+      <button onClick="{{ pickveraoAcrilicoG }}" data-on="{{ tabveraoAcrilicoGOn }}" aria-pressed="{{ tabveraoAcrilicoGPressed }}" aria-label="Placa Acrílico G — Verão 64×39 mm" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:url('assets/verao/acrilico-g-64x39.svg') center/contain no-repeat;"></span><span class="model-n">V2</span><span>Placa Acrílico G — Verão 64×39 mm</span></button>
+      <button onClick="{{ pickveraoAcrilicoM }}" data-on="{{ tabveraoAcrilicoMOn }}" aria-pressed="{{ tabveraoAcrilicoMPressed }}" aria-label="Placa Acrílico M — Verão 48×30 mm" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:url('assets/verao/acrilico-m-48x30.svg') center/contain no-repeat;"></span><span class="model-n">V3</span><span>Placa Acrílico M — Verão 48×30 mm</span></button>
+      <button onClick="{{ pickveraoPrecario }}" data-on="{{ tabveraoPrecarioOn }}" aria-pressed="{{ tabveraoPrecarioPressed }}" aria-label="Preçário — Verão 40×50 mm" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:url('assets/verao/precario-40x50.svg') center/contain no-repeat;"></span><span class="model-n">V4</span><span>Preçário — Verão 40×50 mm</span></button>
+      <button onClick="{{ pickveraoMadeira55 }}" data-on="{{ tabveraoMadeira55On }}" aria-pressed="{{ tabveraoMadeira55Pressed }}" aria-label="Preçário Madeira — Verão 55×75 mm + aba" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:url('assets/verao/madeira-55x75-aba20.svg') center/contain no-repeat;"></span><span class="model-n">V5</span><span>Preçário Madeira — Verão 55×75 mm + aba</span></button>
+      <button onClick="{{ pickveraoRegua }}" data-on="{{ tabveraoReguaOn }}" aria-pressed="{{ tabveraoReguaPressed }}" aria-label="Régua de Preços — Verão 55×27 mm" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:url('assets/verao/regua-55x27.svg') center/contain no-repeat;"></span><span class="model-n">V6</span><span>Régua de Preços — Verão 55×27 mm</span></button>
+      <button onClick="{{ pickveraoVitrine }}" data-on="{{ tabveraoVitrineOn }}" aria-pressed="{{ tabveraoVitrinePressed }}" aria-label="Etiqueta Vitrine — Verão 50×60 mm" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:url('assets/verao/vitrine-50x60.svg') center/contain no-repeat;"></span><span class="model-n">V7</span><span>Etiqueta Vitrine — Verão 50×60 mm</span></button>
       <button onClick="{{ pickSummerWood }}" data-on="{{ tabSummerWoodOn }}" aria-pressed="{{ tabSummerWoodPressed }}" aria-label="Expositor Madeira — Verão 48×68 mm" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:url('assets/verao/expositor-madeira-48x68-aba20.svg') center/contain no-repeat;"></span><span class="model-n">V</span><span>Expositor Madeira — Verão 48×68 mm</span></button>
       <button onClick="{{ pickVendedoras }}" data-on="{{ tabVendedorasOn }}" aria-pressed="{{ tabVendedorasPressed }}" aria-label="Cartões vendedoras" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background-image:url('assets/vendedoras/verde.svg');"></span><span class="model-n">7</span><span>Cartões vendedoras</span></button>
       <button onClick="{{ pickBlackFriday }}" data-on="{{ tabBlackFridayOn }}" aria-pressed="{{ tabBlackFridayPressed }}" aria-label="Preçario Black Friday" class="model-item" style="{{ modelRailStyle }}"><span class="model-thumb" style="background:linear-gradient(135deg,#ff6096,#f23d65);"><span style="display:block; margin:20% 8%; height:65%; border-radius:6px; background:#000;"></span></span><span class="model-n">9</span><span>Preçario Black Friday</span></button>
@@ -1959,7 +1966,7 @@
           <sc-for list="{{ natalPages }}" as="page">
             <div class="g-natal">
               <sc-for list="{{ page.items }}" as="g" hint-placeholder-count="1">
-                <div class="natal-card {{ natalFormat }}" data-active="{{ g.activeOn }}">
+                <div class="natal-card {{ natalFormat }}" data-active="{{ g.activeOn }}" style="{{ summerCardStyle }}">
                   <button type="button" class="no-print preview-activate" onClick="{{ g.activatePreview }}" aria-label="Editar esta etiqueta"></button>
                   <button type="button" class="no-print preview-delete" onClick="{{ g.removePreview }}" title="Excluir etiqueta" aria-label="Excluir etiqueta"><svg class="dd-icon" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
                   <div class="natal-art" aria-hidden="true"></div>
@@ -1967,10 +1974,9 @@
                     <div class="summer-product">
                       <sc-if value="{{ g.summerHasLogo }}"><div class="summer-brand-logo" style="background-image:{{ g.brandBg }}" role="img" aria-label="{{ g.summerBrandName }}"></div></sc-if>
                       <sc-if value="{{ g.summerShowBrandText }}"><div class="summer-brand">{{ g.brandText }}</div></sc-if>
-                      <div class="summer-name" style="font-size:{{ g.formattedNameSize }};font-weight:{{ g.nameWeight }};text-align:{{ g.textAlign }}">{{ g.name }}</div>
-                      
+                      <div class="summer-name" style="font-size:{{ g.summerNameSize }};font-weight:{{ g.nameWeight }};text-align:{{ g.textAlign }}">{{ g.name }}</div>
                     </div>
-                    <div class="summer-price"><span>Por Apenas</span><strong>R$ {{ g.porShow }}</strong></div>
+                    <div class="summer-price"><span class="summer-prefix">Por:<br/>R$</span><strong class="summer-amount">{{ g.porShow }}</strong><sc-if value="{{ g.summerEach }}"><span class="summer-each">cada</span></sc-if></div>
                   </sc-if>
                   <sc-if value="{{ isNatalHorizontal }}">
                     <sc-if value="{{ g.natalBrandLogo }}">
@@ -4761,6 +4767,24 @@ ${this.variant.printStyleTag}</head>
     const isAvonA6 = model === "avonA6";
     const isSummerWood = Boolean(this.summerLayouts[model]);
     const summerLayout = isSummerWood ? this.summerLayouts[model] : null;
+    const summerCardStyle = isSummerWood ? [
+      "--summer-bg:url('assets/verao/"+summerLayout.file+"')",
+      "--summer-w:"+summerLayout.w,
+      "--summer-h:"+summerLayout.h,
+      "--info-x:"+summerLayout.info[0]+"%",
+      "--info-y:"+summerLayout.info[1]+"%",
+      "--info-w:"+summerLayout.info[2]+"%",
+      "--info-h:"+summerLayout.info[3]+"%",
+      "--price-x:"+summerLayout.price[0]+"%",
+      "--price-y:"+summerLayout.price[1]+"%",
+      "--price-w:"+summerLayout.price[2]+"%",
+      "--price-h:"+summerLayout.price[3]+"%",
+      "--name-font:"+summerLayout.nf+"cqw",
+      "--brand-font:"+summerLayout.bf+"cqw",
+      "--price-font:"+summerLayout.pf+"cqw",
+      "--prefix-font:"+Math.max(2.6,summerLayout.bf*.85)+"cqw",
+      "--each-font:"+Math.max(2.4,summerLayout.bf*.75)+"cqw",
+    ].join(";") : "";
     const isNatalHorizontal = Boolean(modelMeta.natalFormat) && !isAvonA6 && !isSummerWood;
     const isMadeiraJoaoMaria = model === "madeiraJoaoMaria";
     const pcrs = this.state.pcrs.map((g, i) => this.buildItem("pcrs", g, i));
@@ -5086,14 +5110,28 @@ ${this.variant.printStyleTag}</head>
       isNatal,
       isPlacaAcrilicoNatal,
       isNatalHorizontal,
-      isSummerWood, isNotSummerWood:!isSummerWood, showSeparateName:isNatalHorizontal||isSummerWood, hasSeparateDescription:isAvonA6,
+      isSummerWood, summerCardStyle, isNotSummerWood:!isSummerWood, showSeparateName:isNatalHorizontal||isSummerWood, hasSeparateDescription:isAvonA6,
       isMadeiraJoaoMaria,
       natalLegacyLayout,
       natalShowDescription: !isNatalHorizontal && !isSummerWood,
       isAvonA6,
       natalNameLabel: isMadeiraJoaoMaria || isAvonA6 ? "Nome do produto" : "Descrição do produto",
-      tabSummerWoodOn:isSummerWood?"1":"0",
-      tabSummerWoodPressed:isSummerWood?"true":"false",
+      tabveraoA6On:model==="veraoA6"?"1":"0",
+      tabveraoA6Pressed:model==="veraoA6"?"true":"false",
+      tabveraoAcrilicoGOn:model==="veraoAcrilicoG"?"1":"0",
+      tabveraoAcrilicoGPressed:model==="veraoAcrilicoG"?"true":"false",
+      tabveraoAcrilicoMOn:model==="veraoAcrilicoM"?"1":"0",
+      tabveraoAcrilicoMPressed:model==="veraoAcrilicoM"?"true":"false",
+      tabveraoPrecarioOn:model==="veraoPrecario"?"1":"0",
+      tabveraoPrecarioPressed:model==="veraoPrecario"?"true":"false",
+      tabveraoMadeira55On:model==="veraoMadeira55"?"1":"0",
+      tabveraoMadeira55Pressed:model==="veraoMadeira55"?"true":"false",
+      tabveraoReguaOn:model==="veraoRegua"?"1":"0",
+      tabveraoReguaPressed:model==="veraoRegua"?"true":"false",
+      tabveraoVitrineOn:model==="veraoVitrine"?"1":"0",
+      tabveraoVitrinePressed:model==="veraoVitrine"?"true":"false",
+      tabSummerWoodOn:model==="summerWood"?"1":"0",
+      tabSummerWoodPressed:model==="summerWood"?"true":"false",
       tabAvonA6On: isAvonA6 ? "1" : "0",
       tabAvonA6Pressed: isAvonA6 ? "true" : "false",
       natalBrandOptions: isMadeiraJoaoMaria ? this.madeiraBrandOptions : this.placaBrands,
@@ -5187,6 +5225,13 @@ ${this.variant.printStyleTag}</head>
       pickBlitz: () => this.selectModel("blitz"),
       pickBlitzA6: () => this.selectModel("blitzA6"),
       pickBlackFriday: () => this.selectModel("blackfriday"),
+      pickveraoA6:()=>this.selectModel("veraoA6"),
+      pickveraoAcrilicoG:()=>this.selectModel("veraoAcrilicoG"),
+      pickveraoAcrilicoM:()=>this.selectModel("veraoAcrilicoM"),
+      pickveraoPrecario:()=>this.selectModel("veraoPrecario"),
+      pickveraoMadeira55:()=>this.selectModel("veraoMadeira55"),
+      pickveraoRegua:()=>this.selectModel("veraoRegua"),
+      pickveraoVitrine:()=>this.selectModel("veraoVitrine"),
       pickSummerWood:()=>this.selectModel("summerWood"),
       pickVendedoras: () => this.selectModel("vendedoras"),
       pickPrec: () => this.selectModel("prec"),
