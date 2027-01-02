@@ -54,6 +54,7 @@ try {
       });
       const near=(value,target,tolerance=3)=>Math.abs(value-target)<tolerance;
       assert.equal(geo.expectedW,sample.w,"Largura do modelo incorreta");
+      assert.ok(near(geo.parent.w,sample.w*96/25.4,3),"Prévia em 100% não respeita os milímetros do modelo: "+JSON.stringify(geo.parent));
       assert.equal(geo.expectedH,sample.h,"Altura do modelo incorreta");
       assert.ok(near(geo.parent.w/geo.parent.h,sample.w/sample.h,.035),"Proporção visual incorreta");
       assert.ok(geo.background.includes("assets/verao/"),"Imagem de fundo do modelo ausente");
