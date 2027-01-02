@@ -459,8 +459,15 @@
     .summer-campaign .summer-price {position:absolute;left:var(--price-x);top:var(--price-y);width:var(--price-w);height:var(--price-h);color:#111;overflow:hidden;}
     /* O fundo original de madeira 55 mm contém um preço impresso incorretamente;
        a área interna branca o oculta e deixa o preço editável visível. */
-    .summer-campaign.veraoMadeira55 .summer-price {background:transparent;}
-    .summer-campaign.veraoMadeira55 .summer-price::before {content:"";position:absolute;left:0;right:0;top:0;height:31%;background:#fff;pointer-events:none;}
+    /* Reconstrói a moldura do preço da madeira 55mm: a arte anterior contém
+       caracteres e uma aba branca indevidos, que não devem sair na impressão. */
+    .summer-campaign.veraoMadeira55 .natal-art::after {
+      content:"";position:absolute;left:20%;top:57%;width:60%;height:10%;
+      background:linear-gradient(to bottom,#ff7d05 0%,#ff7d05 72%,#05afb3 100%);
+    }
+    .summer-campaign.veraoMadeira55 .summer-price {
+      background:#fff;border:.7cqw solid #ea6815;border-radius:12%;box-sizing:border-box;
+    }
     /* A arte da vitrine contém AVON fixo: apenas a área interna editável recebe
        fundo branco, impedindo duplicação quando a marca selecionada mudar. */
     .summer-campaign.veraoVitrine .summer-product {background:transparent;z-index:2;top:10%;height:42%;}
@@ -3757,7 +3764,7 @@ class Component extends DCLogic {
     veraoAcrilicoG: {list:"veraoAcrilicoGLabels",label:"Placa Acrílico G — Verão 64×39 mm",file:"acrilico-g-64x39.svg",w:64,h:39,cols:3,rows:7,gapX:3,gapY:2,info:[3.5,5,52,68],price:[60,6,35,68],nf:4.5,bf:2.9,pf:9},
     veraoAcrilicoM: {list:"veraoAcrilicoMLabels",label:"Placa Acrílico M — Verão 48×30 mm",file:"acrilico-m-48x30.svg",w:48,h:30,cols:4,rows:9,gapX:3,gapY:2,info:[5,5,50,68],price:[64,6,31,67],nf:4.5,bf:2.3,pf:8},
     veraoPrecario: {list:"veraoPrecarioLabels",label:"Preçário — Verão 40×50 mm",file:"precario-40x50.svg",w:40,h:50,cols:5,rows:5,gapX:1,gapY:5,info:[12,26,76,26],price:[17,55,67,31],nf:6,bf:3,pf:11},
-    veraoMadeira55: {list:"veraoMadeira55Labels",label:"Preçário Madeira — Verão 55×75 mm + aba",file:"madeira-55x75-aba20.svg",w:55,h:95,cols:3,rows:3,gapX:5,gapY:2,info:[10,16,80,28],price:[21,44,58,18],nf:7.2,bf:3,pf:12},
+    veraoMadeira55: {list:"veraoMadeira55Labels",label:"Preçário Madeira — Verão 55×75 mm + aba",file:"madeira-55x75-aba20.svg",w:55,h:95,cols:3,rows:3,gapX:5,gapY:2,info:[10,16,80,28],price:[18,44,64,20],nf:7.2,bf:3,pf:12},
     veraoRegua: {list:"veraoReguaLabels",label:"Régua de Preços — Verão 55×27 mm",file:"regua-55x27.svg",w:55,h:27,cols:3,rows:10,gapX:6,gapY:2,info:[3,5,52,69],price:[62,5,35,69],nf:4.4,bf:2.8,pf:9},
     veraoVitrine: {list:"veraoVitrineLabels",label:"Etiqueta Vitrine — Verão 50×60 mm",file:"vitrine-50x60.svg",w:50,h:60,cols:4,rows:4,gapX:1,gapY:8,info:[11,19,78,35],price:[18,60,63,27],nf:6,bf:3.1,pf:12},
   };
