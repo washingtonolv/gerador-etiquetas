@@ -445,18 +445,18 @@
       .black-friday-page .g-black-friday { width:297mm !important; height:210mm !important; grid-template-columns:repeat(5, 40mm) !important; grid-template-rows:repeat(3, 50mm) !important; column-gap:2mm !important; row-gap:2mm !important; align-content:center !important; justify-content:center !important; }
       .black-friday-page .black-friday-label { box-sizing:border-box !important; width:40mm !important; min-width:40mm !important; max-width:40mm !important; height:50mm !important; min-height:50mm !important; max-height:50mm !important; aspect-ratio:auto !important; background-image:var(--black-friday-bg) !important; }
     }
-    /* VERÃO — arte original; usa a edição compartilhada de modelos sazonais. */
-    .summer-sheets .g-natal {display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,215px));gap:16px;justify-content:center;}
-    .natal-card.summer-wood {position:relative;width:100%;max-width:215px;aspect-ratio:48/88;container-type:inline-size;overflow:hidden;}
-    .summer-wood .natal-art {background:url('assets/verao/expositor-madeira-48x68-aba20.svg') center/100% 100% no-repeat!important;}
-    .summer-wood .summer-product {position:absolute;top:16.5%;left:12%;right:12%;height:22%;display:flex;flex-direction:column;justify-content:center;gap:1cqw;overflow:hidden;color:#111;font-family:Arial,sans-serif;}
-    .summer-wood .summer-brand {font-size:5.8cqw;font-weight:800;line-height:1.08;overflow-wrap:anywhere;}
-    .summer-wood .summer-brand-logo {width:52%;height:9.5cqw;flex:none;background-position:left center;background-size:contain;background-repeat:no-repeat;}
-    .summer-wood .summer-name {font-size:6.6cqw;line-height:1.1;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
-    .summer-wood .summer-description {font-size:4.5cqw;line-height:1.16;font-weight:400;overflow-wrap:anywhere;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;}
-    .summer-wood .summer-price {position:absolute;top:46%;left:17%;right:17%;height:12%;display:flex;justify-content:space-between;gap:1cqw;align-items:center;color:#181818;}
-    .summer-wood .summer-price span {font-size:4cqw;white-space:nowrap;}
-    .summer-wood .summer-price strong {font-size:7.5cqw;letter-spacing:-.2cqw;color:#e86a14;white-space:nowrap;font-weight:900;}
+    /* Campanha de verão: arte fixa enviada pelo usuário, textos dentro de áreas brancas. */
+    .summer-sheets .g-natal {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),250px));gap:18px;justify-content:center;}
+    .natal-card.summer-campaign {position:relative;width:100%;max-width:250px;aspect-ratio:var(--summer-w)/var(--summer-h);container-type:inline-size;overflow:hidden;font-family:Arial,sans-serif;color:#111;}
+    .summer-campaign .natal-art {background-image:var(--summer-bg)!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;}
+    .summer-campaign .summer-product {position:absolute;left:var(--info-x);top:var(--info-y);width:var(--info-w);height:var(--info-h);display:flex;flex-direction:column;justify-content:center;gap:.6cqw;overflow:hidden;color:#111;}
+    .summer-campaign .summer-brand {font-size:var(--brand-font);font-weight:400;line-height:1.1;text-align:left;margin-left:1.5%;overflow-wrap:anywhere;}
+    .summer-campaign .summer-brand-logo {height:8.5cqw;width:55%;flex:none;background-position:left center;background-size:contain;background-repeat:no-repeat;}
+    .summer-campaign .summer-name {font-size:var(--name-font);line-height:1.08;max-width:100%;overflow-wrap:anywhere;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;}
+    .summer-campaign .summer-price {position:absolute;left:var(--price-x);top:var(--price-y);width:var(--price-w);height:var(--price-h);color:#111;overflow:hidden;}
+    .summer-campaign .summer-prefix {position:absolute;left:5%;top:5%;font-size:var(--prefix-font);line-height:.92;font-weight:700;text-align:left;}
+    .summer-campaign .summer-amount {position:absolute;left:52%;top:48%;transform:translate(-50%,-50%);font-size:var(--price-font);font-weight:900;letter-spacing:-.055em;line-height:1;white-space:nowrap;}
+    .summer-campaign .summer-each {position:absolute;right:6%;bottom:6%;font-size:var(--each-font);font-weight:700;line-height:1;}
     /* CARTÕES VENDEDORAS: nove cartões horizontais por folha A4 paisagem. */
     .vendedoras-sheets { width:100%; display:flex; flex-direction:column; align-items:center; gap:18px; }
     .vendedoras-sheet { width:min(100%, 980px) !important; max-width:980px !important; height:auto !important; padding:16px !important; }
@@ -3617,6 +3617,20 @@ class Component extends DCLogic {
     activeAvonA6: 0,
     activeSummerWood: 0,
     summerWoodLabels: [{brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:false,qty:1}],
+    activeVeraoA6: 0,
+    veraoA6Labels: [{brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:true,qty:1}],
+    activeVeraoAcrilicoG: 0,
+    veraoAcrilicoGLabels: [{brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:true,qty:1}],
+    activeVeraoAcrilicoM: 0,
+    veraoAcrilicoMLabels: [{brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:true,qty:1}],
+    activeVeraoPrecario: 0,
+    veraoPrecarioLabels: [{brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:true,qty:1}],
+    activeVeraoMadeira55: 0,
+    veraoMadeira55Labels: [{brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:true,qty:1}],
+    activeVeraoRegua: 0,
+    veraoReguaLabels: [{brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:true,qty:1}],
+    activeVeraoVitrine: 0,
+    veraoVitrineLabels: [{brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:true,qty:1}],
     natalMadeiraLabels: [{ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }],
     natalPrecarioLabels: [{ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00", cada: true, qty: 1 }],
     placasAcrilicoNatal: [{ brand: "semmarca", name: "Malbec\nDesodorante Colônia 100ml", dePrice: "99,99", porPrice: "99,99", cada: false, qty: 1 }],
@@ -3693,7 +3707,7 @@ class Component extends DCLogic {
     onboardingSeen: "dd-onboarding-seen",
   };
   persistedLists = [
-    "natalMadeiraLabels", "natalPrecarioLabels", "placasAcrilicoNatal", "placasAcrilicoNatal64x39", "reguasPrecosNatal", "madeiraJoaoMariaLabels", "avonA6Labels", "summerWoodLabels", "pcrs", "prs", "mks", "mks2", "mks3", "pss", "pss6",
+    "natalMadeiraLabels", "natalPrecarioLabels", "placasAcrilicoNatal", "placasAcrilicoNatal64x39", "reguasPrecosNatal", "madeiraJoaoMariaLabels", "avonA6Labels", "summerWoodLabels", "veraoA6Labels", "veraoAcrilicoGLabels", "veraoAcrilicoMLabels", "veraoPrecarioLabels", "veraoMadeira55Labels", "veraoReguaLabels", "veraoVitrineLabels", "pcrs", "prs", "mks", "mks2", "mks3", "pss", "pss6",
     "blitzs", "blackFridayLabels", "aniversarioA6s", "aniversarioA5s", "blackFridayA6s", "placas",
   ];
   blitzPptxPartCount = 21;
@@ -3717,21 +3731,43 @@ class Component extends DCLogic {
 
   // Modelos impressos em iframe isolado: seletor das folhas, seletor das artes de fundo,
   // classe do <body> e o CSS de página de cada um.
+  summerLayouts = {
+    veraoA6: {list:"veraoA6Labels",label:"Etiqueta A6 — Verão 105×148 mm",file:"a6-105x148.svg",w:105,h:148,cols:2,rows:2,gapX:0,gapY:0,info:[9,47.5,82,19],price:[29,70,42,16],nf:5.5,bf:2.8,pf:8.5},
+    summerWood: {list:"summerWoodLabels",label:"Expositor Madeira — Verão 48×68 mm",file:"expositor-madeira-48x68-aba20.svg",w:48,h:88,cols:4,rows:3,gapX:3,gapY:6,info:[11,17,78,21],price:[18,44,63,18],nf:6.5,bf:3.6,pf:12.5},
+    veraoAcrilicoG: {list:"veraoAcrilicoGLabels",label:"Placa Acrílico G — Verão 64×39 mm",file:"acrilico-g-64x39.svg",w:64,h:39,cols:3,rows:7,gapX:3,gapY:2,info:[3.5,5,52,68],price:[60,6,35,68],nf:4.5,bf:2.9,pf:9},
+    veraoAcrilicoM: {list:"veraoAcrilicoMLabels",label:"Placa Acrílico M — Verão 48×30 mm",file:"acrilico-m-48x30.svg",w:48,h:30,cols:4,rows:9,gapX:3,gapY:2,info:[4,4,62,68],price:[73,6,23,67],nf:5,bf:2.3,pf:5.6},
+    veraoPrecario: {list:"veraoPrecarioLabels",label:"Preçário — Verão 40×50 mm",file:"precario-40x50.svg",w:40,h:50,cols:5,rows:5,gapX:1,gapY:5,info:[12,26,76,26],price:[17,55,67,31],nf:5,bf:3,pf:11},
+    veraoMadeira55: {list:"veraoMadeira55Labels",label:"Preçário Madeira — Verão 55×75 mm + aba",file:"madeira-55x75-aba20.svg",w:55,h:95,cols:3,rows:3,gapX:5,gapY:2,info:[10,16,80,28],price:[20,54,60,16],nf:6,bf:3,pf:12},
+    veraoRegua: {list:"veraoReguaLabels",label:"Régua de Preços — Verão 55×27 mm",file:"regua-55x27.svg",w:55,h:27,cols:3,rows:10,gapX:6,gapY:2,info:[3,5,56,69],price:[67,5,31,69],nf:4.4,bf:2.8,pf:8},
+    veraoVitrine: {list:"veraoVitrineLabels",label:"Etiqueta Vitrine — Verão 50×60 mm",file:"vitrine-50x60.svg",w:50,h:60,cols:4,rows:4,gapX:1,gapY:8,info:[11,19,78,35],price:[18,60,63,27],nf:6,bf:3.1,pf:12},
+  };
+  summerPrintConfig(modelKey) {
+    const m=this.summerLayouts[modelKey];
+    const css='<style id="dd-summer-print-'+modelKey+'">@page{size:A4 portrait;margin:0}'+
+      'html,body{width:210mm!important;height:auto!important;margin:0!important;padding:0!important;background:#fff!important}'+
+      'body.summer-print .preview-wrap,body.summer-print .summer-sheets{display:block!important;width:210mm!important;margin:0!important;padding:0!important}'+
+      'body.summer-print .g-natal{display:grid!important;box-sizing:border-box!important;width:210mm!important;height:297mm!important;'+
+      'grid-template-columns:repeat('+m.cols+','+m.w+'mm)!important;grid-template-rows:repeat('+m.rows+','+m.h+'mm)!important;'+
+      'gap:'+m.gapY+'mm '+m.gapX+'mm!important;align-content:center!important;justify-content:center!important;margin:0!important;padding:0!important;'+
+      'break-after:page!important;page-break-after:always!important;overflow:hidden!important}'+
+      'body.summer-print .g-natal:last-child{break-after:auto!important;page-break-after:auto!important}'+
+      'body.summer-print .summer-campaign{box-sizing:border-box!important;width:'+m.w+'mm!important;min-width:'+m.w+'mm!important;max-width:'+m.w+'mm!important;'+
+      'height:'+m.h+'mm!important;min-height:'+m.h+'mm!important;max-height:'+m.h+'mm!important;aspect-ratio:auto!important;'+
+      'margin:0!important;padding:0!important;transform:none!important;outline:none!important;box-shadow:none!important;break-inside:avoid!important;'+
+      '-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}'+
+      '.no-print,button{display:none!important}</style>';
+    return {sheets:".summer-sheets",labels:".summer-campaign .natal-art, .summer-campaign .summer-brand-logo",bodyClass:"summer-print",css};
+  }
+
   isolatedPrintModels = {
-    summerWood: {
-      sheets: ".summer-sheets",
-      labels: ".summer-wood .natal-art",
-      bodyClass: "summer-print",
-      css: `<style id="dd-summer-isolated-print">
-        @page { size: A4 portrait; margin: 0; }
-        html,body { width:210mm!important;margin:0!important;padding:0!important;background:#fff!important; }
-        body.summer-print .preview-wrap, body.summer-print .summer-sheets { display:block!important;width:210mm!important;margin:0!important;padding:0!important; }
-        body.summer-print .g-natal { display:grid!important;box-sizing:border-box!important;width:210mm!important;height:296mm!important;grid-template-columns:repeat(4,48mm)!important;grid-template-rows:repeat(3,88mm)!important;gap:5mm 3mm!important;align-content:center!important;justify-content:center!important;margin:0!important;padding:0!important;break-after:page!important;page-break-after:always!important;overflow:hidden!important; }
-        body.summer-print .g-natal:last-child { break-after:auto!important;page-break-after:auto!important; }
-        body.summer-print .summer-wood { box-sizing:border-box!important;width:48mm!important;max-width:none!important;min-width:48mm!important;height:88mm!important;min-height:88mm!important;max-height:88mm!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;break-inside:avoid!important;page-break-inside:avoid!important;outline:none!important;box-shadow:none!important;transform:none!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important; }
-        .no-print,button { display:none!important; }
-      </style>`,
-    },
+    veraoA6: this.summerPrintConfig("veraoA6"),
+    summerWood: this.summerPrintConfig("summerWood"),
+    veraoAcrilicoG: this.summerPrintConfig("veraoAcrilicoG"),
+    veraoAcrilicoM: this.summerPrintConfig("veraoAcrilicoM"),
+    veraoPrecario: this.summerPrintConfig("veraoPrecario"),
+    veraoMadeira55: this.summerPrintConfig("veraoMadeira55"),
+    veraoRegua: this.summerPrintConfig("veraoRegua"),
+    veraoVitrine: this.summerPrintConfig("veraoVitrine"),
     avonA6: {
       sheets: ".avon-a6-sheets",
       labels: ".avon-a6 .natal-art, .avon-a6-brand-logo",
@@ -3902,7 +3938,14 @@ class Component extends DCLogic {
     placaAcrilicoNatal: { key: "placasAcrilicoNatal", activeKey: "activePlacaAcrilicoNatal", label: "Placa acrilico Natal (M)", perPage: 24, natalFormat: "natal-acrylic natal-acrylic-plate", natalSheetsClass: "natal-acrylic-sheets", create: () => ({ brand: "semmarca", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     placaAcrilicoNatal64x39: { key: "placasAcrilicoNatal64x39", activeKey: "activePlacaAcrilicoNatal64x39", label: "Placa de Acrílico Natal (G)", perPage: 12, natalFormat: "natal-acrylic natal-acrylic-64x39", natalSheetsClass: "natal-acrylic-64x39-sheets", create: () => ({ brand: "semmarca", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     reguaPrecosNatal: { key: "reguasPrecosNatal", activeKey: "activeReguaPrecosNatal", label: "Régua de Preços Natal", perPage: 27, natalFormat: "natal-acrylic natal-ruler", natalSheetsClass: "natal-ruler-sheets", create: () => ({ brand: "semmarca", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
-    summerWood: {key:"summerWoodLabels",activeKey:"activeSummerWood",label:"Expositor Madeira — Verão 48×68 mm",perPage:12,natalFormat:"summer-wood",natalSheetsClass:"summer-sheets",create:()=>({brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:false,qty:1})},
+    veraoA6: {key:"veraoA6Labels",activeKey:"activeVeraoA6",label:"Etiqueta A6 — Verão 105×148 mm",perPage:4,natalFormat:"summer-campaign veraoA6",natalSheetsClass:"summer-sheets",create:()=>({brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:true,qty:1})},
+    summerWood: {key:"summerWoodLabels",activeKey:"activeSummerWood",label:"Expositor Madeira — Verão 48×68 mm",perPage:12,natalFormat:"summer-campaign summerWood",natalSheetsClass:"summer-sheets",create:()=>({brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:true,qty:1})},
+    veraoAcrilicoG: {key:"veraoAcrilicoGLabels",activeKey:"activeVeraoAcrilicoG",label:"Placa Acrílico G — Verão 64×39 mm",perPage:21,natalFormat:"summer-campaign veraoAcrilicoG",natalSheetsClass:"summer-sheets",create:()=>({brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:true,qty:1})},
+    veraoAcrilicoM: {key:"veraoAcrilicoMLabels",activeKey:"activeVeraoAcrilicoM",label:"Placa Acrílico M — Verão 48×30 mm",perPage:36,natalFormat:"summer-campaign veraoAcrilicoM",natalSheetsClass:"summer-sheets",create:()=>({brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:true,qty:1})},
+    veraoPrecario: {key:"veraoPrecarioLabels",activeKey:"activeVeraoPrecario",label:"Preçário — Verão 40×50 mm",perPage:25,natalFormat:"summer-campaign veraoPrecario",natalSheetsClass:"summer-sheets",create:()=>({brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:true,qty:1})},
+    veraoMadeira55: {key:"veraoMadeira55Labels",activeKey:"activeVeraoMadeira55",label:"Preçário Madeira — Verão 55×75 mm + aba",perPage:9,natalFormat:"summer-campaign veraoMadeira55",natalSheetsClass:"summer-sheets",create:()=>({brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:true,qty:1})},
+    veraoRegua: {key:"veraoReguaLabels",activeKey:"activeVeraoRegua",label:"Régua de Preços — Verão 55×27 mm",perPage:30,natalFormat:"summer-campaign veraoRegua",natalSheetsClass:"summer-sheets",create:()=>({brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:true,qty:1})},
+    veraoVitrine: {key:"veraoVitrineLabels",activeKey:"activeVeraoVitrine",label:"Etiqueta Vitrine — Verão 50×60 mm",perPage:16,natalFormat:"summer-campaign veraoVitrine",natalSheetsClass:"summer-sheets",create:()=>({brand:"semmarca",brandText:"MARCA",name:"Nome do Produto",desc:"",dePrice:"",porPrice:"24,99",cada:true,qty:1})},
     avonA6: { key: "avonA6Labels", activeKey: "activeAvonA6", label: "A6 Natal", perPage: 4, natalFormat: "avon-a6", natalSheetsClass: "avon-a6-sheets", create: () => ({ brand: "avon", name: "", desc: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     madeiraJoaoMaria: { key: "madeiraJoaoMariaLabels", activeKey: "activeMadeiraJoaoMaria", label: "PREÇARIO MADEIRA NATAL", perPage: 9, create: () => ({ brand: "joaoemaria", name: "", dePrice: "", porPrice: "0,00", cada: false, qty: 1 }) },
     pcr: { key: "pcrs", activeKey: "activePcr", label: "Expositor Madeira", perPage: 9, create: () => ({ brand: "semmarca", name: "Novo produto", dePrice: "", porPrice: "0,00" }) },
@@ -4086,7 +4129,14 @@ class Component extends DCLogic {
       natalMadeiraLabels: [55, 3.2, 800], natalPrecarioLabels: [48, 3.2, 800],
       placasAcrilicoNatal: [48, 5.3, 900, 10], placasAcrilicoNatal64x39: [64, 5.3, 900, 13], reguasPrecosNatal: [55, 5.3, 900, 9], madeiraJoaoMariaLabels: [55, 6.4, 900, 12],
       avonA6Labels: [105, 7.05, 900, 24],
-      summerWoodLabels: [48, 6.6, 800, 16],
+      veraoA6Labels: [105, 5.5, 800, 28],
+      summerWoodLabels: [48, 6.5, 800, 16],
+      veraoAcrilicoGLabels: [64, 4.5, 800, 16],
+      veraoAcrilicoMLabels: [48, 5, 800, 16],
+      veraoPrecarioLabels: [40, 5, 800, 16],
+      veraoMadeira55Labels: [55, 6, 800, 16],
+      veraoReguaLabels: [55, 4.4, 800, 16],
+      veraoVitrineLabels: [50, 6, 800, 16],
       pcrs: [48, 5.3, 700], prs: [65, 3.3, 800], mks: [64, 3.25, 800], mks2: [55, 3.25, 800], mks3: [55, 3.25, 800],
       placas: [50, 3.56, 700], aniversarioA6s: [105, 7.4, 700], blackFridayA6s: [105, 6.67, 700], aniversarioA5s: [148, 6.67, 700],
     };
@@ -4096,7 +4146,7 @@ class Component extends DCLogic {
     const savedSize = Number(item.fontSizePt);
     const hasSize = Number.isFinite(savedSize) && savedSize >= 6;
     const fontSizePt = hasSize ? Math.min(maxSizePt, Math.round(savedSize)) : Math.max(6, Math.round(defaultCqw * widthMm * 72 / 2540));
-    const textAlign = ["left", "center", "right", "justify"].includes(item.textAlign) ? item.textAlign : ["aniversarioA6s", "aniversarioA5s", "blackFridayA6s"].includes(key) ? "center" : "left";
+    const textAlign = ["left", "center", "right", "justify"].includes(item.textAlign) ? item.textAlign : ["aniversarioA6s", "aniversarioA5s", "blackFridayA6s", "veraoA6Labels", "summerWoodLabels", "veraoAcrilicoGLabels", "veraoAcrilicoMLabels", "veraoPrecarioLabels", "veraoMadeira55Labels", "veraoReguaLabels", "veraoVitrineLabels"].includes(key) ? "center" : "left";
     const bold = typeof item.bold === "boolean" ? item.bold : !["aniversarioA6s", "aniversarioA5s", "blackFridayA6s"].includes(key);
     const update = patch => this.updateItem(key, i, patch);
     const buttonStyle = active => "flex:none; display:flex; align-items:center; justify-content:center; width:28px; height:34px; border-radius:6px; font-size:16px; font-weight:800; cursor:pointer; border:1px solid " + (active ? "#006B67; background:#E7F6F5; color:#006B67;" : "#d8dee4; background:#fff; color:#475569;");
@@ -4605,7 +4655,7 @@ ${this.variant.printStyleTag}</head>
       for (const key of this.persistedLists) {
         if (saved && Array.isArray(saved[key])) restored[key] = this.sanitizeList(saved[key]);
       }
-      const validModels = ["placa", "pcr", "prec", "make", "make2", "make3", "pais", "pais6", "blackfriday", "placaAcrilicoNatal", "placaAcrilicoNatal64x39", "reguaPrecosNatal", "madeiraJoaoMaria", "avonA6"];
+      const validModels = ["placa", "pcr", "prec", "make", "make2", "make3", "pais", "pais6", "blackfriday", "placaAcrilicoNatal", "placaAcrilicoNatal64x39", "reguaPrecosNatal", "madeiraJoaoMaria", "avonA6", "veraoA6", "summerWood", "veraoAcrilicoG", "veraoAcrilicoM", "veraoPrecario", "veraoMadeira55", "veraoRegua", "veraoVitrine"];
       if (saved && validModels.includes(saved.model)) restored.model = saved.model;
       if (!saved?.a5NativeMigrated) {
         try {
