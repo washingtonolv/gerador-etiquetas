@@ -456,6 +456,7 @@
     .summer-campaign.veraoAcrilicoM .summer-brand-logo,
     .summer-campaign.veraoRegua .summer-brand-logo {height:4cqw;width:32%;max-width:32%;}
     .summer-campaign .summer-name {font-size:var(--name-font);line-height:1.06;max-width:100%;overflow-wrap:anywhere;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;margin:auto 0;}
+    .summer-campaign.veraoAcrilicoM .summer-name {max-width:80%;}
     .summer-campaign .summer-price {position:absolute;left:var(--price-x);top:var(--price-y);width:var(--price-w);height:var(--price-h);color:#111;overflow:hidden;}
     /* O fundo original de madeira 55 mm contém um preço impresso incorretamente;
        a área interna branca o oculta e deixa o preço editável visível. */
@@ -4173,7 +4174,7 @@ class Component extends DCLogic {
     const savedSize = Number(item.fontSizePt);
     const hasSize = Number.isFinite(savedSize) && savedSize >= 6;
     const fontSizePt = hasSize ? Math.min(maxSizePt, Math.round(savedSize)) : Math.max(6, Math.round(defaultCqw * widthMm * 72 / 2540));
-    const textAlign = ["left", "center", "right", "justify"].includes(item.textAlign) ? item.textAlign : ["aniversarioA6s", "aniversarioA5s", "blackFridayA6s", "veraoA6Labels", "summerWoodLabels", "veraoAcrilicoGLabels", "veraoAcrilicoMLabels", "veraoPrecarioLabels", "veraoMadeira55Labels", "veraoReguaLabels", "veraoVitrineLabels"].includes(key) ? "center" : "left";
+    const textAlign = ["left", "center", "right", "justify"].includes(item.textAlign) ? item.textAlign : ["aniversarioA6s", "aniversarioA5s", "blackFridayA6s", "veraoA6Labels", "summerWoodLabels", "veraoPrecarioLabels", "veraoMadeira55Labels", "veraoVitrineLabels"].includes(key) ? "center" : "left";
     const bold = typeof item.bold === "boolean" ? item.bold : !["aniversarioA6s", "aniversarioA5s", "blackFridayA6s"].includes(key);
     const update = patch => this.updateItem(key, i, patch);
     const buttonStyle = active => "flex:none; display:flex; align-items:center; justify-content:center; width:28px; height:34px; border-radius:6px; font-size:16px; font-weight:800; cursor:pointer; border:1px solid " + (active ? "#006B67; background:#E7F6F5; color:#006B67;" : "#d8dee4; background:#fff; color:#475569;");
