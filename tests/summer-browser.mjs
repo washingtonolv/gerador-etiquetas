@@ -102,6 +102,41 @@ try {
       assert.ok(!stress.nameOverflow,"Nome real ultrapassa a área disponível");
       assert.ok(!stress.priceOutside,"Preço 129,90 ultrapassa a caixa branca: "+JSON.stringify(stress));
       await page.screenshot({path:"test-results/summer/"+sample.key+"-editado.png",fullPage:false});
+      // Verifica o layout REAL enviado ao fluxo de impressão isolada (sem abrir o diálogo nativo).
+      await frame.getByRole("button",{name:"Revisar e imprimir"}).first().click();
+      await frame.getByRole("button",{name:"Abrir impressão / PDF"}).click();
+      const printFrame=frame.locator('iframe[title^="Impressão"]');
+      await printFrame.waitFor({state:"attached",timeout:12000});
+      const printData=await printFrame.evaluate(async el=>{
+        const doc=el.contentDocument;
+        if(doc.fonts?.ready)await doc.fonts.ready;
+        const sheet=doc.querySelector(".summer-sheets .g-natal");
+        const card=doc.querySelector(".summer-campaign");
+        if(!sheet||!card) return {missing:true,body:doc.body?.innerHTML.slice(0,500)};
+        const style=doc.defaultView.getComputedStyle(card);
+        const css=doc.defaultView.getComputedStyle(sheet);
+        return {missing:false,html:doc.documentElement.outerHTML,
+          sheetCols:css.gridTemplateColumns,sheetRows:css.gridTemplateRows,
+          cardWidth:style.width,cardHeight:style.height,
+          hasArt:doc.querySelectorAll(".summer-campaign .natal-art").length,
+          cardCount:doc.querySelectorAll(".summer-campaign").length};
+      });
+      assert.ok(!printData.missing,"Folha de impressão não gerada");
+      assert.equal(printData.cardCount,1,"Quantidade de etiquetas impressas incorreta");
+      assert.equal(printData.hasArt,1,"Arte do modelo não incluída na impressão");
+      const paper=await browser.newPage({viewport:{width:1000,height:1200}});
+      await paper.setContent(printData.html,{waitUntil:"load"});
+      await paper.emulateMedia({media:"print"});
+      const actual=await paper.locator(".summer-campaign").first().evaluate(el=>{
+        const a=el.getBoundingClientRect(),parent=el.closest(".g-natal").getBoundingClientRect();
+        return {w:a.width,h:a.height,sheetW:parent.width,sheetH:parent.height};
+      });
+      await paper.screenshot({path:"test-results/summer/"+sample.key+"-folha-a4.png",fullPage:true});
+      await paper.close();
+      const px=mm=>mm*96/25.4;
+      assert.ok(near(actual.w,px(sample.w),2)&&near(actual.h,px(sample.h),2),
+        "Impressão fora da escala física "+sample.key+": "+JSON.stringify(actual));
+      assert.ok(near(actual.sheetW,px(210),3)&&near(actual.sheetH,px(297),3),"Folha A4 fora da escala");
       assert.deepEqual(errors,[],"Erro JS em "+sample.name);
       console.log("PASS",sample.key,JSON.stringify({ratio:(geo.parent.w/geo.parent.h).toFixed(3),font:geo.font,assets:geo.background.slice(0,100)}));
     }catch(error){
