@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - "tests/summer-visual-production.mjs"
+      - "legacy.html"
+      - "assets/verao/**"
       - ".github/workflows/summer-production-visual.yml"
   workflow_dispatch:
 permissions:
