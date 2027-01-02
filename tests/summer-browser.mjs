@@ -83,6 +83,19 @@ try {
       await logo.waitFor({state:"visible",timeout:10000});
       const logoBackground=await logo.evaluate(el=>getComputedStyle(el).backgroundImage);
       assert.ok(/avon/i.test(logoBackground),"Logo da marca não exibida");
+      // Regressão: marcas longas, como O Boticário, devem caber sem cobrir o nome.
+      await brand.selectOption("boticario");
+      const boticario=await preview.evaluate(el=>{
+        const product=el.querySelector(".summer-product").getBoundingClientRect();
+        const logo=el.querySelector(".summer-brand-logo").getBoundingClientRect();
+        const name=el.querySelector(".summer-name").getBoundingClientRect();
+        return {inside:logo.left>=product.left-1&&logo.right<=product.right+1,
+          separate:logo.bottom<=name.top+2,
+          image:getComputedStyle(el.querySelector(".summer-brand-logo")).backgroundImage};
+      });
+      assert.ok(boticario.inside && boticario.separate,"O Boticário invade o nome: "+JSON.stringify(boticario));
+      assert.ok(/boticario\.png/i.test(boticario.image),"Logo O Boticário não carregada");
+      await brand.selectOption("avon");
       const imageUrl=logoBackground.slice(logoBackground.indexOf('("')+2,logoBackground.lastIndexOf('")'));
       assert.ok(imageUrl,"URL do logotipo ausente");
       const imageResponse=await page.request.get(imageUrl);
