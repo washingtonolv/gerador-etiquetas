@@ -81,7 +81,26 @@ try {
       await logo.waitFor({state:"visible",timeout:10000});
       const logoBackground=await logo.evaluate(el=>getComputedStyle(el).backgroundImage);
       assert.ok(/avon/i.test(logoBackground),"Logo da marca não exibida");
+      const imageUrl=logoBackground.match(/url\\(["']?([^"')]+)["']?\\)/)?.[1];
+      assert.ok(imageUrl,"URL do logotipo ausente");
+      const imageResponse=await page.request.get(imageUrl);
+      assert.ok(imageResponse.ok(),"Arquivo da marca não foi carregado: "+imageUrl);
       assert.equal(await frame.locator('textarea[aria-label="Descrição do produto"]').count(),0,"Campo Descrição não deve aparecer no modelo");
+
+      // Estresse de alinhamento: preço com três dígitos e nome real de produto.
+      await editorName.fill("Renew Solar FPS 50 Cor Média Clara");
+      await priceField.fill("129,90");
+      await priceField.blur();
+      const stress=await preview.evaluate(el=>{
+        const name=el.querySelector(".summer-name");
+        const amount=el.querySelector(".summer-amount");
+        const box=el.querySelector(".summer-price");
+        const nr=name.getBoundingClientRect(), ar=amount.getBoundingClientRect(), br=box.getBoundingClientRect();
+        return {nameOverflow:name.scrollHeight>name.clientHeight+2,priceOutside:ar.left<br.left-1||ar.right>br.right+1,
+          amountText:amount.textContent,boxWidth:br.width,amountWidth:ar.width};
+      });
+      assert.ok(!stress.nameOverflow,"Nome real ultrapassa a área disponível");
+      assert.ok(!stress.priceOutside,"Preço 129,90 ultrapassa a caixa branca: "+JSON.stringify(stress));
       await page.screenshot({path:"test-results/summer/"+sample.key+"-editado.png",fullPage:false});
       assert.deepEqual(errors,[],"Erro JS em "+sample.name);
       console.log("PASS",sample.key,JSON.stringify({ratio:(geo.parent.w/geo.parent.h).toFixed(3),font:geo.font,assets:geo.background.slice(0,100)}));
