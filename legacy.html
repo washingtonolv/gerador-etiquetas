@@ -446,8 +446,8 @@
       .black-friday-page .black-friday-label { box-sizing:border-box !important; width:40mm !important; min-width:40mm !important; max-width:40mm !important; height:50mm !important; min-height:50mm !important; max-height:50mm !important; aspect-ratio:auto !important; background-image:var(--black-friday-bg) !important; }
     }
     /* Campanha de verão: arte fixa enviada pelo usuário, textos dentro de áreas brancas. */
-    .summer-sheets .g-natal {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),250px));gap:18px;justify-content:center;}
-    .natal-card.summer-campaign {position:relative;width:100%;max-width:250px;aspect-ratio:var(--summer-w)/var(--summer-h);container-type:inline-size;overflow:hidden;font-family:Arial,sans-serif;color:#111;}
+    .summer-sheets .g-natal {display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:flex-start;}
+    .natal-card.summer-campaign {position:relative;flex:none;width:var(--summer-preview-width);max-width:100%;aspect-ratio:var(--summer-w)/var(--summer-h);container-type:inline-size;overflow:hidden;font-family:Arial,sans-serif;color:#111;}
     .summer-campaign .natal-art {background-image:var(--summer-bg)!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;}
     .summer-campaign .summer-product {position:absolute;left:var(--info-x);top:var(--info-y);width:var(--info-w);height:var(--info-h);display:flex;flex-direction:column;justify-content:flex-start;gap:.6cqw;overflow:hidden;color:#111;padding-top:1.2cqw;}
     .summer-campaign .summer-brand {font-size:var(--brand-font);font-weight:400;line-height:1.1;text-align:left;margin-left:1.5%;overflow-wrap:anywhere;}
@@ -4790,6 +4790,7 @@ ${this.variant.printStyleTag}</head>
     const summerLayout = isSummerWood ? this.summerLayouts[model] : null;
     const summerCardStyle = isSummerWood ? [
       "--summer-bg:url('assets/verao/"+summerLayout.file+"')",
+      "--summer-preview-width:"+summerLayout.w+"mm",
       "--summer-w:"+summerLayout.w,
       "--summer-h:"+summerLayout.h,
       "--info-x:"+summerLayout.info[0]+"%",
