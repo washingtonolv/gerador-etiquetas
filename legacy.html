@@ -4759,7 +4759,8 @@ ${this.variant.printStyleTag}</head>
     const isReguaPrecosNatal = model === "reguaPrecosNatal";
     const modelMeta = this.getModelMeta(model);
     const isAvonA6 = model === "avonA6";
-    const isSummerWood = model === "summerWood";
+    const isSummerWood = Boolean(this.summerLayouts[model]);
+    const summerLayout = isSummerWood ? this.summerLayouts[model] : null;
     const isNatalHorizontal = Boolean(modelMeta.natalFormat) && !isAvonA6 && !isSummerWood;
     const isMadeiraJoaoMaria = model === "madeiraJoaoMaria";
     const pcrs = this.state.pcrs.map((g, i) => this.buildItem("pcrs", g, i));
@@ -4790,14 +4791,18 @@ ${this.variant.printStyleTag}</head>
         natalPriceSize: Math.min(isReguaPrecosNatal ? 10.8 : 13.8, 65 / priceWidth) + "cqw",
       };
     }) : [];
-    const summerWoodLabels = isSummerWood ? this.state.summerWoodLabels.map((g,i)=>({
-      ...this.buildItem("summerWoodLabels",g,i),
-      brandText:String(g.brandText||"MARCA"),
-      summerHasLogo: this.placaBrands.some(option=>option.key===g.brand && g.brand!=="semmarca"),
-      summerShowBrandText: !this.placaBrands.some(option=>option.key===g.brand && g.brand!=="semmarca"),
-      summerBrandName: this.brandLabels[g.brand] || "Marca",
-      setDesc:e=>this.updateItem("summerWoodLabels",i,{desc:e.target.value}),
-    })) : [];
+    const summerCampaignLabels = isSummerWood ? this.state[modelMeta.key].map((g,i)=>{
+      const item=this.buildItem(modelMeta.key,g,i);
+      const hasLogo=this.placaBrands.some(option=>option.key===g.brand && g.brand!=="semmarca");
+      return {...item,
+        brandText:String(g.brandText || "MARCA"),
+        summerHasLogo:hasLogo,
+        summerShowBrandText:!hasLogo,
+        summerBrandName:this.brandLabels[g.brand] || "Marca",
+        summerEach: g.cada!==false,
+        summerNameSize: item.hasCustomFontSize ? item.formattedNameSize : summerLayout.nf+"cqw",
+      };
+    }) : [];
     const avonA6Labels = isAvonA6 ? this.state.avonA6Labels.map((g, i) => {
       const brand = this.placaBrands.find(option => option.key === g.brand)?.key || "semmarca";
       const item = this.buildItem("avonA6Labels", { ...g, brand }, i);
@@ -4997,7 +5002,8 @@ ${this.variant.printStyleTag}</head>
 
     const expand = items => items.flatMap(item => Array(this.clampQty(item.qty)).fill(item));
     const renderedLists = {
-      natalMadeiraLabels, natalPrecarioLabels, madeiraJoaoMariaLabels, avonA6Labels, summerWoodLabels,
+      natalMadeiraLabels, natalPrecarioLabels, madeiraJoaoMariaLabels, avonA6Labels,
+      ...Object.fromEntries(Object.entries(this.summerLayouts).map(([name,spec])=>[spec.list,isSummerWood && model===name ? summerCampaignLabels : []])),
       placas, pcrs, prs, mks, mks2, mks3, pss, pss6, blitzs, blitzA6s, blackFridayLabels, aniversarioA6s, aniversarioA5s, blackFridayA6s: aniversarioA5s, vendedorCards,
     };
     const blitzGrid = expand(blitzs);
