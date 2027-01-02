@@ -26,6 +26,7 @@ assert.ok(!bootstrap.includes('id="other-models"'));
 
 
 
+const shared = readFileSync(new URL("legacy.html", root), "utf8");
 const summerArt = readFileSync(new URL("assets/verao/expositor-madeira-48x68-aba20.svg", root), "utf8");
 const summerLayouts = [
   ["veraoA6","Etiqueta A6 — Verão 105×148 mm","a6-105x148.svg",105,148,4],
@@ -57,7 +58,7 @@ const summerExample = readFileSync(new URL("referencias/verao-expositor-preenchi
 assert.ok(bootstrap.includes("Expositor Madeira — Verão 48×68 mm"), "Modelo de verão na galeria");
 assert.ok(bootstrap.includes("'Expositor Madeira — Verão 48×68 mm':'new'"), "Modelo na categoria Novos Modelos");
 assert.ok(!bootstrap.includes("src:'./verao-expositor-madeira.html'"), "Não pode abrir o editor independente");
-const shared = readFileSync(new URL("legacy.html", root), "utf8");
+
 for (const token of [
   'summerWoodLabels', 'pickSummerWood', 'isSummerWood', 'summerHasLogo',
   'summerPrintConfig', 'summerLayouts', 'summer-print', 'hasSeparateDescription',
