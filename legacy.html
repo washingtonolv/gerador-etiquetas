@@ -446,14 +446,36 @@
       .black-friday-page .black-friday-label { box-sizing:border-box !important; width:40mm !important; min-width:40mm !important; max-width:40mm !important; height:50mm !important; min-height:50mm !important; max-height:50mm !important; aspect-ratio:auto !important; background-image:var(--black-friday-bg) !important; }
     }
     /* Campanha de verão: arte fixa enviada pelo usuário, textos dentro de áreas brancas. */
-    .summer-sheets .g-natal {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),250px));gap:18px;justify-content:center;}
-    .natal-card.summer-campaign {position:relative;width:100%;max-width:250px;aspect-ratio:var(--summer-w)/var(--summer-h);container-type:inline-size;overflow:hidden;font-family:Arial,sans-serif;color:#111;}
+    .summer-sheets .g-natal {display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:flex-start;}
+    .natal-card.summer-campaign {position:relative;flex:none;width:var(--summer-preview-width);max-width:100%;aspect-ratio:var(--summer-w)/var(--summer-h);container-type:inline-size;overflow:hidden;font-family:Arial,sans-serif;color:#111;}
     .summer-campaign .natal-art {background-image:var(--summer-bg)!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;}
-    .summer-campaign .summer-product {position:absolute;left:var(--info-x);top:var(--info-y);width:var(--info-w);height:var(--info-h);display:flex;flex-direction:column;justify-content:center;gap:.6cqw;overflow:hidden;color:#111;}
+    .summer-campaign .summer-product {position:absolute;left:var(--info-x);top:var(--info-y);width:var(--info-w);height:var(--info-h);display:flex;flex-direction:column;justify-content:flex-start;gap:.6cqw;overflow:hidden;color:#111;padding-top:1.2cqw;}
     .summer-campaign .summer-brand {font-size:var(--brand-font);font-weight:400;line-height:1.1;text-align:left;margin-left:1.5%;overflow-wrap:anywhere;}
-    .summer-campaign .summer-brand-logo {height:8.5cqw;width:55%;flex:none;background-position:left center;background-size:contain;background-repeat:no-repeat;}
-    .summer-campaign .summer-name {font-size:var(--name-font);line-height:1.08;max-width:100%;overflow-wrap:anywhere;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;}
+    .summer-campaign .summer-brand-logo {height:5.2cqw;width:38%;max-width:38%;flex:none;background-position:left center;background-size:contain;background-repeat:no-repeat;}
+    .summer-campaign.veraoAcrilicoG .summer-brand-logo,
+    .summer-campaign.veraoAcrilicoM .summer-brand-logo,
+    .summer-campaign.veraoRegua .summer-brand-logo {height:4cqw;width:32%;max-width:32%;}
+    .summer-campaign .summer-name {font-size:var(--name-font);line-height:1.06;max-width:100%;overflow-wrap:anywhere;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;margin:auto 0;}
+    .summer-campaign.veraoAcrilicoM .summer-name {max-width:80%;}
     .summer-campaign .summer-price {position:absolute;left:var(--price-x);top:var(--price-y);width:var(--price-w);height:var(--price-h);color:#111;overflow:hidden;}
+    /* O fundo original de madeira 55 mm contém um preço impresso incorretamente;
+       a área interna branca o oculta e deixa o preço editável visível. */
+    /* Reconstrói a moldura do preço da madeira 55mm: a arte anterior contém
+       caracteres e uma aba branca indevidos, que não devem sair na impressão. */
+    .summer-campaign.veraoMadeira55 .natal-art::after {
+      content:"";position:absolute;left:20%;top:57%;width:60%;height:10%;
+      background:linear-gradient(to bottom,#ff7d05 0%,#ff7d05 72%,#05afb3 100%);
+    }
+    .summer-campaign.veraoMadeira55 .summer-price {
+      background:#fff;border:.7cqw solid #ea6815;border-radius:12%;box-sizing:border-box;
+    }
+    /* A arte da vitrine contém AVON fixo: apenas a área interna editável recebe
+       fundo branco, impedindo duplicação quando a marca selecionada mudar. */
+    .summer-campaign.veraoVitrine .summer-product {background:transparent;z-index:2;top:10%;height:42%;}
+    /* O exemplo da vitrine tinha AVON impresso na arte base; ocultar só o texto original. */
+    .summer-campaign.veraoVitrine::before {content:"";position:absolute;z-index:1;left:7%;top:9%;width:25%;height:8%;background:#fff;pointer-events:none;}
+    /* O X de exclusão interfere na prévia das etiquetas pequenas. */
+    .summer-campaign .preview-delete {display:none!important;}
     .summer-campaign .summer-prefix {position:absolute;left:5%;top:5%;font-size:var(--prefix-font);line-height:.92;font-weight:700;text-align:left;}
     .summer-campaign .summer-amount {position:absolute;left:52%;top:48%;transform:translate(-50%,-50%);font-size:var(--price-font);font-weight:900;letter-spacing:-.055em;line-height:1;white-space:nowrap;}
     .summer-campaign .summer-each {position:absolute;right:6%;bottom:6%;font-size:var(--each-font);font-weight:700;line-height:1;}
@@ -3738,13 +3760,13 @@ class Component extends DCLogic {
   // Modelos impressos em iframe isolado: seletor das folhas, seletor das artes de fundo,
   // classe do <body> e o CSS de página de cada um.
   summerLayouts = {
-    veraoA6: {list:"veraoA6Labels",label:"Etiqueta A6 — Verão 105×148 mm",file:"a6-105x148.svg",w:105,h:148,cols:2,rows:2,gapX:0,gapY:0,info:[9,47.5,82,19],price:[29,70,42,16],nf:5.5,bf:2.8,pf:8.5},
-    summerWood: {list:"summerWoodLabels",label:"Expositor Madeira — Verão 48×68 mm",file:"expositor-madeira-48x68-aba20.svg",w:48,h:88,cols:4,rows:3,gapX:3,gapY:6,info:[11,17,78,21],price:[18,44,63,18],nf:6.5,bf:3.6,pf:12.5},
+    veraoA6: {list:"veraoA6Labels",label:"Etiqueta A6 — Verão 105×148 mm",file:"a6-105x148.svg",w:105,h:148,cols:2,rows:2,gapX:0,gapY:0,info:[9,47.5,82,19],price:[29,70,42,16],nf:7.1,bf:2.8,pf:11},
+    summerWood: {list:"summerWoodLabels",label:"Expositor Madeira — Verão 48×68 mm",file:"expositor-madeira-48x68-aba20.svg",w:48,h:88,cols:4,rows:3,gapX:3,gapY:6,info:[11,17,78,21],price:[18,44,63,18],nf:7.1,bf:3.6,pf:12.5},
     veraoAcrilicoG: {list:"veraoAcrilicoGLabels",label:"Placa Acrílico G — Verão 64×39 mm",file:"acrilico-g-64x39.svg",w:64,h:39,cols:3,rows:7,gapX:3,gapY:2,info:[3.5,5,52,68],price:[60,6,35,68],nf:4.5,bf:2.9,pf:9},
-    veraoAcrilicoM: {list:"veraoAcrilicoMLabels",label:"Placa Acrílico M — Verão 48×30 mm",file:"acrilico-m-48x30.svg",w:48,h:30,cols:4,rows:9,gapX:3,gapY:2,info:[4,4,62,68],price:[73,6,23,67],nf:5,bf:2.3,pf:5.6},
-    veraoPrecario: {list:"veraoPrecarioLabels",label:"Preçário — Verão 40×50 mm",file:"precario-40x50.svg",w:40,h:50,cols:5,rows:5,gapX:1,gapY:5,info:[12,26,76,26],price:[17,55,67,31],nf:5,bf:3,pf:11},
-    veraoMadeira55: {list:"veraoMadeira55Labels",label:"Preçário Madeira — Verão 55×75 mm + aba",file:"madeira-55x75-aba20.svg",w:55,h:95,cols:3,rows:3,gapX:5,gapY:2,info:[10,16,80,28],price:[20,54,60,16],nf:6,bf:3,pf:12},
-    veraoRegua: {list:"veraoReguaLabels",label:"Régua de Preços — Verão 55×27 mm",file:"regua-55x27.svg",w:55,h:27,cols:3,rows:10,gapX:6,gapY:2,info:[3,5,56,69],price:[67,5,31,69],nf:4.4,bf:2.8,pf:8},
+    veraoAcrilicoM: {list:"veraoAcrilicoMLabels",label:"Placa Acrílico M — Verão 48×30 mm",file:"acrilico-m-48x30.svg",w:48,h:30,cols:4,rows:9,gapX:3,gapY:2,info:[5,5,50,68],price:[64,6,31,67],nf:4.5,bf:2.3,pf:8},
+    veraoPrecario: {list:"veraoPrecarioLabels",label:"Preçário — Verão 40×50 mm",file:"precario-40x50.svg",w:40,h:50,cols:5,rows:5,gapX:1,gapY:5,info:[12,26,76,26],price:[17,55,67,31],nf:6,bf:3,pf:11},
+    veraoMadeira55: {list:"veraoMadeira55Labels",label:"Preçário Madeira — Verão 55×75 mm + aba",file:"madeira-55x75-aba20.svg",w:55,h:95,cols:3,rows:3,gapX:5,gapY:2,info:[10,16,80,28],price:[18,44,64,20],nf:7.2,bf:3,pf:12},
+    veraoRegua: {list:"veraoReguaLabels",label:"Régua de Preços — Verão 55×27 mm",file:"regua-55x27.svg",w:55,h:27,cols:3,rows:10,gapX:6,gapY:2,info:[3,5,52,69],price:[62,5,35,69],nf:4.4,bf:2.8,pf:9},
     veraoVitrine: {list:"veraoVitrineLabels",label:"Etiqueta Vitrine — Verão 50×60 mm",file:"vitrine-50x60.svg",w:50,h:60,cols:4,rows:4,gapX:1,gapY:8,info:[11,19,78,35],price:[18,60,63,27],nf:6,bf:3.1,pf:12},
   };
   summerPrintConfig(modelKey) {
@@ -4152,7 +4174,7 @@ class Component extends DCLogic {
     const savedSize = Number(item.fontSizePt);
     const hasSize = Number.isFinite(savedSize) && savedSize >= 6;
     const fontSizePt = hasSize ? Math.min(maxSizePt, Math.round(savedSize)) : Math.max(6, Math.round(defaultCqw * widthMm * 72 / 2540));
-    const textAlign = ["left", "center", "right", "justify"].includes(item.textAlign) ? item.textAlign : ["aniversarioA6s", "aniversarioA5s", "blackFridayA6s", "veraoA6Labels", "summerWoodLabels", "veraoAcrilicoGLabels", "veraoAcrilicoMLabels", "veraoPrecarioLabels", "veraoMadeira55Labels", "veraoReguaLabels", "veraoVitrineLabels"].includes(key) ? "center" : "left";
+    const textAlign = ["left", "center", "right", "justify"].includes(item.textAlign) ? item.textAlign : ["aniversarioA6s", "aniversarioA5s", "blackFridayA6s", "veraoA6Labels", "summerWoodLabels", "veraoPrecarioLabels", "veraoMadeira55Labels", "veraoVitrineLabels"].includes(key) ? "center" : "left";
     const bold = typeof item.bold === "boolean" ? item.bold : !["aniversarioA6s", "aniversarioA5s", "blackFridayA6s"].includes(key);
     const update = patch => this.updateItem(key, i, patch);
     const buttonStyle = active => "flex:none; display:flex; align-items:center; justify-content:center; width:28px; height:34px; border-radius:6px; font-size:16px; font-weight:800; cursor:pointer; border:1px solid " + (active ? "#006B67; background:#E7F6F5; color:#006B67;" : "#d8dee4; background:#fff; color:#475569;");
@@ -4769,6 +4791,7 @@ ${this.variant.printStyleTag}</head>
     const summerLayout = isSummerWood ? this.summerLayouts[model] : null;
     const summerCardStyle = isSummerWood ? [
       "--summer-bg:url('assets/verao/"+summerLayout.file+"')",
+      "--summer-preview-width:"+summerLayout.w+"mm",
       "--summer-w:"+summerLayout.w,
       "--summer-h:"+summerLayout.h,
       "--info-x:"+summerLayout.info[0]+"%",
