@@ -21,7 +21,7 @@ try {
   let online=false;
   for(let i=0;i<45;i++){try{const resp=await fetch(base);if(resp.ok){online=true;break}}catch{} await pause(200)}
   assert.ok(online,"Servidor de teste indisponível");
-  browser=await chromium.launch({channel:"chrome",headless:true,args:["--no-sandbox"]});
+  browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
   await mkdir("test-results/summer",{recursive:true});
   const failures=[];
   for(const sample of samples) {
