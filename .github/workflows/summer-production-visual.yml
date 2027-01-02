@@ -1,0 +1,24 @@
+name: Auditar visual da producao - 8 modelos
+on:
+  pull_request:
+    paths:
+      - "tests/summer-visual-production.mjs"
+      - ".github/workflows/summer-production-visual.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Chromium
+        run: |
+          npm install --no-save --ignore-scripts playwright
+          npx playwright install --with-deps chromium
+      - name: Capturar pre-visualizacoes reais em producao
+        run: node tests/summer-visual-production.mjs
