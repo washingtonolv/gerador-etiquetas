@@ -26,6 +26,8 @@ try {
   const failures=[];
   for(const sample of samples) {
     const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
+    // O teste inspeciona o iframe, sem abrir ou bloquear o diálogo nativo de impressão.
+    await page.addInitScript(()=>{window.print=()=>{};});
     const errors=[];
     page.on("pageerror", error => errors.push(error.message));
     try {
