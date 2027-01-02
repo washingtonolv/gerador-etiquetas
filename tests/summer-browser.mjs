@@ -81,7 +81,7 @@ try {
       await logo.waitFor({state:"visible",timeout:10000});
       const logoBackground=await logo.evaluate(el=>getComputedStyle(el).backgroundImage);
       assert.ok(/avon/i.test(logoBackground),"Logo da marca não exibida");
-      const imageUrl=logoBackground.match(/url\\(["']?([^"')]+)["']?\\)/)?.[1];
+      const imageUrl=logoBackground.slice(logoBackground.indexOf('("')+2,logoBackground.lastIndexOf('")'));
       assert.ok(imageUrl,"URL do logotipo ausente");
       const imageResponse=await page.request.get(imageUrl);
       assert.ok(imageResponse.ok(),"Arquivo da marca não foi carregado: "+imageUrl);
