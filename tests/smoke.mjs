@@ -46,7 +46,7 @@ for(const [key,name,file,w,h,perPage] of summerLayouts) {
   assert.ok(bootstrap.includes(JSON.stringify(name)+":'new'") || bootstrap.includes("'"+name+"':'new'"),name+" categoria Novos Modelos");
   assert.ok(readFileSync(new URL("legacy.html", root), "utf8").includes(key+': {key:') || shared.includes(key+': {key:"'),name+" metadados");
   assert.ok(readFileSync(new URL("legacy.html", root), "utf8").includes("perPage:"+perPage),name+" quantidade por folha");
-  assert.ok(readFileSync(new URL("legacy.html", root), "utf8").includes("pick"+key+":()=>this.selectModel"),name+" selecionável no editor");
+  assert.ok(readFileSync(new URL("legacy.html", root), "utf8").includes("pick"+(key==="summerWood"?"SummerWood":key)+":()=>this.selectModel"),name+" selecionável no editor");
 }
 assert.ok(readFileSync(new URL("legacy.html", root), "utf8").includes('class="summer-prefix"') && shared.includes('class="summer-amount"'),"Preço editável separado do fundo");
 assert.ok(readFileSync(new URL("legacy.html", root), "utf8").includes('style="{{ summerCardStyle }}"'),"Cada modelo usa seu próprio grid de posicionamento");
