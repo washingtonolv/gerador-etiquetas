@@ -8,11 +8,12 @@ const models=[
 ["veraoMadeira55","Preçário Madeira — Verão 55×75 mm + aba"],
 ["veraoRegua","Régua de Preços — Verão 55×27 mm"],
 ["veraoVitrine","Etiqueta Vitrine — Verão 50×60 mm"]];
+const base=process.env.VISUAL_BASE || "https://gerador-etiquetas-rose.vercel.app/";
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
 for(const [key,name] of models){
  const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
  try{
-  await page.goto("https://gerador-etiquetas-rose.vercel.app/",{waitUntil:"domcontentloaded",timeout:30000});
+  await page.goto(base,{waitUntil:"domcontentloaded",timeout:30000});
   const model=page.locator("button.model").filter({hasText:name});
   await model.click({timeout:10000});
   const frame=page.frameLocator("#app-frame");
@@ -21,7 +22,9 @@ for(const [key,name] of models){
   await frame.locator('textarea[aria-label="Nome do produto"]').first().fill("Renew Solar FPS 50 Cor Média Clara");
   await frame.locator('input[aria-label="Preço atual"]').first().fill("29,90");
   await frame.locator('select[aria-label="Marca da etiqueta"]').first().selectOption("avon");
-  await page.waitForTimeout(320);
+  const assetUrl=await preview.locator(".natal-art").evaluate(el=>getComputedStyle(el).backgroundImage.slice(5,-2));
+  await page.evaluate(async url=>{const img=new Image();img.src=url;await img.decode();},assetUrl);
+  await page.waitForTimeout(700);
   const css=await preview.evaluate(el=>{
    const p=el.querySelector(".summer-product"),n=el.querySelector(".summer-name"),pr=el.querySelector(".summer-price"),v=el.querySelector(".summer-amount");
    const box=x=>{let r=x.getBoundingClientRect();return {x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height)}};
